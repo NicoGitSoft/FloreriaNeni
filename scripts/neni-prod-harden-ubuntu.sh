@@ -8,7 +8,7 @@ if [ "$(id -u)" -ne 0 ]; then
 fi
 
 echo "1/5 -> Creando Swap de 2 GB si no existe..."
-if ! swapon --show | grep -q '/swapfile'; then
+if [ ! -e /swapfile ]; then
   fallocate -l 2G /swapfile
   chmod 600 /swapfile
   mkswap /swapfile
@@ -43,14 +43,19 @@ chmod 700 /var/backups/neni-postgres
 cat << 'CRON' > /etc/cron.daily/neni-pg-backup
 #!/usr/bin/env bash
 set -euo pipefail
-STAMP="$(date +%F_%H%M)"
-BACKUP_FILE="/var/backups/neni-postgres/neni_${STAMP}.sql.gz"
-CONTAINER="$(docker ps --qf 'name=postgres' | head -n1)"
-if [ -n "$CONTAINER" ]; then
-  docker exec "$CONTAINER" pg_dumpall -U neni_app | gzip -9 > "$BACKUP_FILE"
-  chmod 600 "$BACKUP_FILE"
-  find /var/backups/neni-postgres -type f -name '*.sql.gz' -mtime +14 -delete
+umask 077
+DIR=/var/backups/neni-postgres
+mapfile -t databases < <(docker ps -q --filter label=com.docker.compose.project=prod --filter label=com.docker.compose.service=postgres)
+if (( ${#databases[@]} != 1 )); then
+  echo "Se esperaba un único PostgreSQL del proyecto Compose prod" >&2
+  exit 1
 fi
+tmp="$(mktemp "$DIR/.backup.XXXXXX")"
+trap 'rm -f "$tmp"' EXIT
+docker exec "${databases[0]}" sh -ec 'exec pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc' > "$tmp"
+docker exec -i "${databases[0]}" pg_restore --list < "$tmp" >/dev/null
+mv "$tmp" "$DIR/neni_$(date +%F_%H%M%S).dump"
+find "$DIR" -type f -name 'neni_*.dump' -mtime +14 -delete
 CRON
 chmod +x /etc/cron.daily/neni-pg-backup
 

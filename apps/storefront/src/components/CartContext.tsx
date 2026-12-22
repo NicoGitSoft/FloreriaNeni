@@ -8,6 +8,7 @@ import {
 } from "react"
 
 import {
+  StoreError,
   addCartItem,
   createCart,
   getCart,
@@ -93,15 +94,11 @@ export function CartProvider({
         }
 
       } catch (err) {
-        console.warn(
-          "No se pudo recuperar el carrito anterior.",
-          err
-        )
-
-        localStorage.removeItem(
-          STORAGE_KEY
-        )
-
+        if (err instanceof StoreError && err.status === 404) {
+          localStorage.removeItem(STORAGE_KEY)
+        } else {
+          setError("No pudimos recuperar tu carrito. Recarga la página para reintentar.")
+        }
       } finally {
         setLoading(false)
       }
@@ -114,6 +111,13 @@ export function CartProvider({
   Promise<MedusaCart> {
     if (cart) {
       return cart
+    }
+
+    // Preserve the previous cart on a timeout. Never replace it with an empty one.
+    const previous = localStorage.getItem(STORAGE_KEY)
+    if (previous) {
+      const restored = await getCart(previous)
+      if (!restored.completed_at) return restored
     }
 
     const created =

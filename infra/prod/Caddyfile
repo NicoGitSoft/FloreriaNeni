@@ -17,5 +17,7 @@
     max_size 10MB
   }
 
-  reverse_proxy medusa:9000
+  reverse_proxy medusa:9000 {
+    header_up X-Neni-Client-IP {remote_host}
+  }
 }

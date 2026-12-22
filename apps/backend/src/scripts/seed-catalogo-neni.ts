@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path"
 
 import {
   ContainerRegistrationKeys,
+  MedusaError,
   Modules,
   ProductStatus,
 } from "@medusajs/framework/utils"
@@ -287,7 +288,7 @@ async function writeStorefrontPublishableKey(newToken?: string) {
     newToken ?? (currentToken || process.env.NENI_STORE_PUBLISHABLE_KEY)
 
   if (!token?.startsWith("pk_")) {
-    throw new Error(
+    throw new MedusaError(MedusaError.Types.INVALID_DATA,
       "La publishable API key ya existe, pero no se puede recuperar en claro. " +
         "Restaura apps/storefront/.env o revoca esa key desde Admin antes de crear otra."
     )
@@ -363,16 +364,7 @@ export default async function seedCatalogoNeni({
   }
 
 
-  const validHandles = new Set(productos.map((p) => p.handle))
-  const allExistingProducts = await productService.listProducts({}, { take: 250 })
-  const obsoleteIds = allExistingProducts
-    .filter((p) => p.handle && !validHandles.has(p.handle))
-    .map((p) => p.id)
-  if (obsoleteIds.length > 0) {
-    logger.info(`Eliminando ${obsoleteIds.length} productos antiguos fuera del catalogo v3.1...`)
-    await productService.deleteProducts(obsoleteIds)
-  }
-
+  // Bootstrap is additive. Never delete designs, drafts or inventory fixtures.
   logger.info("Preparando recursos de desarrollo Neni...")
 
   const { data: existingRegions } = await query.graph({
@@ -389,7 +381,7 @@ export default async function seedCatalogoNeni({
     (existingChileRegion.currency_code !== "clp" ||
       !existingChileRegion.countries?.some((country) => country?.iso_2 === "cl"))
   ) {
-    throw new Error(
+    throw new MedusaError(MedusaError.Types.INVALID_DATA,
       'Ya existe una región "Chile" incompatible. Corrígela manualmente; el bootstrap no duplicará regiones.'
     )
   }
@@ -593,7 +585,7 @@ export default async function seedCatalogoNeni({
   const shippingProfile = shippingProfiles[0]
 
   if (!shippingProfile) {
-    throw new Error("No existe Shipping Profile default.")
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, "No existe Shipping Profile default.")
   }
 
   const { data: [fulfillmentSetData] } = await query.graph({
@@ -605,7 +597,7 @@ export default async function seedCatalogoNeni({
   const serviceZone = fulfillmentSetData?.service_zones?.[0]
 
   if (!serviceZone) {
-    throw new Error("El fulfillment set Neni no tiene una zona de servicio.")
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, "El fulfillment set Neni no tiene una zona de servicio.")
   }
 
   const shippingOptions =

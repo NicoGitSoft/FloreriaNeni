@@ -1,0 +1,16 @@
+{
+  "date": "2030-01-07",
+  "committedMinutes": 0,
+  "materials": [
+    {"sku":"Rosa", "unit":"vara", "stock":9, "pack":25, "lossPercent":20, "packCLP":18000, "waste":[{"units":1,"reason":"Tallo dañado"}]},
+    {"sku":"Follaje", "unit":"rama", "stock":12, "pack":10, "lossPercent":0, "packCLP":3500},
+    {"sku":"Papel", "unit":"hoja", "stock":8, "pack":20, "lossPercent":0, "packCLP":5000}
+  ],
+  "recipes": [
+    {"handle":"demo-rosa","minutes":20,"dailyLimit":3,"ingredients":[{"sku":"Rosa","units":5},{"sku":"Follaje","units":2},{"sku":"Papel","units":1}]}
+  ],
+  "orders": [
+    {"ref":"T-02","time":"15:30","method":"delivery","zone":"Providencia","items":[{"handle":"demo-rosa","qty":1}]},
+    {"ref":"T-01","time":"11:00","method":"pickup","zone":"Taller","items":[{"handle":"demo-rosa","qty":1}]}
+  ]
+}

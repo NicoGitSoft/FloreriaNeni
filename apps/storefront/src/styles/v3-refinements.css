@@ -140,8 +140,8 @@ body.neni-v3 :is(.product-card__media, .product-card__footer button, .neni-dialo
   outline: 3px solid #bb7688;
   outline-offset: 3px;
 }
-html:has(.neni-quick-dialog[open]),
-body.neni-v3:has(.neni-quick-dialog[open]) { overflow: hidden; }
+html:has(.neni-dialog[open]),
+body.neni-v3:has(.neni-dialog[open]) { overflow: hidden; }
 body.neni-v3 .neni-quick-dialog[open] {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);

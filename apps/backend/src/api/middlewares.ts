@@ -1,3 +1,4 @@
+import { isIP } from 'node:net'
 import {
   configureStoreSearch,
   defineMiddlewares,
@@ -18,6 +19,7 @@ function securityHeaders(
   res: MedusaResponse,
   next: MedusaNextFunction
 ) {
+  res.setHeader('Cache-Control', 'private, no-store')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('X-Frame-Options', 'DENY')
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
@@ -38,15 +40,17 @@ function checkoutRateLimit(
     }
   }
 
-  const rawForwarded =
-    req.headers['cf-connecting-ip'] ?? req.headers['x-forwarded-for']
-  const forwardedIp = Array.isArray(rawForwarded)
-    ? rawForwarded[0]?.trim()
-    : rawForwarded?.split(',')[0]?.trim()
-  const clientIp = forwardedIp || req.ip || 'unknown'
+  // Opt in only on an isolated network where Caddy replaces this header.
+  const forwarded = req.get('x-neni-client-ip')
+  const clientIp = process.env.NENI_BEHIND_CADDY === 'true' && forwarded && isIP(forwarded)
+    ? forwarded : req.socket.remoteAddress || 'unknown'
 
   const current = checkoutHits.get(clientIp)
   if (!current || current.resetAt <= now) {
+    if (!current && checkoutHits.size >= 4096) {
+      res.setHeader('Retry-After', '60')
+      return res.status(429).json({ message: 'Inténtalo nuevamente en un minuto.' })
+    }
     checkoutHits.set(clientIp, { count: 1, resetAt: now + CHECKOUT_WINDOW_MS })
     return next()
   }
@@ -66,10 +70,20 @@ function checkoutRateLimit(
   return next()
 }
 
+// The seed's manual payment provider cannot certify a Webpay authorization.
+function paymentsUnavailable(_req: MedusaRequest, res: MedusaResponse) {
+  return res.status(503).json({
+    message: 'Los pagos en línea aún no están habilitados. Tu carrito sigue disponible.',
+  })
+}
+
 // The product index declares filterable `status` and `sales_channel_ids`, so
 // the route narrows it to published products in the key's sales channels.
 export default defineMiddlewares({
   routes: [
+    { method: ['POST'], matcher: '/store/carts/:id/complete', middlewares: [paymentsUnavailable] },
+    { method: ['POST'], matcher: '/store/payment-collections', middlewares: [paymentsUnavailable] },
+    { method: ['POST'], matcher: '/store/payment-collections/:id/payment-sessions', middlewares: [paymentsUnavailable] },
     {
       matcher: '/store/*',
       middlewares: [securityHeaders],

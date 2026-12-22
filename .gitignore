@@ -40,3 +40,7 @@ dist/
 # Archivos comprimidos y respaldos locales
 *.zip
 *.bak
+
+# Operación local del taller
+/jornadas/
+*.dump

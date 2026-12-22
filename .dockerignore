@@ -1,0 +1,16 @@
+.git
+**/.env*
+**/node_modules
+**/.medusa
+**/dist
+**/.astro
+**/coverage
+**/*.log
+**/*.pem
+**/*.key
+**/*.bak
+**/*.zip
+**/*.sql*
+
+jornadas
+**/*.dump

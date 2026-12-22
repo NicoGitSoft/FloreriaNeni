@@ -31,9 +31,12 @@ export async function POST(
     ),
     today: getChileCivilDate(),
     cartSalesChannelId: cart.sales_channel_id,
-    allowedSalesChannelIds: req.publishable_key_context.sales_channel_ids,
+    allowedSalesChannelIds: req.publishable_key_context?.sales_channel_ids ?? [],
   })
 
+  if (cart.currency_code !== "clp") {
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, "El carrito debe estar en pesos chilenos.")
+  }
   if (!cart.region_id) {
     throw new MedusaError(
       MedusaError.Types.INVALID_DATA,

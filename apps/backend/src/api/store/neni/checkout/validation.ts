@@ -13,7 +13,7 @@ const deliveryAddressSchema = z
 
 export const checkoutRequestSchema = z
   .object({
-    cart_id: z.string().trim().min(1, "No se encontró el carrito."),
+    cart_id: z.string().trim().regex(/^cart_[a-zA-Z0-9_-]{1,100}$/, "Carrito inválido."),
     first_name: z.string().trim().min(1, "Ingresa tu nombre.").max(100),
     last_name: z.string().trim().min(1, "Ingresa tu apellido.").max(100),
     email: z.string().trim().email("Ingresa un email válido.").max(254),
@@ -23,7 +23,7 @@ export const checkoutRequestSchema = z
       .min(8, "Ingresa un teléfono válido.")
       .max(24, "Ingresa un teléfono válido.")
       .refine(
-        (value) => value.replace(/\D/g, "").length >= 8,
+        (value) => /^\+?[0-9 ()-]+$/.test(value) && /^\d{8,15}$/.test(value.replace(/\D/g, "")),
         "Ingresa un teléfono válido."
       ),
     fulfillment_method: z.enum(["pickup", "delivery"]),

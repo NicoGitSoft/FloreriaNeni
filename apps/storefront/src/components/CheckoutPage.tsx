@@ -61,7 +61,7 @@ function fieldsFromCart(cart: MedusaCart): CheckoutFields {
 }
 
 function CheckoutForm() {
-  const { cart, loading, refreshCart, replaceCart } = useCart()
+  const { cart, loading, error: restoreError, refreshCart, replaceCart } = useCart()
   const [fields, setFields] = useState(emptyFields)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -133,25 +133,29 @@ function CheckoutForm() {
   }
 
   if (loading) {
-    return <main className="checkout-page"><p role="status">Cargando tu carrito...</p></main>
+    return <div className="checkout-page"><p role="status">Cargando tu carrito...</p></div>
+  }
+
+  if (!cart && restoreError) {
+    return <div className="checkout-page" role="alert">{restoreError} <a href="/checkout">Reintentar</a></div>
   }
 
   if (!cart?.items?.length) {
     return (
-      <main className="checkout-page checkout-page--empty">
+      <div className="checkout-page checkout-page--empty">
         <a className="checkout-back" href="/">Volver a las flores</a>
-        <span className="checkout-kicker">Checkout Neni</span>
+        <span className="checkout-kicker">Tu carrito · Neni</span>
         <h1>Tu carrito está esperando una flor.</h1>
         <p>Agrega un diseño del taller para continuar con tus datos.</p>
-      </main>
+      </div>
     )
   }
 
   return (
-    <main className="checkout-page">
+    <div className="checkout-page">
       <header className="checkout-heading">
         <a className="checkout-back" href="/">Volver a las flores</a>
-        <span className="checkout-kicker">Checkout Neni</span>
+        <span className="checkout-kicker">Tu carrito · Neni</span>
         <h1>Cuéntanos cómo recibir tu ramo.</h1>
         <p>Guardaremos tus datos en el carrito para que puedas retomarlo después.</p>
       </header>
@@ -312,7 +316,7 @@ function CheckoutForm() {
               />
             </label>
             <p className="checkout-note">
-              Tomaremos esta fecha como referencia y confirmaremos disponibilidad más adelante.
+              La fecha es tentativa. El taller no prepara ramos los domingos.
             </p>
           </fieldset>
 
@@ -320,10 +324,11 @@ function CheckoutForm() {
           {saved && (
             <div className="checkout-success" role="status">
               <strong>Datos guardados en tu carrito.</strong>
-              <p>La fecha que elegiste es una solicitud; la disponibilidad de producción aún está por confirmar.</p>
+              <p>Todavía no se ha enviado un pedido al taller ni se ha reservado una fecha.</p>
             </div>
           )}
 
+          <p className="checkout-note">Por ahora puedes guardar tus datos. Los pedidos y pagos en línea aún no están habilitados.</p>
           <button className="checkout-submit" disabled={saving} type="submit">
             {saving ? "Guardando tus datos..." : "Guardar datos"}
           </button>
@@ -338,7 +343,7 @@ function CheckoutForm() {
                   <strong>{item.product_title ?? item.title ?? "Ramo Neni"}</strong>
                   <small>{item.quantity} {item.quantity === 1 ? "unidad" : "unidades"}</small>
                 </div>
-                <span>{formatCLP(item.total ?? (item.unit_price ?? 0) * item.quantity)}</span>
+                <span>{formatCLP(item.total ?? (item.unit_price === undefined ? undefined : item.unit_price * item.quantity))}</span>
               </article>
             ))}
           </div>
@@ -346,10 +351,10 @@ function CheckoutForm() {
             <span>Subtotal</span>
             <strong>{formatCLP(cart.subtotal ?? cart.total)}</strong>
           </div>
-          <p>El subtotal corresponde al carrito calculado por Medusa.</p>
+          <p>Valores en pesos chilenos. El despacho se cotiza por separado.</p>
         </aside>
       </div>
-    </main>
+    </div>
   )
 }
 

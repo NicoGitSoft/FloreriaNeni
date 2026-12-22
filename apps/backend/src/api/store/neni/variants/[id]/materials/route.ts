@@ -14,6 +14,9 @@ export async function GET(
   req: MedusaRequest,
   res: MedusaResponse
 ) {
+  if (process.env.NODE_ENV === "production") {
+    return res.sendStatus(404)
+  }
   const variantId = req.params.id
   const productService = req.scope.resolve(Modules.PRODUCT)
   const inventoryService = req.scope.resolve(Modules.INVENTORY)

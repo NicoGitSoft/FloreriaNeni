@@ -13,7 +13,7 @@ const mix = (a: number, b: number, alpha: number) => Math.round(a * (1 - alpha) 
 
 // Local photography also supplies a first-paint colour when Canvas is unavailable.
 const bouquetColors = new Map<string, [number, number, number]>([
-  ["12-rosas", [172, 45, 61]],
+  ["doce-rosas", [172, 45, 61]],
   ["alegra", [224, 100, 77]],
   ["borgona", [130, 44, 73]],
   ["camille", [224, 160, 157]],
@@ -27,7 +27,7 @@ const bouquetColors = new Map<string, [number, number, number]>([
   ["ophelia", [233, 161, 128]],
   ["pink-neni", [213, 100, 147]],
   ["rosas-rojas-5u", [155, 42, 54]],
-  ["rosas-rosadas-eucalipto-5u", [220, 147, 161]],
+  ["rosas-rosadas-eucalipto", [220, 147, 161]],
   ["silvestre-atardecer", [213, 122, 79]],
   ["tulipanes", [194, 86, 126]],
 ])

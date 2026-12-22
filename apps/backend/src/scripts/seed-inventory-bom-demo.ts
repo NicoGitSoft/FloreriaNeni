@@ -61,6 +61,9 @@ function isFixtureMaterial(metadata: Record<string, unknown> | null | undefined)
 export default async function seedInventoryBomDemo({
   container,
 }: ExecArgs) {
+  if (process.env.NODE_ENV === "production") {
+    throw new MedusaError(MedusaError.Types.NOT_ALLOWED, "La demo solo se instala en desarrollo.")
+  }
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
   const query = container.resolve(ContainerRegistrationKeys.QUERY)
   const inventoryService = container.resolve(Modules.INVENTORY)

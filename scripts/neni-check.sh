@@ -6,6 +6,11 @@ cd "$ROOT"
 
 echo "→ git diff --check"
 git diff --check
+git diff --cached --check
+
+echo "→ pruebas de tienda, taller y pagos simulados"
+node --test scripts/neni-v3-smoke.test.mjs scripts/neni-webpay.test.mjs
+pnpm neni:test:unit
 
 echo "→ storefront typecheck"
 pnpm --filter @neni/storefront exec tsc --noEmit

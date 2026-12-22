@@ -3,15 +3,15 @@ services:
     image: postgres:15-alpine
     restart: always
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}
     volumes:
       - neni_pg_prod:/var/lib/postgresql/data
     networks:
       - neni_internal
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:?Falta POSTGRES_USER} -d ${POSTGRES_DB:?Falta POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -24,13 +24,13 @@ services:
       --appendonly yes
       --maxmemory 256mb
       --maxmemory-policy noeviction
-      --requirepass ${REDIS_PASSWORD}
+      --requirepass ${REDIS_PASSWORD:?Falta REDIS_PASSWORD}
     volumes:
       - neni_redis_prod:/data
     networks:
       - neni_internal
     healthcheck:
-      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD}", "ping"]
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?Falta REDIS_PASSWORD}", "ping"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -47,17 +47,18 @@ services:
         condition: service_healthy
     environment:
       NODE_ENV: production
+      NENI_BEHIND_CADDY: "true"
       NENI_ENABLE_REDIS_MODULES: "true"
       NENI_SKIP_STOREFRONT_ENV_WRITE: "true"
       MEDUSA_WORKER_MODE: shared
-      MEDUSA_BACKEND_URL: https://${API_DOMAIN}
-      DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
-      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379
-      STORE_CORS: https://${STORE_DOMAIN},https://www.${STORE_DOMAIN}
-      ADMIN_CORS: https://${API_DOMAIN}
-      AUTH_CORS: https://${STORE_DOMAIN},https://www.${STORE_DOMAIN},https://${API_DOMAIN}
-      JWT_SECRET: ${JWT_SECRET}
-      COOKIE_SECRET: ${COOKIE_SECRET}
+      MEDUSA_BACKEND_URL: https://${API_DOMAIN:?Falta API_DOMAIN}
+      DATABASE_URL: postgres://${POSTGRES_USER:?Falta POSTGRES_USER}:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Falta POSTGRES_DB}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?Falta REDIS_PASSWORD}@redis:6379
+      STORE_CORS: https://${STORE_DOMAIN:?Falta STORE_DOMAIN},https://www.${STORE_DOMAIN:?Falta STORE_DOMAIN}
+      ADMIN_CORS: https://${API_DOMAIN:?Falta API_DOMAIN}
+      AUTH_CORS: https://${STORE_DOMAIN:?Falta STORE_DOMAIN},https://www.${STORE_DOMAIN:?Falta STORE_DOMAIN},https://${API_DOMAIN:?Falta API_DOMAIN}
+      JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET}
+      COOKIE_SECRET: ${COOKIE_SECRET:?Falta COOKIE_SECRET}
     networks:
       - neni_internal
     deploy:
@@ -74,8 +75,8 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      API_DOMAIN: ${API_DOMAIN}
-      ACME_EMAIL: ${ACME_EMAIL}
+      API_DOMAIN: ${API_DOMAIN:?Falta API_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Falta ACME_EMAIL}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - neni_caddy_data:/data

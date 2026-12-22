@@ -1,10 +1,9 @@
-import { loadEnv, defineConfig } from '@medusajs/framework/utils'
+import { MedusaError, loadEnv, defineConfig } from '@medusajs/framework/utils'
 
 loadEnv(process.env.NODE_ENV || 'development', process.cwd())
 
 const isProdServerBoot =
   process.env.NODE_ENV === 'production' &&
-  process.env.CI !== 'true' &&
   process.argv.some((arg) => arg === 'start')
 
 const INSECURE_PLACEHOLDERS = new Set([
@@ -16,7 +15,7 @@ const INSECURE_PLACEHOLDERS = new Set([
 
 function assertStrongSecret(name: string, value?: string) {
   if (!value || value.length < 32 || INSECURE_PLACEHOLDERS.has(value)) {
-    throw new Error(
+    throw new MedusaError(MedusaError.Types.INVALID_DATA,
       `[Seguridad Neni] ${name} es inválido o inseguro para producción. Define un secreto aleatorio de al menos 32 caracteres.`
     )
   }
@@ -24,13 +23,22 @@ function assertStrongSecret(name: string, value?: string) {
 
 if (isProdServerBoot) {
   if (!process.env.DATABASE_URL) {
-    throw new Error('[Seguridad Neni] DATABASE_URL es obligatorio en producción.')
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, '[Seguridad Neni] DATABASE_URL es obligatorio en producción.')
   }
   if (!process.env.REDIS_URL) {
-    throw new Error('[Seguridad Neni] REDIS_URL es obligatorio en producción.')
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, '[Seguridad Neni] REDIS_URL es obligatorio en producción.')
   }
   assertStrongSecret('JWT_SECRET', process.env.JWT_SECRET)
   assertStrongSecret('COOKIE_SECRET', process.env.COOKIE_SECRET)
+  if (process.env.JWT_SECRET === process.env.COOKIE_SECRET) {
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, 'JWT_SECRET y COOKIE_SECRET deben ser distintos.')
+  }
+  for (const key of ['STORE_CORS', 'ADMIN_CORS', 'AUTH_CORS']) {
+    const origins = process.env[key]?.split(',').map(origin => origin.trim())
+    if (!origins?.every(origin => /^https:\/\/[a-z0-9.-]+(:[0-9]+)?$/i.test(origin) && new URL(origin).origin === origin)) {
+      throw new MedusaError(MedusaError.Types.INVALID_DATA, key + ' requiere orígenes HTTPS explícitos.')
+    }
+  }
 }
 
 const enableRedisModules =

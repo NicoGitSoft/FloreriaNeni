@@ -17,6 +17,12 @@ const baseHeaders = {
   "x-publishable-api-key": publishableKey,
 }
 
+export class StoreError extends Error {
+  constructor(readonly status: number, message: string) {
+    super(message)
+  }
+}
+
 type MedusaFetchOptions = {
   method?: "GET" | "POST" | "DELETE"
   body?: unknown
@@ -60,9 +66,9 @@ async function medusaFetch<T>(
       (typeof body?.errors?.[0]?.message === "string" && body.errors[0].message) ||
       "No pudimos procesar la solicitud."
 
-    throw new Error(
-      `Medusa respondió ${response.status}: ${detail.slice(0, 240)}`
-    )
+    throw new StoreError(response.status, response.status >= 500
+      ? "El taller no está disponible en este momento. Vuelve a intentarlo."
+      : detail.slice(0, 240))
   }
 
   const text = await response.text()
