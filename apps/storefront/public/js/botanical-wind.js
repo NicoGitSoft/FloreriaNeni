@@ -25,14 +25,16 @@ if (host instanceof HTMLElement) {
       ["rgba(149,77,87,.38)", "rgba(230,181,172,.17)"],
       ["rgba(100,119,87,.35)", "rgba(199,190,151,.16)"],
       ["rgba(170,113,106,.31)", "rgba(245,215,193,.21)"],
-      ["rgba(116,72,84,.27)", "rgba(214,177,179,.14)"]
+      ["rgba(116,72,84,.27)", "rgba(214,177,179,.14)"],
+      ["rgba(107,76,157,.39)", "rgba(176,154,206,.21)"]
     ];
     const random = (a, b) => a + Math.random() * (b - a);
     function createMote(randomX = false) {
       return {
         x: randomX ? random(-width * .1, width) : random(-width * .2, -10),
         y: random(0, height), base: random(0, Math.PI * 2),
-        size: random(6, coarsePointer.matches ? 15 : 24),
+        size: random(8, coarsePointer.matches ? 17 : 24),
+        petal: Math.random() < .36,
         drift: random(.06, .17), fall: random(-.04, .08),
         turn: random(-.005, .005), angle: random(0, Math.PI * 2),
         velocity: 0, palette: palette[Math.floor(Math.random() * palette.length)]
@@ -48,7 +50,7 @@ if (host instanceof HTMLElement) {
       canvas.style.width = width + "px";
       canvas.style.height = height + "px";
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      motes = Array.from({ length: coarsePointer.matches ? 4 : 9 }, () => createMote(true));
+      motes = Array.from({ length: coarsePointer.matches ? 8 : 15 }, () => createMote(true));
     }
     function drawLeaf(mote, time) {
       context.save();
@@ -62,15 +64,21 @@ if (host instanceof HTMLElement) {
       wash.addColorStop(1, shade[0]);
       context.fillStyle = wash;
       context.beginPath();
-      context.moveTo(-1.1, 0);
-      context.bezierCurveTo(-.52, -.12, .14, -1.1, 1.15, -.23);
-      context.bezierCurveTo(.47, .08, .38, .91, -1.1, 0);
+      if (mote.petal) {
+        context.moveTo(-.95, 0);
+        context.bezierCurveTo(-.18, -.35, .36, -1.06, .81, -.38);
+        context.bezierCurveTo(1.12, .55, .12, .72, -.95, 0);
+      } else {
+        context.moveTo(-1.1, 0);
+        context.bezierCurveTo(-.52, -.12, .14, -1.1, 1.15, -.23);
+        context.bezierCurveTo(.47, .08, .38, .91, -1.1, 0);
+      }
       context.fill();
       context.strokeStyle = "rgba(88,77,71,.10)";
       context.lineWidth = .032;
       context.beginPath();
       context.moveTo(-.94, 0);
-      context.quadraticCurveTo(.12, -.28, .96, -.2);
+      context.quadraticCurveTo(.12, -.28, mote.petal ? .45 : .96, -.2);
       context.stroke();
       context.restore();
     }

@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { readFileSync, existsSync } from "node:fs"
+import { readFileSync, readdirSync, existsSync } from "node:fs"
 import { resolve, dirname } from "node:path"
 import { fileURLToPath } from "node:url"
 import { runInNewContext } from "node:vm"
@@ -41,8 +41,29 @@ test("checkout never downloads ambient animation", () => {
   assert.match(checkout, /<CheckoutPage client:load/)
 })
 
-function bootWind(reduced) {
-  const calls = { scheduled: 0, cancelled: 0, cleared: 0, listeners: {}, media: {} }
+test("watercolors are stand-alone vectors and every design is in the gallery", () => {
+  const folder = "apps/storefront/public/images/botanical/acuarela/"
+  const gallery = source(folder + "coleccion.html")
+  const files = readdirSync(resolve(root, folder)).filter(name => name.endsWith(".svg"))
+  const links = [...gallery.matchAll(/href="([^"]+\.svg)"/g)].map(match => match[1])
+  assert.ok(files.length >= 9)
+  assert.deepEqual(links.sort(), files.sort())
+  for (const name of files) {
+    const svg = source(folder + name)
+    assert.match(svg, /<svg [^>]*viewBox="0 0 \d+ \d+"/, name)
+    assert.match(svg, /<(linear|radial)Gradient /, name)
+    assert.doesNotMatch(svg, /<(image|script|foreignObject)\b|data:|href="(?!#)/i, name)
+    const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
+    const known = new Set(ids)
+    assert.equal(ids.length, known.size, name)
+    for (const [, id] of svg.matchAll(/(?:href="#|url\(#)([^")]+)/g)) {
+      assert.ok(known.has(id), name + " missing #" + id)
+    }
+  }
+})
+
+function bootWind(reduced, touch = false) {
+  const calls = { scheduled: 0, cancelled: 0, cleared: 0, fills: 0, listeners: {}, media: {} }
   class Element {
     getBoundingClientRect() { return { width: 900, height: 600, left: 0, top: 0 } }
     addEventListener(name, listener) { calls.listeners["host:" + name] = listener }
@@ -50,7 +71,7 @@ function bootWind(reduced) {
   }
   const draw = {
     setTransform() {}, clearRect() { calls.cleared++ }, beginPath() {}, moveTo() {},
-    bezierCurveTo() {}, quadraticCurveTo() {}, fill() {}, stroke() {},
+    bezierCurveTo() {}, quadraticCurveTo() {}, fill() { calls.fills++ }, stroke() {},
     save() {}, restore() {}, translate() {}, rotate() {}, scale() {},
     createLinearGradient() { return { addColorStop() {} } },
   }
@@ -61,7 +82,7 @@ function bootWind(reduced) {
   const canvas = new Canvas()
   const host = Object.assign(new Element(), { querySelector() { return canvas } })
   const motion = { matches: reduced, addEventListener(name, cb) { calls.media.motion = cb }, removeEventListener() {} }
-  const coarse = { matches: false, addEventListener() {}, removeEventListener() {} }
+  const coarse = { matches: touch, addEventListener() {}, removeEventListener() {} }
   const document = { hidden: false, querySelector() { return host },
     addEventListener(name, cb) { calls.listeners["document:" + name] = cb },
     removeEventListener() {} }
@@ -74,7 +95,7 @@ function bootWind(reduced) {
     document, window, HTMLElement: Element, HTMLCanvasElement: Canvas,
     ResizeObserver: class { observe() {} disconnect() {} },
     IntersectionObserver: class { observe() {} disconnect() {} },
-    requestAnimationFrame() { calls.scheduled++; return calls.scheduled },
+    requestAnimationFrame(cb) { calls.frame = cb; calls.scheduled++; return calls.scheduled },
     cancelAnimationFrame() { calls.cancelled++ },
     Math,
   }, { timeout: 2000 })
@@ -84,6 +105,14 @@ function bootWind(reduced) {
 test("ambient Canvas schedules a frame when motion is allowed", () => {
   const { calls } = bootWind(false)
   assert.equal(calls.scheduled, 1)
+})
+
+test("hero paints eight leaves and petals for touch, fifteen for a fine pointer", () => {
+  for (const touch of [true, false]) {
+    const { calls } = bootWind(false, touch)
+    calls.frame(16)
+    assert.equal(calls.fills, touch ? 8 : 15)
+  }
 })
 
 test("reduced motion disables ambient Canvas without scheduling frames", () => {

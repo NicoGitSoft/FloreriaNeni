@@ -13,7 +13,8 @@
     ["rgba(137,87,93,.29)", "rgba(241,189,181,.1)"],
     ["rgba(99,121,88,.28)", "rgba(204,210,166,.09)"],
     ["rgba(197,130,132,.27)", "rgba(246,210,194,.1)"],
-    ["rgba(150,111,88,.25)", "rgba(228,190,156,.09)"]
+    ["rgba(150,111,88,.25)", "rgba(228,190,156,.09)"],
+    ["rgba(107,76,157,.38)", "rgba(176,154,206,.18)"]
   ]
 
   function mount(host) {
@@ -26,14 +27,15 @@
     let width = 1, height = 1, raf = 0, previous = 0
     let visible = false, disposed = false, leaves = [], pointer = null
     const isDialog = host instanceof HTMLDialogElement
-    const count = () => coarse.matches ? (isDialog ? 2 : 4) : (isDialog ? 4 : 10)
+    const count = () => coarse.matches ? (isDialog ? 3 : 8) : (isDialog ? 5 : 16)
     const active = () => !disposed && visible && !document.hidden && !motion.matches &&
       (!isDialog || host.open)
 
     function mote(randomX = false) {
       return {
         x: randomX ? random(0,width) : random(-50,-8),
-        y: random(0,height), width: random(7,coarse.matches ? 15 : 21),
+        y: random(0,height), width: random(9,coarse.matches ? 17 : 23),
+        petal: Math.random() < .36,
         angle: random(0,Math.PI*2), base: random(0,Math.PI*2),
         vx: random(.06,.18), vy: random(-.035,.09),
         rotation: random(-.005,.005),
@@ -55,22 +57,28 @@
       ctx.save()
       ctx.translate(leaf.x,leaf.y + Math.sin(time*.0007+leaf.base)*5)
       ctx.rotate(leaf.angle)
-      ctx.scale(leaf.width,leaf.width*.58)
+      ctx.scale(leaf.width,leaf.width*(leaf.petal ? 1 : .72))
       const gradient = ctx.createLinearGradient(-1,0,1,0)
       gradient.addColorStop(0,leaf.tone[0])
       gradient.addColorStop(.65,leaf.tone[1])
       gradient.addColorStop(1,leaf.tone[0])
       ctx.fillStyle = gradient
       ctx.beginPath()
-      ctx.moveTo(-1.1,0)
-      ctx.bezierCurveTo(-.6,-.15,.07,-1.32,1.1,-.27)
-      ctx.bezierCurveTo(.6,.14,.12,.97,-1.1,0)
+      if (leaf.petal) {
+        ctx.moveTo(-1,0)
+        ctx.bezierCurveTo(-.18,-.35,.36,-1.06,.81,-.38)
+        ctx.bezierCurveTo(1.12,.55,.12,.72,-1,0)
+      } else {
+        ctx.moveTo(-1.1,0)
+        ctx.bezierCurveTo(-.6,-.15,.07,-1.32,1.1,-.27)
+        ctx.bezierCurveTo(.6,.14,.12,.97,-1.1,0)
+      }
       ctx.fill()
       ctx.strokeStyle = "rgba(93,85,73,.07)"
       ctx.lineWidth = .035
       ctx.beginPath()
       ctx.moveTo(-1,0)
-      ctx.quadraticCurveTo(0,-.32,.86,-.22)
+      ctx.quadraticCurveTo(0,-.32,leaf.petal ? .45 : .86,-.22)
       ctx.stroke()
       ctx.restore()
     }

@@ -72,6 +72,8 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 - Subtotal
 - Recuperar carrito después de recargar
 - Página/ficha de producto
+- [x] Nueve acuarelas SVG en `apps/storefront/public/images/botanical/acuarela/`. Abrir `/images/botanical/acuarela/coleccion.html` para comparar las piezas. Para regenerarlas de forma reproducible, editar `scripts/neni-watercolors.mjs` y ejecutar `node scripts/neni-watercolors.mjs` desde la raíz.
+- [x] Hojas y pétalos en portada, catálogo y vista rápida. Se respeta la preferencia de movimiento reducido y el checkout se mantiene sin animación ambiental.
 
 ---
 

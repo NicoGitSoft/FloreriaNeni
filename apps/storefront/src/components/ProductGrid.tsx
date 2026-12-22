@@ -185,7 +185,7 @@ export default function ProductGrid() {
                   if (variant) void addItem(variant, 1)
                 }}>{busy ? "Agregando…" : "Agregar al carrito +"}</button>
               </div>
-              <img className="neni-quick-dialog__ornament" src="/images/botanical/atelier-bloom.svg" alt="" aria-hidden="true" />
+              <img className="neni-quick-dialog__ornament" src="/images/botanical/acuarela/bruma.svg" alt="" aria-hidden="true" />
             </div>
           </>
         )}
