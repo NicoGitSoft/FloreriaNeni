@@ -26,6 +26,9 @@ export async function POST(
   })
   const checkout = validateCheckoutInput(req.validatedBody, {
     hasItems: Boolean(cart.items?.length),
+    isCompleted: Boolean(
+      (cart as { completed_at?: Date | string | null }).completed_at
+    ),
     today: getChileCivilDate(),
     cartSalesChannelId: cart.sales_channel_id,
     allowedSalesChannelIds: req.publishable_key_context.sales_channel_ids,
@@ -81,6 +84,7 @@ export async function POST(
       email: checkout.email,
       shipping_address: shippingAddress,
       metadata: {
+        ...(cart.metadata ?? {}),
         neni_checkout: {
           fulfillment_method: checkout.fulfillment_method,
           requested_date: checkout.requested_date,

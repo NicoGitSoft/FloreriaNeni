@@ -85,7 +85,12 @@ export function CartProvider({
         const restored =
           await getCart(cartId)
 
-        setCart(restored)
+        if (restored.completed_at) {
+          localStorage.removeItem(STORAGE_KEY)
+          setCart(null)
+        } else {
+          setCart(restored)
+        }
 
       } catch (err) {
         console.warn(

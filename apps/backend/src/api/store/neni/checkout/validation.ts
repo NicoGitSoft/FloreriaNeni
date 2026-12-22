@@ -52,10 +52,16 @@ function isValidCivilDate(value: string): boolean {
   return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value
 }
 
+function normalizeOptionalField(value?: string): string | undefined {
+  const trimmed = value?.trim()
+  return trimmed ? trimmed : undefined
+}
+
 export function validateCheckoutInput(
   input: unknown,
   options: {
     hasItems: boolean
+    isCompleted?: boolean
     today?: string
     cartSalesChannelId?: string | null
     allowedSalesChannelIds?: string[]
@@ -67,6 +73,13 @@ export function validateCheckoutInput(
     throw new MedusaError(
       MedusaError.Types.INVALID_DATA,
       parsed.error.issues[0]?.message ?? "Revisa los datos del checkout."
+    )
+  }
+
+  if (options.isCompleted) {
+    throw new MedusaError(
+      MedusaError.Types.NOT_ALLOWED,
+      "Este carrito ya fue completado y no admite modificaciones."
     )
   }
 
@@ -113,8 +126,32 @@ export function validateCheckoutInput(
     )
   }
 
+  const { delivery_address, ...baseCheckout } = checkout
+
+  if (checkout.fulfillment_method !== "delivery" || !delivery_address) {
+    return {
+      ...baseCheckout,
+      email: checkout.email.toLowerCase(),
+    }
+  }
+
+  const normalizedAddress: NonNullable<CheckoutRequest["delivery_address"]> = {
+    address_1: delivery_address.address_1,
+    city: delivery_address.city,
+    ...(normalizeOptionalField(delivery_address.address_2)
+      ? { address_2: normalizeOptionalField(delivery_address.address_2) }
+      : {}),
+    ...(normalizeOptionalField(delivery_address.province)
+      ? { province: normalizeOptionalField(delivery_address.province) }
+      : {}),
+    ...(normalizeOptionalField(delivery_address.postal_code)
+      ? { postal_code: normalizeOptionalField(delivery_address.postal_code) }
+      : {}),
+  }
+
   return {
-    ...checkout,
+    ...baseCheckout,
     email: checkout.email.toLowerCase(),
+    delivery_address: normalizedAddress,
   }
 }

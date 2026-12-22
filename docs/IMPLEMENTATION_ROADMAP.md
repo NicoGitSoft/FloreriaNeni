@@ -390,3 +390,16 @@ Migrar fotografías desde `public/` hacia almacenamiento administrable:
 Nunca cobrar un pedido hasta poder garantizar:
 
 `precio + materiales + capacidad + cupo + fecha`
+
+---
+
+## Mejoras aplicadas en v3.1 (Higiene técnica y preparación productiva Chile)
+
+- [x] `turbo.json` añadido en la raíz para habilitar pipelines `turbo` v2 (`start`, `lint`, `test`, `backend:dev`, `storefront:dev`).
+- [x] Índice de búsqueda Medusa (`apps/backend/src/search/helpers/pricing.ts`) actualizado a moneda `clp` en lugar de `eur`/`usd`.
+- [x] `seed-catalogo-neni.ts` resiliente en contenedores Docker de producción donde no existe `../storefront`.
+- [x] `medusa-config.ts` preparado para producción: validación estricta de secretos en `medusa start` productivo y activación opcional de módulos Redis (`caching`, `event-bus-redis`, `workflow-engine-redis`, `locking-redis`) vía `NENI_ENABLE_REDIS_MODULES=true`.
+- [x] Eliminadas rutas plantilla abiertas (`/store/custom` y `/admin/custom`), añadidas cabeceras HTTP de seguridad y rate limiting por IP en `POST /store/neni/checkout`.
+- [x] Validación de checkout endurecida: bloqueo de carritos ya completados (`completed_at`), descarte de dirección residual en `pickup`, normalización de opcionales vacíos y preservación de `cart.metadata`.
+- [x] Storefront optimizado: eliminado loop potencial `onerror` en logo de footer, enlazados `favicon.svg` y `favicon.ico`, estilos `v3-refinements.css` en `/checkout`, caché en memoria de región Chile, timeout de red de 12 s y limpieza automática en cliente de carritos completados.
+- [x] Infraestructura productiva añadida en `infra/prod/` (`Dockerfile.backend`, `compose.prod.yaml`, `Caddyfile`, `.env.prod.example`), script de hardening/backups `scripts/neni-prod-harden-ubuntu.sh` y guía `docs/PRODUCTION_CHILE_GUIDE.md`.

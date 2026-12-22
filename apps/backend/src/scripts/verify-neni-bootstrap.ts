@@ -7,31 +7,43 @@ import {
 } from "@medusajs/framework/utils"
 
 const expectedProductHandles = [
-  "petit-mirasol",
-  "rosas-5",
-  "rosas-eucalipto",
-  "triada-amarilla",
-  "mix-del-dia",
-  "romantico-12",
-  "tulipanes-amanecer",
-  "mirasol",
-  "clasico-especial",
-  "berries",
-  "jardin-de-flores",
+  "rosas-rojas-5u",
+  "rosas-rosadas-eucalipto",
+  "pink-neni",
+  "tulipanes",
+  "doce-rosas",
+  "cucu-mix",
+  "girasoles",
+  "silvestre-atardecer",
+  "borgona",
+  "camille",
+  "jardin-mix",
+  "ophelia",
+  "alegra",
+  "der-kuss",
+  "musa",
+  "corona-real",
+  "love-bomb",
 ]
 
 const expectedCatalogPrices: Record<string, number> = {
-  "petit-mirasol": 16000,
-  "rosas-5": 16500,
-  "rosas-eucalipto": 18000,
-  "triada-amarilla": 19000,
-  "mix-del-dia": 25000,
-  "romantico-12": 26000,
-  "tulipanes-amanecer": 26000,
-  mirasol: 29000,
-  "clasico-especial": 30000,
-  berries: 35000,
-  "jardin-de-flores": 44000,
+  "rosas-rojas-5u": 18000,
+  "rosas-rosadas-eucalipto": 18000,
+  "pink-neni": 20000,
+  "tulipanes": 26000,
+  "doce-rosas": 28000,
+  "cucu-mix": 28000,
+  "girasoles": 29000,
+  "silvestre-atardecer": 35000,
+  "borgona": 39000,
+  "camille": 42000,
+  "jardin-mix": 42000,
+  "ophelia": 42000,
+  "alegra": 45000,
+  "der-kuss": 46000,
+  "musa": 46000,
+  "corona-real": 89000,
+  "love-bomb": 139000,
 }
 
 export default async function verifyNeniBootstrap({
@@ -108,15 +120,15 @@ export default async function verifyNeniBootstrap({
   })
 
   const counts = [
-    ["Productos Neni activos", activeProductCount, 11],
-    ["Productos publicados totales", publishedProductCount, 11],
+    ["Productos Neni activos", activeProductCount, 17],
+    ["Productos publicados totales", publishedProductCount, 17],
     ["Regiones Chile", chileRegions.length, 1],
     ["Regiones Chile CLP con país CL", validChileRegions.length, 1],
     ["Sales Channel Neni Web", salesChannels.length, 1],
     ["Stock Location Taller Neni", stockLocations.length, 1],
     ["Publishable API Key Neni Web Storefront", publishableApiKeys.length, 1],
     ["Handles de producto duplicados o ausentes", duplicateProductHandles, 0],
-    ["Precios CLP del catálogo preservados", catalogPricesPreserved, 11],
+    ["Precios CLP del catálogo preservados", catalogPricesPreserved, 17],
   ] as const
 
   for (const [label, actual, expected] of counts) {

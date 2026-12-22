@@ -38,6 +38,11 @@ async function medusaFetch<T>(
           : {}),
       },
 
+      signal:
+        typeof AbortSignal !== "undefined" && "timeout" in AbortSignal
+          ? AbortSignal.timeout(12_000)
+          : undefined,
+
       body:
         options.body !== undefined
           ? JSON.stringify(options.body)
@@ -80,27 +85,40 @@ export type MedusaRegion = {
   currency_code: string
 }
 
+let chileRegionPromise: Promise<MedusaRegion> | null = null
+
 export async function getChileRegion():
 Promise<MedusaRegion> {
-  const data =
-    await medusaFetch<{
-      regions: MedusaRegion[]
-    }>("/store/regions?limit=50")
-
-  const chile =
-    data.regions.find(
-      region =>
-        region.name === "Chile" &&
-        region.currency_code === "clp"
-    )
-
-  if (!chile) {
-    throw new Error(
-      "No se encontró la región Chile / CLP en Medusa."
-    )
+  if (chileRegionPromise) {
+    return chileRegionPromise
   }
 
-  return chile
+  chileRegionPromise = (async () => {
+    const data =
+      await medusaFetch<{
+        regions: MedusaRegion[]
+      }>("/store/regions?limit=50")
+
+    const chile =
+      data.regions.find(
+        region =>
+          region.name === "Chile" &&
+          region.currency_code === "clp"
+      )
+
+    if (!chile) {
+      throw new Error(
+        "No se encontró la región Chile / CLP en Medusa."
+      )
+    }
+
+    return chile
+  })().catch((err) => {
+    chileRegionPromise = null
+    throw err
+  })
+
+  return chileRegionPromise
 }
 
 
@@ -239,6 +257,7 @@ export type MedusaAddress = {
 
 export type MedusaCart = {
   id: string
+  completed_at?: string | null
 
   region_id?: string
   currency_code?: string

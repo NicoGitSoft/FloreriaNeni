@@ -1,6 +1,6 @@
 import type { ExecArgs } from "@medusajs/framework/types"
-import { chmod, readFile, writeFile } from "node:fs/promises"
-import { resolve } from "node:path"
+import { access, chmod, readFile, writeFile } from "node:fs/promises"
+import { dirname, resolve } from "node:path"
 
 import {
   ContainerRegistrationKeys,
@@ -33,217 +33,245 @@ type ProductoNeni = {
 
 
 const productos: ProductoNeni[] = [
-
   {
-    handle: "petit-mirasol",
-    sku: "NENI-PETIT-MIRASOL",
-    name: "Petit Mirasol",
-    price: 16000,
-
-    composition:
-      "5 girasoles + follaje",
-
-    description:
-      "Cinco girasoles acompañados de follaje seleccionado y envueltos en papel. Un diseño pequeño, luminoso y directo.",
-
-    images: [
-      "/images/products/petit-mirasol.jpeg",
-    ],
-  },
-
-
-  {
-    handle: "rosas-5",
-    sku: "NENI-ROSAS-5",
-    name: "Rosas de Cinco",
-    price: 16500,
-
-    composition:
-      "5 rosas + follaje",
-
-    description:
-      "Cinco rosas acompañadas de follaje y terminadas con envoltorio Neni.",
-
-    images: [
-      "/images/products/rosas-5.jpeg",
-    ],
-  },
-
-
-  {
-    handle: "rosas-eucalipto",
-    sku: "NENI-ROSAS-EUCALIPTO",
-    name: "Rosas & Eucalipto",
+    handle: "rosas-rojas-5u",
+    sku: "NENI-ROSAS-ROJAS-5U",
+    name: "Rosas Rojas (5 varas)",
     price: 18000,
-
-    composition:
-      "5 rosas + eucalipto",
-
-    description:
-      "Una composición clásica de rosas acompañada por eucalipto, que aporta textura, movimiento y un acabado natural.",
-
+    composition: "5 rosas rojas + follaje",
+    description: "Cinco rosas rojas seleccionadas acompañadas de follaje fresco y envoltorio de taller Neni.",
     images: [
-      "/images/products/rosas-eucalipto.jpeg",
+      "/images/products/rosas-rojas-5u.jpeg",
     ],
   },
 
-
   {
-    handle: "triada-amarilla",
-    sku: "NENI-TRIADA-AMARILLA",
-    name: "Tríada Amarilla",
-    price: 19000,
-
-    composition:
-      "3 girasoles · 2 rosas amarillas · 1 mini rosa · follaje",
-
-    description:
-      "Una composición en tonos amarillos construida con tres girasoles, rosas y mini rosa, acompañada de follaje.",
-
+    handle: "rosas-rosadas-eucalipto",
+    sku: "NENI-ROSAS-ROSADAS-EUCALIPTO",
+    name: "Rosas Rosadas & Eucalipto",
+    price: 18000,
+    composition: "5 rosas rosadas + eucalipto",
+    description: "Cinco rosas rosadas acompañadas por ramas aromáticas de eucalipto con textura y caída natural.",
     images: [
-      "/images/products/triada-amarilla.jpeg",
+      "/images/products/rosas-rosadas-eucalipto-5u.jpeg",
     ],
   },
 
+  {
+    handle: "pink-neni",
+    sku: "NENI-PINK-NENI",
+    name: "Pink Neni",
+    price: 20000,
+    composition: "Selección en tonos rosados + follaje",
+    description: "Composición delicada y luminosa en paleta rosada con flores frescas del día y sello Neni.",
+    images: [
+      "/images/products/pink-neni-1.jpeg",
+      "/images/products/pink-neni-2.jpeg",
+    ],
+  },
 
   {
-    handle: "mix-del-dia",
-    sku: "NENI-MIX-DIA",
-    name: "Mix del Día",
-    price: 25000,
-
-    composition:
-      "10 varas + follaje variado",
-
-    description:
-      "Una selección de diez varas escogidas entre las flores disponibles durante el día. Cada Mix del Día es diferente y refleja la selección fresca del taller.",
-
+    handle: "tulipanes",
+    sku: "NENI-TULIPANES",
+    name: "Tulipanes",
+    price: 26000,
+    composition: "10 tulipanes frescos de estación",
+    description: "Ramo de tulipanes seleccionados en tonalidades frescas y vibrantes según disponibilidad del taller.",
     images: [
-      "/images/products/mix-del-dia.jpeg",
+      "/images/products/tulipanes.jpeg",
     ],
-
     variable: true,
   },
 
-
   {
-    handle: "romantico-12",
-    sku: "NENI-ROMANTICO-12",
-    name: "Romántico de 12",
-    price: 26000,
-
-    composition:
-      "12 rosas rojas",
-
-    description:
-      "Doce rosas rojas reunidas en un ramo clásico y expresivo.",
-
+    handle: "doce-rosas",
+    sku: "NENI-12-ROSAS",
+    name: "12 Rosas",
+    price: 28000,
+    composition: "12 rosas seleccionadas + follaje",
+    description: "Doce rosas reunidas en un ramo clásico, expresivo y equilibrado con envoltorio Neni.",
     images: [
-      "/images/products/romantico-12.jpeg",
+      "/images/products/12-rosas.jpeg",
     ],
   },
 
-
   {
-    handle: "tulipanes-amanecer",
-    sku: "NENI-TULIPANES-AMANECER",
-    name: "Tulipanes Amanecer",
-    price: 26000,
-
-    composition:
-      "10 tulipanes de un color",
-
-    description:
-      "Diez varas de tulipanes seleccionadas en una sola tonalidad. Trabajamos principalmente colores frescos y cítricos según disponibilidad.",
-
+    handle: "cucu-mix",
+    sku: "NENI-CUCU-MIX",
+    name: "Cucu Mix",
+    price: 28000,
+    composition: "Mix floral fresco del día + follaje",
+    description: "Selección espontánea y colorida de flores frescas de estación armadas cada mañana en el taller.",
     images: [
-      "/images/products/tulipanes-amanecer.jpeg",
+      "/images/products/cucu-mix-1.jpeg",
+      "/images/products/cucu-mix-2.jpeg",
+      "/images/products/cucu-mix-3.jpeg",
+      "/images/products/cucu-mix-4.jpeg",
+      "/images/products/cucu-mix-5.jpeg",
     ],
+    variable: true,
   },
 
-
   {
-    handle: "mirasol",
-    sku: "NENI-MIRASOL",
-    name: "Mirasol",
+    handle: "girasoles",
+    sku: "NENI-GIRASOLES",
+    name: "Girasoles",
     price: 29000,
-
-    composition:
-      "10 girasoles",
-
-    description:
-      "Diez girasoles protagonistas. El color y estilo del papel pueden variar, manteniendo siempre la identidad del diseño.",
-
+    composition: "Girasoles protagonistas + follaje",
+    description: "Girasoles luminosos de tallo firme acompañados de follaje verde y presentación artesanal Neni.",
     images: [
-      "/images/products/mirasol-1.jpeg",
-      "/images/products/mirasol-2.jpeg",
-    ],
-
-    variable: true,
-  },
-
-
-  {
-    handle: "clasico-especial",
-    sku: "NENI-CLASICO-ESPECIAL",
-    name: "Clásico Especial",
-    price: 30000,
-
-    composition:
-      "5 girasoles · 5 rosas rosadas",
-
-    description:
-      "Cinco girasoles y cinco rosas rosadas, sin follaje, creando una composición limpia donde las flores son las protagonistas.",
-
-    images: [
-      "/images/products/clasico-especial.jpeg",
+      "/images/products/girasoles-1.jpeg",
+      "/images/products/girasoles-2.jpeg",
     ],
   },
 
-
   {
-    handle: "berries",
-    sku: "NENI-BERRIES",
-    name: "Berries",
+    handle: "silvestre-atardecer",
+    sku: "NENI-SILVESTRE-ATARDECER",
+    name: "Silvestre Atardecer",
     price: 35000,
-
-    composition:
-      "18 varas",
-
-    description:
-      "Una composición intensa de 18 varas que combina rosas rojas, eryngium, mini rosas fucsias y ranúnculos en tonos morados.",
-
+    composition: "Flores silvestres en tonos cálidos + follaje",
+    description: "Diseño orgánico de aire silvestre con tonalidades cálidas de atardecer, texturas botánicas y movimiento natural.",
     images: [
-      "/images/products/berries.jpeg",
+      "/images/products/silvestre-atardecer.jpeg",
     ],
-  },
-
-
-  {
-    handle: "jardin-de-flores",
-    sku: "NENI-JARDIN-FLORES",
-    name: "Jardín de Flores",
-    price: 44000,
-
-    composition:
-      "20 varas + follaje",
-
-    description:
-      "Nuestro jardín más abundante: veinte varas seleccionadas según las mejores flores disponibles del día, acompañadas por follaje como eucalipto, ruscus o tuya.",
-
-    images: [
-      "/images/products/jardin-flores-1.jpeg",
-      "/images/products/jardin-flores-2.jpeg",
-    ],
-
     variable: true,
   },
 
+  {
+    handle: "borgona",
+    sku: "NENI-BORGONA",
+    name: "Borgoña",
+    price: 39000,
+    composition: "Composición en tonos vino, burdeos y contraste botánico",
+    description: "Ramo de carácter profundo en paleta borgoña y acentos florales intensos con acabado de autor.",
+    images: [
+      "/images/products/borgona.jpeg",
+    ],
+  },
+
+  {
+    handle: "camille",
+    sku: "NENI-CAMILLE",
+    name: "Camille",
+    price: 42000,
+    composition: "Diseño floral romántico de estación + follaje",
+    description: "Composición armónica de inspiración romántica con flores principales de temporada y texturas suaves.",
+    images: [
+      "/images/products/camille.jpeg",
+    ],
+  },
+
+  {
+    handle: "jardin-mix",
+    sku: "NENI-JARDIN-MIX",
+    name: "Jardín Mix",
+    price: 42000,
+    composition: "20 varas variadas de estación + follaje",
+    description: "Un jardín abundante y diverso con las mejores varas frescas del día combinadas con follaje botánico.",
+    images: [
+      "/images/products/jardin-mix-1.jpeg",
+      "/images/products/jardin-mix-2.jpeg",
+      "/images/products/jardin-mix-3.jpeg",
+    ],
+    variable: true,
+  },
+
+  {
+    handle: "ophelia",
+    sku: "NENI-OPHELIA",
+    name: "Ophelia",
+    price: 42000,
+    composition: "Flores nobles en paleta suave y poética + follaje",
+    description: "Arreglo etéreo y expresivo con capas florales delicadas, movimiento orgánico y estética de atelier.",
+    images: [
+      "/images/products/ophelia-1.jpeg",
+      "/images/products/ophelia-2.jpeg",
+      "/images/products/ophelia-3.jpeg",
+    ],
+  },
+
+  {
+    handle: "alegra",
+    sku: "NENI-ALEGRA",
+    name: "Alegra",
+    price: 45000,
+    composition: "Composición vibrante multicolor de alta presencia",
+    description: "Ramo lleno de energía, color y volumen, creado con flores protagonistas de temporada para celebrar en grande.",
+    images: [
+      "/images/products/alegra-1.jpeg",
+      "/images/products/alegra-2.jpeg",
+      "/images/products/alegra-3.jpeg",
+    ],
+    variable: true,
+  },
+
+  {
+    handle: "der-kuss",
+    sku: "NENI-DER-KUSS",
+    name: "Der Kuss",
+    price: 46000,
+    composition: "Diseño de autor inspirado en tonos cálidos y dorados",
+    description: "Composición artística de contrastes ricos, texturas envolventes y presencia escultural.",
+    images: [
+      "/images/products/der-kuss.jpeg",
+    ],
+  },
+
+  {
+    handle: "musa",
+    sku: "NENI-MUSA",
+    name: "Musa",
+    price: 46000,
+    composition: "Selección floral premium de taller + follaje noble",
+    description: "Diseño sofisticado de volumen generoso y silueta elegante, pensado para dejar una impresión memorable.",
+    images: [
+      "/images/products/musa.jpeg",
+    ],
+  },
+
+  {
+    handle: "corona-real",
+    sku: "NENI-CORONA-REAL",
+    name: "Corona Real",
+    price: 89000,
+    composition: "Gran arreglo floral de gala + follajes seleccionados",
+    description: "Pieza floral imponente de gran formato, elaborada con abundancia de flores premium del taller Neni.",
+    images: [
+      "/images/products/corona-real.jpeg",
+    ],
+  },
+
+  {
+    handle: "love-bomb",
+    sku: "NENI-LOVE-BOMB",
+    name: "Love Bomb",
+    price: 139000,
+    composition: "Bouquet monumental de rosas y flores protagonistas",
+    description: "Nuestra creación más espectacular: volumen extraordinario, máxima abundancia floral y presencia inolvidable.",
+    images: [
+      "/images/products/love-bomb.jpeg",
+    ],
+  },
 ]
 
-
 async function writeStorefrontPublishableKey(newToken?: string) {
+  if (process.env.NENI_SKIP_STOREFRONT_ENV_WRITE === "true") {
+    if (newToken) {
+      console.info(`[Neni Bootstrap] PUBLIC_MEDUSA_PUBLISHABLE_KEY=${newToken}`)
+    }
+    return
+  }
+
   const envPath = resolve(process.cwd(), "../storefront/.env")
+  try {
+    await access(dirname(envPath))
+  } catch {
+    if (newToken) {
+      console.info(`[Neni Bootstrap] Storefront fuera del contenedor. PUBLIC_MEDUSA_PUBLISHABLE_KEY=${newToken}`)
+    }
+    return
+  }
   let envContents = ""
 
   try {
@@ -334,6 +362,16 @@ export default async function seedCatalogoNeni({
     return relatedRecords?.some((record) => record.id === relatedId) ?? false
   }
 
+
+  const validHandles = new Set(productos.map((p) => p.handle))
+  const allExistingProducts = await productService.listProducts({}, { take: 250 })
+  const obsoleteIds = allExistingProducts
+    .filter((p) => p.handle && !validHandles.has(p.handle))
+    .map((p) => p.id)
+  if (obsoleteIds.length > 0) {
+    logger.info(`Eliminando ${obsoleteIds.length} productos antiguos fuera del catalogo v3.1...`)
+    await productService.deleteProducts(obsoleteIds)
+  }
 
   logger.info("Preparando recursos de desarrollo Neni...")
 

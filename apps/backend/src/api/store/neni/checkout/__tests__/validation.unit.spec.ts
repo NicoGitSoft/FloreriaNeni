@@ -37,6 +37,16 @@ describe("Neni checkout input validation", () => {
     expect(() => validate(pickupCheckout, false)).toThrow(MedusaError)
   })
 
+  it("rejects an already completed cart", () => {
+    expect(() =>
+      validateCheckoutInput(pickupCheckout, {
+        hasItems: true,
+        isCompleted: true,
+        today,
+      })
+    ).toThrow("completado")
+  })
+
   it("rejects a missing email", () => {
     const { email: _email, ...input } = pickupCheckout
     expect(() => validate(input)).toThrow(MedusaError)
@@ -83,6 +93,31 @@ describe("Neni checkout input validation", () => {
 
   it("allows pickup without a shipping address", () => {
     expect(validate(pickupCheckout).fulfillment_method).toBe("pickup")
+  })
+
+  it("strips any stray delivery_address when fulfillment_method is pickup", () => {
+    const result = validate({
+      ...pickupCheckout,
+      delivery_address: deliveryCheckout.delivery_address,
+    })
+    expect(result.delivery_address).toBeUndefined()
+  })
+
+  it("normalizes empty optional delivery fields to undefined", () => {
+    const result = validate({
+      ...deliveryCheckout,
+      delivery_address: {
+        address_1: "Avenida Italia 123",
+        address_2: "   ",
+        city: "Providencia",
+        province: "",
+        postal_code: "",
+      },
+    })
+    expect(result.delivery_address).toEqual({
+      address_1: "Avenida Italia 123",
+      city: "Providencia",
+    })
   })
 
   it("rejects delivery without an address", () => {
