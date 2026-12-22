@@ -1,0 +1,628 @@
+// Original artwork for Neni. Generate the stand-alone SVGs offline with Node.
+// Each organ is painted in local coordinates. (0, 0) is its attachment point.
+import { writeFileSync, mkdirSync } from "node:fs"
+
+const output = new URL("../apps/storefront/public/images/botanical/acuarela/", import.meta.url)
+mkdirSync(output, { recursive: true })
+
+let seed
+function between(min, max) {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+  return min + ((max - min) * seed) / 4294967296
+}
+
+const n = (x) => Math.round(x * 100) / 100
+const repeat = (count, render) => Array.from({ length: count }, (_, i) => render(i)).join("")
+const point = (x, y) => n(x) + " " + n(y)
+const group = (attrs, body) => `<g ${attrs}>${body}</g>\n`
+const place = (x, y, angle, sx, sy, body) =>
+  group(`transform="translate(${point(x, y)}) rotate(${n(angle)}) scale(${point(sx, sy)})"`, body)
+const paint = (d, fill, opacity = 1) => `<path d="${d}" fill="${fill}" opacity="${n(opacity)}"/>\n`
+const ink = (d, color, width, opacity) =>
+  `<path d="${d}" fill="none" stroke="${color}" stroke-width="${n(width)}" opacity="${n(opacity)}"/>\n`
+const dot = (x, y, r, color, opacity = 1) =>
+  `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${color}" opacity="${n(opacity)}"/>`
+const pigment = (name) => `url(#${name})`
+const pigments = {
+  indigo: ["#160b3f", "#433783", "#889ad4", "#e6edff"],
+  iris: ["#301045", "#71379e", "#c5a7e0", "#f5def1"],
+  rose: ["#671637", "#ae3e69", "#e894ab", "#ffe5da"],
+  peach: ["#903040", "#da6b6f", "#f8b58f", "#fff1c6"],
+  sage: ["#364740", "#507266", "#a7b597", "#ece6ba"],
+  teal: ["#2c3555", "#46657a", "#98b5b2", "#e9e7cc"],
+  honey: ["#763623", "#b9712e", "#f9c65c", "#fff6c5"],
+  plum: ["#321736", "#784164", "#ae709e", "#f0ccdb"],
+}
+
+// A single wet pass after composition keeps the stem and leaf junctions intact.
+// Perturb at two scales, then vary the alpha within the painted area only.
+const wet = `<filter id="wet" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+<feTurbulence baseFrequency=".053" numOctaves="4" seed="19" type="fractalNoise" result="water"/>
+<feDisplacementMap in="SourceGraphic" in2="water" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+<feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="3" result="tooth"/>
+<feDisplacementMap in="edge" in2="tooth" scale=".94" xChannelSelector="R" yChannelSelector="G" result="bleed"/>
+<feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .39 0 0 0 .74" result="grain"/>
+<feComposite in="bleed" in2="grain" operator="in"/>
+</filter>`
+
+const definitions = new Map()
+function define(id, markup) {
+  if (!definitions.has(id)) definitions.set(id, markup)
+}
+function wash(name) {
+  const [throat, shade, tint, light] = pigments[name]
+  define(
+    name,
+    `<radialGradient id="${name}" cx=".48" cy=".98" r=".993">
+<stop stop-color="${throat}"/><stop offset=".23" stop-color="${shade}" stop-opacity=".87"/>
+<stop offset=".63" stop-color="${tint}" stop-opacity=".47"/><stop offset=".95" stop-color="${light}" stop-opacity=".22"/>
+<stop offset="1" stop-color="${tint}" stop-opacity=".52"/></radialGradient>
+<linearGradient id="${name}-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="${shade}" stop-opacity=".57"/><stop offset=".33" stop-color="${tint}" stop-opacity=".1"/>
+<stop offset=".6" stop-color="${light}" stop-opacity=".76"/><stop offset="1" stop-color="${shade}" stop-opacity=".55"/></linearGradient>
+<radialGradient id="${name}-pool"><stop stop-color="${shade}" stop-opacity=".65"/>
+<stop offset=".83" stop-color="${tint}" stop-opacity=".24"/><stop offset="1" stop-color="${tint}" stop-opacity="0"/></radialGradient>`,
+  )
+  return pigment(name)
+}
+
+// The silhouettes have different folds, lips and edges. Their bases overlap
+// beneath the stamens. The second wash ends short of the rim in places.
+const shapes = [
+  "M0 3C-23-7-69-47-56-72C-53-79-56-86-44-90C-34-93-28-104-11-101C7-97 7-105 22-102C35-99 35-91 46-89C68-84 55-48 42-33Q26-13 0 3Z",
+  "M0 3C-10-6-39-26-48-59C-56-85-42-83-34-92C-22-109-10-94 2-98C18-106 36-99 41-88C47-72 60-74 50-51Q39-20 0 3Z",
+  "M0 3C-38-10-55-32-58-58C-62-80-48-76-43-90Q-39-100-21-98C-9-94 1-105 9-103C17-102 14-96 28-95C52-94 49-77 54-66C65-42 19-5 0 3Z",
+  "M0 2C-12-10-51-42-48-66C-50-80-44-97-30-97L-18-94Q-9-104 0-100L12-95Q32-102 39-92C72-60 36-22 0 2Z",
+  "M0 4C-15-6-64-51-45-74C-37-84-39-83-34-94C-22-107-6-91 8-98C37-110 39-89 45-77C61-47 37-20 0 4Z",
+]
+function petal(shape, color, detail) {
+  const id = `p${shape}-${color}${detail ? "-silk" : ""}`
+  if (!definitions.has(id)) {
+    const d = shapes[shape],
+      [dark, mid, , light] = pigments[color]
+    const body =
+      paint(d, wash(color)) +
+      place(0, 0, 2, 0.97, 0.94, paint(d, pigment(color + "-fold"), 0.74)) +
+      place(0, 0, -2, 0.85, 0.81, paint(d, wash(color), 0.49)) +
+      paint("M0 0Q-46-42-38-77C-31-47-18-55-13-38Q-10-19 0 0", mid, 0.14) +
+      paint("M0 0C14-26 33-45 30-69Q15-43 15-40Q11-17 0 0", dark, 0.13) +
+      paint(
+        "M-1 2Q-25-12-40-49C-27-42-17-47-10-39S-4-21 10-31Q34-30 38-51Q28-15-1 2",
+        pigment(color + "-pool"),
+        0.8,
+      ) +
+      paint("M0 0C-14-11-21-27-22-37Q-12-16-7-33T4-41Q0-14 23-44C15-19 23-27 0 0", dark, 0.18) +
+      paint("M0 0Q-47-28-41-77Q-39-46-12-30Q-32-41 0 0", mid, 0.25) +
+      dot(-18, -52, 32, pigment(color + "-pool"), 0.76) +
+      paint(
+        "M-32-48C-29-68-8-53 0-57S12-64 18-72Q22-77 32-68C41-55 9-50 7-39S-22-22-32-48",
+        pigment(color + "-pool"),
+        0.58,
+      ) +
+      ink("M-38-78Q-35-88-23-89M44-67Q48-50 28-32", mid, 0.78, 0.27) +
+      dot(13, -70, 23, pigment(color + "-pool"), 0.55) +
+      ink(d, mid, 0.63, 0.31) +
+      ink("M-7-11Q-26-36-21-59M3-15Q25-40 22-67", dark, 0.56, 0.46) +
+      ink("M-4-18Q-14-55-7-77M3-11Q10-27 15-35", light, 0.74, 0.55) +
+      (detail
+        ? repeat(10, (i) => {
+            const x = between(-32, 32),
+              y = between(-79, -24)
+            return ink(
+              `M0 0Q${point(x * 0.85 + between(-7, 7), y * 0.54)} ${point(x, y)}`,
+              i % 3 ? mid : "#fff",
+              between(0.24, 0.82),
+              between(0.1, 0.47),
+            )
+          }) +
+          repeat(17, () =>
+            dot(between(-18, 18), between(-48, -19), between(0.2, 1.3), mid, between(0.06, 0.23)),
+          )
+        : "")
+    define(id, group(`id="${id}"`, body))
+  }
+  return `<use href="#${id}"/>`
+}
+
+function heart(dark, compact) {
+  const pollen = dark ? "#35213f" : "#db9236"
+  const count = compact ? 17 : 48
+  const rays = repeat(count, (i) => {
+    const angle = (i * 360) / count + between(-4, 4)
+    const y = dark ? between(-26, -14) : between(-39, -17),
+      x = between(-4, 4)
+    return place(
+      0,
+      0,
+      angle,
+      1,
+      1,
+      ink(
+        `M0 0Q${point(x - 4, y * 0.65)} ${point(x, y)}`,
+        i % 4 ? pollen : "#fce3a9",
+        between(0.62, 1.17),
+        0.9,
+      ) +
+        dot(x, y, between(1, 2), pollen) +
+        dot(x - 0.3, y - 0.6, 0.72, "#ffe7ac", 0.89),
+    )
+  })
+  return (
+    dot(0, 0, 23, "#27113f", 0.27) +
+    dot(0, 0, 17, "#251131", 0.45) +
+    rays +
+    dot(0, 0, 12, "#431d39") +
+    dot(-1, -2, 10, dark ? "#512848" : "#e69a2e") +
+    repeat(compact ? 15 : 60, (i) => {
+      const r = Math.sqrt(i / (compact ? 15 : 60)) * 10
+      return dot(
+        r * Math.sin(i * 2.4),
+        r * Math.cos(i * 2.4) - 1,
+        between(0.36, 1.6),
+        i % 3 ? "#49152f" : "#ffe5a0",
+        between(0.4, 1),
+      )
+    })
+  )
+}
+
+function peonyHeart() {
+  // Rolled petals catching the light on only the outer lip.
+  const curl = "M-24 6C-26-9-7-21 8-20Q18-21 23-14C8-19 1-10-3-9Q-19-4-14 10Q-22 14-24 6Z"
+  return (
+    dot(0, 0, 20, "#732342", 0.65) +
+    repeat(13, (i) => {
+      const scale = 1.38 * 0.855 ** i
+      return place(
+        0,
+        0,
+        131 * i,
+        scale,
+        scale,
+        paint(curl, i % 2 ? "#94365b" : "#c85c74", 0.88) +
+          paint(curl, pigment("rose-fold")) +
+          ink("M-26 3C-21-10-8-20 5-20Q14-21 21-15", "#ffe3ca", 1.13, 0.62),
+      )
+    })
+  )
+}
+
+function flower(x, y, radius, angle, kind, detail = true) {
+  const id = kind + (detail ? "-large" : "")
+  if (!definitions.has(id)) {
+    let body = ""
+    function ring(count, size, phase, colors, width, profile) {
+      body += repeat(count, (i) => {
+        const tilt = phase + (i * 360) / count + between(-7, 7)
+        const shape = profile ?? Math.floor(between(0, 3))
+        return place(
+          0,
+          0,
+          tilt,
+          size * width * between(0.92, 1.1),
+          size * between(0.86, 1.04),
+          petal(shape, colors[i % colors.length], detail),
+        )
+      })
+    }
+    if (kind === "anemona") {
+      ring(5, 1, -11, ["indigo", "iris", "indigo"], 1.04)
+      ring(3, 0.78, 38, ["indigo", "iris", "indigo"], 1.21)
+    } else if (kind === "cosmos") {
+      ring(8, 0.98, 24, ["rose", "peach", "rose"], 0.57, 3)
+    } else if (kind === "peonia") {
+      ring(7, 1, 6, ["peach", "rose", "rose"], 1.13)
+      ring(6, 0.8, 36, ["rose", "peach"], 1.22, 4)
+      ring(5, 0.57, -7, ["rose", "plum", "rose"], 1.2)
+      ring(4, 0.41, 18, ["rose"], 1.55, 4)
+    } else if (kind === "malva") {
+      ring(5, 1, 10, ["iris", "plum", "iris"], 0.92, 4)
+    }
+    const scale = kind === "cosmos" ? 0.76 : 1
+    body +=
+      kind === "peonia" ? peonyHeart() : place(0, 0, 0, scale, scale, heart(kind !== "anemona", !detail))
+    define(id, group(`id="${id}"`, body))
+  }
+  return place(
+    x,
+    y,
+    angle,
+    radius / 100,
+    radius * (kind === "anemona" ? 0.0077 : 0.0089),
+    `<use href="#${id}"/>`,
+  )
+}
+
+function leaf(x, y, angle, length, width, color) {
+  const id = "leaf-" + color
+  if (!definitions.has(id)) {
+    const [dark, mid, , light] = pigments[color]
+    const outline = "M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z"
+    define(
+      id,
+      group(
+        `id="${id}"`,
+        paint(outline, wash(color), 0.95) +
+          paint(outline, pigment(color + "-fold"), 0.84) +
+          paint("M0 0Q7-43-11-98Q45-57 8-24Z", mid, 0.28) +
+          dot(-5, -55, 24, pigment(color + "-pool")) +
+          ink("M0 0C-1-27 6-35-10-91", dark, 1.4, 0.58) +
+          ink("M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69", light, 1.15, 0.68),
+      ),
+    )
+  }
+  return place(x, y, angle, width / 48, length / 100, `<use href="#${id}"/>`)
+}
+
+// All offshoots use the same quadratic as their stem, including its tangent.
+function stem([x, y], [cx, cy], [ex, ey], width, nodes = () => "") {
+  const line = `M${point(x, y)}Q${point(cx, cy)} ${point(ex, ey)}`
+  function at(t) {
+    const s = 1 - t
+    const dx = s * (cx - x) + t * (ex - cx),
+      dy = s * (cy - y) + t * (ey - cy)
+    return [
+      s * s * x + 2 * s * t * cx + t * t * ex,
+      s * s * y + 2 * s * t * cy + t * t * ey,
+      (Math.atan2(dx, -dy) * 180) / Math.PI,
+    ]
+  }
+  return ink(line, "#735038", width, 0.77) + ink(line, "#e8b96c", width * 0.42, 0.88) + nodes(at)
+}
+
+function spray(start, control, end, count, size, colors, slim = false) {
+  return stem(
+    start,
+    control,
+    end,
+    Math.max(1.6, size * 0.034),
+    (at) =>
+      repeat(count, (i) => {
+        const [x, y, a] = at(0.14 + (0.78 * i) / count)
+        const side = i % 2 ? 1 : -1
+        const length = size * between(0.83, 1.13) * (1 - (0.42 * i) / count)
+        return leaf(
+          x,
+          y,
+          a + side * between(29, 63),
+          length,
+          side * length * (slim ? 0.29 : 0.57),
+          colors[i % colors.length],
+        )
+      }) + leaf(...at(1), size * 0.52, size * (slim ? 0.14 : 0.26), colors[0]),
+  )
+}
+
+function berries(start, control, end, color) {
+  wash(color)
+  function berry(x, y) {
+    const r = between(4, 8)
+    return (
+      dot(x, y, r, wash(color)) +
+      dot(x, y, r, pigment(color + "-fold")) +
+      dot(x - 1, y - 2, r * 0.32, "#fff7dc", 0.66)
+    )
+  }
+  return stem(
+    start,
+    control,
+    end,
+    1.55,
+    (at) =>
+      repeat(6, (i) => {
+        const [x, y, a] = at(0.24 + i * 0.115)
+        const angle = ((a + (i % 2 ? 44 : -41)) * Math.PI) / 180
+        const dx = Math.sin(angle) * (42 - i * 4),
+          dy = -Math.cos(angle) * (42 - i * 4)
+        return stem([x, y], [x + dx * 0.4, y + dy * 0.73], [x + dx, y + dy], 1.32) + berry(x + dx, y + dy)
+      }) + berry(...end),
+  )
+}
+
+// Nodding campanulas are drawn from the calyx down to a fluted lip.
+function bell(x, y, angle, size, color) {
+  const id = "bell-" + color
+  if (!definitions.has(id)) {
+    const tube =
+      "M0 0C-29 3-12 57-53 69Q-45 83-29 79Q-10 98 10 86C32 93 33 76 52 73C25 66 26 46 20 22Q15 0 0 0Z"
+    const lobe = "M0 0C-13 6 4 69-31 79C-15 100 2 88 12 83Q26 89 32 78C10 59 22 12 0 0Z"
+    const [deep, shade, tint, light] = pigments[color]
+    define(
+      id,
+      group(
+        `id="${id}"`,
+        paint(tube, wash(color)) +
+          paint(tube, pigment(color + "-fold")) +
+          paint("M-50 70Q-3 45 51 73C33 80-27 92-50 70", deep, 0.63) +
+          repeat(5, (i) => {
+            const tip = [i * 6 - 14, 96 - Math.abs(2 - i) * 6]
+            return ink("M0 49Q-1 87 " + point(...tip), "#b37b35", 1.6, 0.93) + dot(...tip, 2.5, "#e6aa44")
+          }) +
+          paint(lobe, tint, 0.76) +
+          paint(lobe, wash(color)) +
+          paint(lobe, pigment(color + "-fold")) +
+          ink("M-43 72C-11 52-26 13-5 3M3 4C20 23 8 51 21 68", shade, 1.6, 0.52) +
+          ink("M-23 80Q-7 92 9 82M-7 16C-14 26-5 44-20 63", light, 2.2, 0.78) +
+          paint("M0-2Q-12 0-22 26L-6 12L-4 26L3 10L19 22Q12 1 0-2", wash("sage")) +
+          ink("M-17 16Q-5-6 9 5", "#5b654f", 1.8, 0.7),
+      ),
+    )
+  }
+  return place(x, y, angle, size, size, `<use href="#${id}"/>`)
+}
+
+function flecks(x, y, spread) {
+  return repeat(16, (i) =>
+    dot(
+      x + between(-spread, spread),
+      y + between(-spread, spread),
+      between(0.7, 3.3),
+      i % 4 ? "#bd792d" : "#804369",
+      between(0.25, 0.82),
+    ),
+  )
+}
+
+function plate(file, title, width, height, draw) {
+  seed = 1729
+  definitions.clear()
+  const body = draw()
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" stroke-linecap="round">
+<title>${title}</title>
+<defs>
+${wet}
+${Array.from(definitions.values()).join("\n")}
+</defs>
+<g filter="url(#wet)">
+${body}
+</g></svg>\n`
+  writeFileSync(new URL(file + ".svg", output), svg)
+}
+
+const silver = ["sage", "teal", "sage"]
+const inkberry = ["indigo", "teal", "plum"]
+const amber = ["honey", "sage", "honey"]
+
+plate(
+  "anemona",
+  "Anémona índigo y hojas de oro",
+  440,
+  540,
+  () =>
+    stem(
+      [222, 521],
+      [178, 377],
+      [235, 181],
+      3.6,
+      (at) =>
+        spray(at(0.17), [143, 345], [68, 340], 5, 60, amber, true) +
+        spray(at(0.31), [280, 343], [360, 311], 4, 68, amber, true) +
+        berries(at(0.11), [274, 405], [314, 377], "honey"),
+    ) +
+    flecks(337, 265, 67) +
+    flecks(84, 284, 56) +
+    flower(235, 181, 186, -12, "anemona"),
+)
+
+plate(
+  "peonia",
+  "Peonía de jardín y salvia",
+  460,
+  520,
+  () =>
+    stem(
+      [193, 503],
+      [273, 368],
+      [217, 193],
+      4,
+      (at) =>
+        spray(at(0.23), [156, 403], [57, 337], 5, 80, silver) +
+        spray(at(0.16), [287, 329], [386, 331], 6, 76, silver, true),
+    ) +
+    flecks(356, 319, 70) +
+    flower(217, 193, 188, 17, "peonia"),
+)
+
+plate(
+  "cosmos",
+  "Cosmos coral y bayas",
+  380,
+  480,
+  () =>
+    stem(
+      [230, 465],
+      [123, 338],
+      [182, 159],
+      3,
+      (at) =>
+        spray(at(0.21), [220, 303], [309, 253], 8, 70, silver, true) +
+        berries(at(0.1), [148, 310], [75, 277], "plum"),
+    ) +
+    flecks(133, 306, 63) +
+    flower(182, 159, 155, 8, "cosmos"),
+)
+
+plate(
+  "malvas",
+  "Malvas lilas en rama",
+  420,
+  580,
+  () =>
+    stem(
+      [230, 565],
+      [130, 317],
+      [262, 139],
+      3.6,
+      (at) =>
+        spray(at(0.12), [82, 427], [71, 322], 5, 74, silver, true) +
+        stem(at(0.25), [270, 310], [335, 308], 2.6) +
+        berries(at(0.45), [130, 190], [99, 120], "honey") +
+        stem(at(0.31), [186, 330], [117, 272], 2.6) +
+        spray(at(0.09), [337, 462], [363, 376], 6, 72, silver),
+    ) +
+    flecks(103, 170, 64) +
+    flower(335, 308, 66, 23, "malva", false) +
+    flower(117, 272, 100, -19, "malva") +
+    flower(262, 139, 134, 12, "malva"),
+)
+
+function lace(start, control, end) {
+  function floret(x, y) {
+    const size = between(0.54, 1.12)
+    return place(
+      x,
+      y,
+      between(0, 360),
+      size,
+      size,
+      repeat(5, (i) => place(0, 0, i * 72, 0.075, 0.098, petal(1, "iris", false))) +
+        dot(0, 0, 2.8, "#88563c") +
+        dot(-0.6, -0.8, 1.4, "#ffe6ad"),
+    )
+  }
+  return stem(
+    start,
+    control,
+    end,
+    1.6,
+    (at) =>
+      repeat(8, (i) => {
+        const [x, y, a] = at(0.38 + 0.068 * i)
+        const angle = ((a + (i % 2 ? -51 : 45)) * Math.PI) / 180
+        const dx = Math.sin(angle) * (55 - i * 4),
+          dy = -Math.cos(angle) * (55 - i * 4)
+        return (
+          stem(
+            [x, y],
+            [x + dx * 0.35, y + dy * 0.71],
+            [x + dx, y + dy],
+            1.2,
+            (branch) =>
+              stem(
+                branch(0.56),
+                [x + dx * 0.76, y + dy * 0.6],
+                [x + dx + dy * 0.39, y + dy - dx * 0.39],
+                1.13,
+              ) + floret(x + dx + dy * 0.39, y + dy - dx * 0.39),
+          ) + floret(x + dx, y + dy)
+        )
+      }) + floret(...end),
+  )
+}
+
+plate(
+  "bruma",
+  "Bruma de flores y bayas",
+  360,
+  530,
+  () =>
+    stem(
+      [194, 509],
+      [115, 316],
+      [147, 198],
+      3.2,
+      (at) =>
+        spray(at(0.09), [24, 317], [72, 222], 8, 78, silver, true) +
+        spray(at(0.14), [278, 366], [296, 265], 7, 77, silver) +
+        berries(at(0.39), [80, 217], [55, 90], "plum") +
+        lace(at(0.33), [224, 231], [277, 132]) +
+        lace(at(1), [156, 124], [189, 44]),
+    ) + flecks(232, 182, 77),
+)
+
+plate(
+  "campanulas",
+  "Campánulas del bosque · margen vertical",
+  340,
+  620,
+  () =>
+    stem(
+      [97, 601],
+      [-4, 58],
+      [141, 52],
+      4,
+      (at) =>
+        stem([141, 52], [166, 52], [170, 80], 3) +
+        stem(at(0.42), [248, 145], [262, 229], 3) +
+        stem(at(0.34), [132, 196], [149, 295], 2.5) +
+        spray(at(0.08), [179, 418], [269, 377], 6, 88, silver, true) +
+        leaf(...at(0.2).slice(0, 2), -21, 138, -34, "teal") +
+        leaf(...at(0.37).slice(0, 2), -18, 110, -27, "sage") +
+        berries(at(0.055), [167, 529], [252, 504], "plum"),
+    ) +
+    flecks(215, 299, 55) +
+    bell(170, 80, -6, 1.05, "iris") +
+    bell(262, 229, 4, 1.1, "indigo") +
+    bell(149, 295, 14, 0.91, "iris"),
+)
+
+plate(
+  "ramillete",
+  "Ramillete de durazno · esquina inferior izquierda",
+  620,
+  450,
+  () =>
+    spray([91, 350], [59, 222], [79, 66], 10, 84, silver, true) +
+    spray([104, 353], [288, 409], [528, 315], 11, 90, silver) +
+    spray([153, 370], [138, 210], [211, 116], 7, 71, amber, true) +
+    berries([75, 289], [155, 158], [133, 114], "plum") +
+    berries([164, 324], [274, 220], [361, 206], "honey") +
+    spray([198, 358], [334, 352], [438, 247], 6, 79, inkberry, true) +
+    flecks(239, 203, 58) +
+    flecks(380, 320, 51) +
+    flower(290, 337, 85, 19, "malva", false) +
+    flower(104, 202, 70, 14, "cosmos", false) +
+    flower(141, 319, 129, -12, "peonia"),
+)
+
+plate(
+  "esquina",
+  "Jardín violeta · esquina superior derecha",
+  610,
+  425,
+  () =>
+    spray([469, 99], [287, 41], [73, 89], 10, 71, silver, true) +
+    spray([511, 71], [562, 243], [529, 368], 9, 74, silver) +
+    berries([415, 61], [289, 148], [192, 122], "plum") +
+    spray([485, 93], [448, 212], [324, 233], 5, 75, inkberry, true) +
+    berries([463, 146], [400, 249], [461, 300], "honey") +
+    flecks(298, 124, 61) +
+    flecks(490, 283, 52) +
+    flower(312, 84, 68, -14, "malva", false) +
+    flower(506, 224, 78, 37, "cosmos", false) +
+    flower(461, 109, 126, -14, "anemona"),
+)
+
+plate("pradera", "Pradera de flores · borde inferior", 1240, 305, () => {
+  let stems = "",
+    blossoms = ""
+  for (const [x, y, r, a, kind] of [
+    [41, 182, 83, -26, "cosmos"],
+    [172, 281, 108, 18, "anemona"],
+    [272, 174, 56, 4, "malva"],
+    [394, 238, 103, 9, "peonia"],
+    [534, 256, 58, 13, "cosmos"],
+    [652, 300, 79, -21, "malva"],
+    [793, 224, 93, 33, "cosmos"],
+    [936, 291, 84, 9, "peonia"],
+    [1036, 168, 103, -15, "anemona"],
+    [1142, 242, 60, -17, "malva"],
+    [1224, 282, 78, 20, "cosmos"],
+  ]) {
+    const root = [x + 28, 319]
+    stems +=
+      stem(root, [x - 17, y + 32], [x, y], 3) +
+      spray(
+        root,
+        [x + 98, y + 47],
+        [x + between(47, 125), y - between(48, 100)],
+        7,
+        76,
+        x % 2 ? inkberry : silver,
+        x % 3 === 0,
+      ) +
+      berries(root, [x - 86, y + 27], [x - 58, y - 61], x % 2 ? "plum" : "honey")
+    blossoms += flower(x, y, r, a, kind, false)
+  }
+  return stems + blossoms
+})
