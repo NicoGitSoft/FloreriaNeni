@@ -1,16 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
-  <g stroke="#6E5A56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
-    <path d="M60 108C60 88 59 72 60 56"/>
-    <path d="M60 86C50 82 43 74 41 65C50 67 57 74 60 86Z"/>
-    <path d="M60 82C70 77 77 69 79 60C70 62 63 70 60 82Z"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17" transform="rotate(45 60 48)"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17" transform="rotate(90 60 48)"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17" transform="rotate(135 60 48)"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17" transform="rotate(180 60 48)"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17" transform="rotate(225 60 48)"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17" transform="rotate(270 60 48)"/>
-    <ellipse cx="60" cy="34" rx="7.5" ry="17" transform="rotate(315 60 48)"/>
-    <circle cx="60" cy="48" r="5.5" fill="#FAF6F0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 306" fill="none">
+  <defs>
+    <radialGradient id="blush" cx=".48" cy=".68" r=".73">
+      <stop stop-color="#bc6573" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#f9e0d1" stop-opacity=".87"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#64735b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M101 297C151 231 97 181 121 119"/>
+    <!-- EXACTLY two symmetrical leaf placements, with individually curved veins. -->
+    <path fill="#B4B99C" d="M122 240C113 196 61 222 25 167C37 225 72 216 122 240Z"/>
+    <path fill="#B4B99C" d="M118 210C126 160 184 171 205 131C191 195 147 180 118 210Z"/>
+    <path stroke-width="1" d="M122 240Q111 220 79 212T39 188M118 210Q128 188 158 177T193 154"/>
+    <path fill="#98a483" d="M119 137Q107 135 95 116L121 125L145 116Q135 133 119 137Z"/>
+  </g>
+  <g stroke="#91525c" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#blush)" d="M113 110C76 86 60 36 89 30C103 29 99 17 120 23C143 13 168 39 145 73L123 108Z"/>
+    <path fill="url(#blush)" d="M119 112C92 116 45 89 42 62C41 48 52 53 58 41C70 24 96 45 105 65Q119 86 119 112Z"/>
+    <path fill="url(#blush)" d="M119 111C120 74 166 19 185 43C190 52 206 46 203 65C200 93 151 116 119 111Z"/>
+    <path stroke-width="1" d="M120 85Q106 59 113 41M131 86Q148 59 169 55M96 85Q85 65 65 58"/>
+    <path fill="#b38849" stroke="#86553b" d="M99 93Q98 85 107 85Q109 77 118 81Q125 75 131 84Q142 82 143 94Q125 109 99 93Z"/>
+    <path fill="url(#blush)" d="M122 129C89 134 40 113 36 86C34 73 48 80 56 73C73 65 90 103 123 97Q143 119 122 129Z"/>
+    <path fill="url(#blush)" d="M85 118C113 124 126 86 155 85C174 85 174 69 194 79C202 88 189 93 186 104C181 125 122 146 85 118Z"/>
+    <path stroke-width=".95" d="M74 92Q86 110 109 108M116 125C136 121 142 98 164 96M143 122Q164 114 172 104"/>
   </g>
 </svg>

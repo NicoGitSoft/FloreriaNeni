@@ -391,7 +391,7 @@ a {
 }
 
 
-.product-card button {
+.product-card__footer button {
   width:
     100%;
 
@@ -418,7 +418,7 @@ a {
 }
 
 
-.product-card button:hover {
+.product-card__footer button:hover {
   opacity:
     .9;
 }
@@ -1084,10 +1084,12 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
 .hero__secondary { color: var(--neni-wine); font-size: .81rem; border-bottom: 1px solid rgba(117,61,74,.35); padding-bottom: .35rem; font-weight: 600; }
 .hero__secondary:hover { border-bottom-color: currentColor; }
 .hero__signature { display: block; margin-top: 3.2rem; color: #977a75; font: italic 1.35rem var(--neni-serif); }
-.hero__composition { z-index: 2; position: relative; align-self: stretch; display: flex; justify-content: center; align-items: center; min-height: 520px; }
-.hero__photo-wrap { position: relative; width: min(100%,470px); height: 100%; max-height: 610px; padding: 17px; background: rgba(255,252,246,.63); box-shadow: 23px 26px 70px rgba(77,61,55,.14); transform: rotate(2deg); }
+.hero__composition { z-index: 2; position: relative; align-self: stretch; display: flex; justify-content: center; align-items: center; min-width: 0; }
+.hero__photo-wrap { position: relative; width: min(100%,470px); aspect-ratio: 3 / 4; padding: 17px; background: rgba(255,252,246,.63); box-shadow: 23px 26px 70px rgba(77,61,55,.14); transform: rotate(2deg); }
 .hero__photo-wrap::before { content: ""; position: absolute; inset: -23px 19px 23px -19px; border: 1px solid rgba(138,100,90,.25); z-index: -1; }
 .hero__photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.hero__photo--brand { object-fit: contain; background: var(--neni-paper); padding: 12%; }
+.hero__composition:has(.hero__photo--brand) .hero__photo-note { display: none; }
 .hero__photo-note { position: absolute; right: -2%; bottom: 9%; font-size: .64rem; letter-spacing: .18em; color: var(--neni-wine); writing-mode: vertical-rl; }
 .hero__illustration { position: absolute; width: min(35%,185px); height: auto; bottom: -1.5rem; left: -10%; opacity: .8; transform: rotate(-18deg); pointer-events: none; }
 .hero__bottom-note { position: absolute; left: clamp(1.5rem,7vw,8.5rem); bottom: 2.2rem; color: #a1827a; font-size: .62rem; font-weight: 600; letter-spacing: .17em; }
@@ -1120,9 +1122,22 @@ body.neni-v3 .product-card:hover,body.neni-v3 .product-card:focus-within { trans
 .product-card__media { display: block; position: relative; width: 100%; border: 0; background: #eee3da; padding: 0; overflow: clip; aspect-ratio: 4/4.5; cursor: pointer; border-radius: 2px 38px 0 0; }
 .product-card__media > img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 850ms var(--neni-motion); }
 .product-card:hover .product-card__media > img,.product-card:focus-within .product-card__media > img { transform: scale(1.035); }
-.product-card__preview { position: absolute; left: 1rem; bottom: 1rem; padding: .64rem 1rem; background: rgba(255,251,246,.88); backdrop-filter: blur(8px); border-radius: 99px; font-size: .73rem; font-weight: 600; opacity: 0; transform: translateY(7px); transition: opacity var(--neni-speed),transform var(--neni-speed); }
-.product-card:hover .product-card__preview,.product-card:focus-within .product-card__preview { opacity: 1; transform: none; }
-.product-card__edition { position: absolute; top: 1rem; left: 1rem; font-size: .62rem; font-weight: 700; letter-spacing: .13em; color: #6e4550; padding: .5rem .72rem; background: rgba(255,250,246,.89); border-radius: 2px 14px 2px 14px; }
+.product-card__preview, .product-card__edition {
+  position: absolute;
+  left: .9rem;
+  max-width: calc(100% - 1.8rem);
+  color: #542b37;
+  background: #fffaf3;
+  box-shadow: 0 2px 10px #32162633;
+  font-weight: 700;
+}
+.product-card__preview { bottom: .9rem; padding: .65rem 1rem; border-radius: 99px; font-size: .8rem; }
+.product-card__media:is(:hover, :focus-visible) .product-card__preview {
+  background: #602d3c;
+  color: white;
+  outline: 1px solid #fffaf3;
+}
+.product-card__edition { top: .9rem; font-size: .62rem; letter-spacing: .13em; padding: .5rem .72rem; }
 body.neni-v3 .product-card__content { padding: 1.3rem 1.4rem 1.6rem; }
 body.neni-v3 .product-card h3 { font: 400 clamp(1.95rem,2.5vw,2.55rem)/1 var(--neni-serif); letter-spacing: -.025em; }
 body.neni-v3 .product-card .composition { min-height: 0; margin: .65rem 0; color: #8a5964; font-size: .79rem; line-height: 1.5; }
@@ -1168,7 +1183,6 @@ body.neni-v3 .footer { min-height: 0; display: block; padding: 4rem clamp(1.4rem
 .neni-cart-dialog .cart-summary__checkout { width: 100%; text-align: center; background: var(--neni-wine); padding: 1rem; }
 .neni-quick-dialog { width: min(850px,calc(100% - 2rem)); border-radius: 3px 35px 3px 35px; }
 .neni-quick-dialog__content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.9fr); gap: 1.5rem; padding: 1.4rem; }
-.neni-quick-dialog__content img { width: 100%; height: 430px; object-fit: cover; }
 .neni-quick-dialog__text { align-self: center; padding: 1rem; }
 .neni-quick-dialog__text p { line-height: 1.8; color: var(--neni-muted); }
 .neni-quick-dialog__text strong { display: block; margin: 1.2rem 0; font-size: 1.25rem; }
@@ -1203,8 +1217,7 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   body.neni-v3 .hero { min-height: 0; padding: 4rem 1.4rem 5rem; grid-template-columns: 1fr; gap: 3rem; }
   body.neni-v3 .hero h1 { max-width: 580px; font-size: clamp(4.2rem,15vw,7rem); }
   body.neni-v3 .hero__copy > p { margin: 1.5rem 0; }
-  .hero__composition { min-height: 380px; height: 68vw; max-height: 550px; }
-  .hero__photo-wrap { max-width: 75%; }
+  .hero__photo-wrap { max-width: min(80%, 390px); }
   .hero__illustration { left: 1%; bottom: -2rem; }
   .hero__signature { margin-top: 2rem; }
   .hero__bottom-note { display: none; }
@@ -1216,7 +1229,6 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   .footer__inner,.footer__bottom { align-items: flex-start; flex-direction: column; gap: 2rem; }
   .footer__side { text-align: left; }
   .neni-quick-dialog__content { grid-template-columns: 1fr; }
-  .neni-quick-dialog__content img { height: min(36dvh,320px); }
 }
 @media (max-width: 560px) {
   .top-ribbon { font-size: .53rem; padding: .6rem; }
@@ -1230,11 +1242,7 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   .manifesto-strip { gap: .75rem; min-height: 80px; }
   .manifesto-strip span { font-size: 1.3rem; }
   body.neni-v3 .products-grid { grid-template-columns: 1fr; }
-  body.neni-v3 .product-card__preview { opacity: 1; transform: none; }
   .neni-cart-dialog { width: 100%; }
-}
-@media (hover: none) {
-  .product-card__preview { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1265,15 +1273,14 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   transition: opacity 700ms var(--neni-motion), transform 850ms var(--neni-motion);
 }
 @media (hover:hover) {
-  .product-card:hover .product-card__secondary,.product-card:focus-within .product-card__secondary { opacity: 1; }
+  .product-card__media:hover > img.product-card__secondary { opacity: 1; }
 }
+.product-card__media:focus-visible > img.product-card__secondary { opacity: 1; }
 .neni-quick-dialog__gallery { min-width: 0; }
-.neni-quick-dialog__gallery > img { display: block; width: 100%; height: 430px; object-fit: cover; }
 .neni-quick-dialog__thumbnails { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .7rem; }
 .neni-quick-dialog__thumbnails button { width: 62px; height: 72px; flex: 0 0 auto; padding: 3px; border: 1px solid var(--neni-border); background: #fffbf5; cursor: pointer; }
 .neni-quick-dialog__thumbnails button[aria-pressed="true"] { border: 2px solid var(--neni-wine); }
 .neni-quick-dialog__thumbnails button > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 760px) {
-  .neni-quick-dialog__gallery > img { height: min(36dvh,320px); }
   .neni-quick-dialog__thumbnails button > img { height: 100%; }
 }

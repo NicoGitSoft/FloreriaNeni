@@ -11,6 +11,33 @@ const cache = new Map<string, FloralTone>()
 const clamp = (n: number, low: number, high: number) => Math.max(low, Math.min(high, n))
 const mix = (a: number, b: number, alpha: number) => Math.round(a * (1 - alpha) + b * alpha)
 
+// Local photography also supplies a first-paint colour when Canvas is unavailable.
+const bouquetColors = new Map<string, [number, number, number]>([
+  ["12-rosas", [172, 45, 61]],
+  ["alegra", [224, 100, 77]],
+  ["borgona", [130, 44, 73]],
+  ["camille", [224, 160, 157]],
+  ["corona-real", [186, 149, 109]],
+  ["cucu-mix", [204, 112, 132]],
+  ["der-kuss", [207, 142, 68]],
+  ["girasoles", [232, 171, 48]],
+  ["jardin-mix", [214, 136, 149]],
+  ["love-bomb", [179, 50, 79]],
+  ["musa", [181, 114, 151]],
+  ["ophelia", [233, 161, 128]],
+  ["pink-neni", [213, 100, 147]],
+  ["rosas-rojas-5u", [155, 42, 54]],
+  ["rosas-rosadas-eucalipto-5u", [220, 147, 161]],
+  ["silvestre-atardecer", [213, 122, 79]],
+  ["tulipanes", [194, 86, 126]],
+])
+
+export function fallbackTone(handle: string, image?: string): FloralTone | null {
+  const stem = image?.split("/").pop()?.replace(/(-\d)?\.jpeg$/i, "")
+  const rgb = bouquetColors.get(handle) ?? bouquetColors.get(stem ?? "")
+  return rgb ? floralTone(...rgb) : null
+}
+
 export function selectFloralTone(
   rgba: Uint8ClampedArray,
   width: number,
@@ -49,6 +76,10 @@ export function selectFloralTone(
   const best = bins.reduce((a, b) => b.weight > a.weight ? b : a)
   if (best.weight < 1) return null
   const r = best.r / best.weight, g = best.g / best.weight, b = best.b / best.weight
+  return floralTone(r, g, b)
+}
+
+function floralTone(r: number, g: number, b: number): FloralTone {
   // Marfil + selected bouquet chroma: keep the surface light and text legible.
   return {
     wash: `rgb(${mix(r, 250, .82)} ${mix(g, 246, .82)} ${mix(b, 239, .82)})`,
@@ -72,7 +103,7 @@ export function toneFromImage(image: HTMLImageElement): FloralTone | null {
     if (palette) cache.set(key, palette)
     return palette
   } catch {
-    // External photography without CORS / tainted canvas: neutral CSS fallback.
+    // External photography without CORS / tainted canvas: use the bouquet fallback.
     return null
   }
 }

@@ -140,6 +140,16 @@ body.neni-v3 :is(.product-card__media, .product-card__footer button, .neni-dialo
   outline: 3px solid #bb7688;
   outline-offset: 3px;
 }
+html:has(.neni-quick-dialog[open]),
+body.neni-v3:has(.neni-quick-dialog[open]) { overflow: hidden; }
+body.neni-v3 .neni-quick-dialog[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+body.neni-v3 .neni-quick-dialog .neni-dialog__header {
+  padding: .75rem 1.25rem;
+  gap: .75rem;
+}
 /* Elevated, flower-tinted quick-view (native dialog stays above the page wind). */
 body.neni-v3 .neni-quick-dialog {
   --flower-wash: #f3e7df;
@@ -149,7 +159,8 @@ body.neni-v3 .neni-quick-dialog {
   isolation: isolate;
   width: min(960px, calc(100% - 1.6rem));
   padding: 0;
-  overflow: auto;
+  overflow: hidden;
+  max-width: none;
   border: 1px solid color-mix(in srgb, var(--flower-frame), white 40%);
   border-radius: 3px 38px 3px 38px;
   background:
@@ -157,25 +168,17 @@ body.neni-v3 .neni-quick-dialog {
     radial-gradient(ellipse at 8% 4%, rgba(217,170,156,.15), transparent 55%),
     #fffaf5;
 }
-body.neni-v3 .neni-quick-dialog::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: -9%; bottom: 5%;
-  width: 36%;
-  aspect-ratio: 360 / 460;
-  background: url("/images/botanical/atelier-bloom.svg") center / contain no-repeat;
-  transform: rotate(19deg);
-  opacity: .13;
-  pointer-events: none;
-}
 body.neni-v3 .neni-quick-dialog > .floral-scene__canvas { z-index: 0; }
 body.neni-v3 .neni-quick-dialog > :not(.floral-scene__canvas) { position: relative; z-index: 1; }
 body.neni-v3 .neni-quick-dialog__content {
   position: relative;
   gap: clamp(1rem,3vw,2.3rem);
-  padding: clamp(1.2rem,3vw,2.4rem);
-  overflow: hidden;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
 }
 body.neni-v3 .neni-quick-dialog__gallery { padding: 0 13px 13px 0; }
 body.neni-v3 .neni-quick-dialog__frame {
@@ -194,14 +197,19 @@ body.neni-v3 .neni-quick-dialog__frame::before {
 body.neni-v3 .neni-quick-dialog__frame > img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  height: auto;
-  max-height: 515px;
-  object-fit: cover;
+  height: clamp(180px, 92dvh - 250px, 515px);
+  object-fit: contain;
+  background: var(--flower-wash);
   border-radius: 3px 32px 3px 27px;
 }
 body.neni-v3 .neni-quick-dialog__text { position: relative; z-index: 1; }
-body.neni-v3 .neni-quick-dialog__text h2 { color: #453a36; }
+body.neni-v3 .neni-quick-dialog__text h2 {
+  margin: 0;
+  color: #453a36;
+  font: 400 clamp(2rem, 4vw, 3.5rem)/1.05 var(--neni-serif);
+}
+body.neni-v3 .neni-quick-dialog__text .composition { color: var(--neni-wine); font-weight: 600; }
+body.neni-v3 .neni-quick-dialog__text small { font: 600 .76rem var(--neni-sans); }
 body.neni-v3 .neni-quick-dialog__text strong { color: var(--flower-ink); }
 body.neni-v3 .neni-quick-dialog__ornament {
   position: absolute;
@@ -211,7 +219,7 @@ body.neni-v3 .neni-quick-dialog__ornament {
   height: auto;
   object-fit: contain;
   opacity: .27;
-  right: .3rem; bottom: -1.7rem;
+  right: 1.4rem; bottom: 1.4rem;
   transform: rotate(17deg);
 }
 body.neni-v3 .neni-quick-dialog__text > button {
@@ -238,6 +246,7 @@ body.neni-v3 .neni-dialog__close:focus-visible {
   background: var(--neni-wine);
   color: #fff;
 }
+body.neni-v3 .neni-quick-dialog__thumbnails { margin-top: 1.4rem; }
 body.neni-v3 .neni-quick-dialog__thumbnails button {
   border-radius: 3px 12px 3px 12px;
   transition: transform .24s ease, border-color .24s ease;
@@ -248,8 +257,11 @@ body.neni-v3 .neni-quick-dialog__thumbnails button:hover { transform: translateY
   body.neni-v3 .brand img { width: 108px; max-height: 63px; }
   body.neni-v3 .catalog { padding-inline: 1.1rem; }
   body.neni-v3 .neni-quick-dialog { max-height: 91dvh; width: calc(100% - 1rem); }
-  body.neni-v3 .neni-quick-dialog__content { grid-template-columns: 1fr; padding: 1.1rem; gap: 1rem; }
-  body.neni-v3 .neni-quick-dialog__frame > img { max-height: min(42dvh, 355px); }
+  body.neni-v3 .neni-quick-dialog__content { grid-template-columns: minmax(0, 1fr); padding: 1.1rem; gap: 1rem; }
+  body.neni-v3 .neni-quick-dialog__frame > img { height: clamp(170px, 35dvh, 355px); }
+  body.neni-v3 .neni-quick-dialog__text { padding: 0; }
+  body.neni-v3 .neni-quick-dialog__text p { margin: .6rem 0; line-height: 1.5; }
+  body.neni-v3 .neni-quick-dialog__thumbnails button { width: 46px; height: 52px; }
   body.neni-v3 .neni-quick-dialog__gallery { padding: 0 10px 10px 0; }
   body.neni-v3 .neni-quick-dialog__ornament { width: 92px; opacity: .16; }
   body.neni-v3 .catalog::before { opacity: .12; background-size: 210px auto; }
@@ -278,40 +290,3 @@ body.neni-v3 .footer::before {
 }
 body.neni-v3 .footer > * { position: relative; z-index: 1; }
 body.neni-v3 .product-card .product-card__media:hover { opacity: 1; }
-
-/* === NENI V3.1 HOTFIX: CONTRAST & MODAL SCROLL === */
-/* Contraste nitido para CTA sobre fotografia de producto */
-[class*="card"] button,
-[class*="product"] a[class*="cta"],
-[class*="overlay"] span,
-.product-card-cta,
-.card-hover-cta {
-  color: inherit;
-}
-
-/* Ocultar barras de desplazamiento toscas y evitar overflow horizontal en modal/drawer */
-dialog,
-[role="dialog"],
-[class*="modal"],
-[class*="Modal"],
-[class*="quickview"] {
-  overflow-x: hidden !important;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(94, 35, 46, 0.25) transparent;
-}
-
-dialog::-webkit-scrollbar,
-[role="dialog"]::-webkit-scrollbar,
-[class*="modal"]::-webkit-scrollbar,
-[class*="Modal"]::-webkit-scrollbar {
-  width: 5px;
-  height: 0px;
-}
-
-dialog::-webkit-scrollbar-thumb,
-[role="dialog"]::-webkit-scrollbar-thumb,
-[class*="modal"]::-webkit-scrollbar-thumb,
-[class*="Modal"]::-webkit-scrollbar-thumb {
-  background: rgba(94, 35, 46, 0.28);
-  border-radius: 999px;
-}

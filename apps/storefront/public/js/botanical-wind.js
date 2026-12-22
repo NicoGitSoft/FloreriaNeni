@@ -33,7 +33,7 @@ if (host instanceof HTMLElement) {
         x: randomX ? random(-width * .1, width) : random(-width * .2, -10),
         y: random(0, height), base: random(0, Math.PI * 2),
         size: random(6, coarsePointer.matches ? 15 : 24),
-        drift: random(.11, .29), fall: random(-.04, .08),
+        drift: random(.06, .17), fall: random(-.04, .08),
         turn: random(-.005, .005), angle: random(0, Math.PI * 2),
         velocity: 0, palette: palette[Math.floor(Math.random() * palette.length)]
       };
@@ -48,7 +48,7 @@ if (host instanceof HTMLElement) {
       canvas.style.width = width + "px";
       canvas.style.height = height + "px";
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      motes = Array.from({ length: coarsePointer.matches ? 5 : 14 }, () => createMote(true));
+      motes = Array.from({ length: coarsePointer.matches ? 4 : 9 }, () => createMote(true));
     }
     function drawLeaf(mote, time) {
       context.save();
@@ -63,14 +63,14 @@ if (host instanceof HTMLElement) {
       context.fillStyle = wash;
       context.beginPath();
       context.moveTo(-1.1, 0);
-      context.bezierCurveTo(-.55, -.82, .62, -.78, 1.15, 0);
-      context.bezierCurveTo(.5, .82, -.48, .65, -1.1, 0);
+      context.bezierCurveTo(-.52, -.12, .14, -1.1, 1.15, -.23);
+      context.bezierCurveTo(.47, .08, .38, .91, -1.1, 0);
       context.fill();
       context.strokeStyle = "rgba(88,77,71,.10)";
       context.lineWidth = .032;
       context.beginPath();
       context.moveTo(-.94, 0);
-      context.quadraticCurveTo(.12, -.11, 1.08, 0);
+      context.quadraticCurveTo(.12, -.28, .96, -.2);
       context.stroke();
       context.restore();
     }

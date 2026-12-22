@@ -26,7 +26,7 @@
     let width = 1, height = 1, raf = 0, previous = 0
     let visible = false, disposed = false, leaves = [], pointer = null
     const isDialog = host instanceof HTMLDialogElement
-    const count = () => coarse.matches ? (isDialog ? 3 : 7) : (isDialog ? 7 : 18)
+    const count = () => coarse.matches ? (isDialog ? 2 : 4) : (isDialog ? 4 : 10)
     const active = () => !disposed && visible && !document.hidden && !motion.matches &&
       (!isDialog || host.open)
 
@@ -35,7 +35,7 @@
         x: randomX ? random(0,width) : random(-50,-8),
         y: random(0,height), width: random(7,coarse.matches ? 15 : 21),
         angle: random(0,Math.PI*2), base: random(0,Math.PI*2),
-        vx: random(.13,.34), vy: random(-.035,.09),
+        vx: random(.06,.18), vy: random(-.035,.09),
         rotation: random(-.005,.005),
         tone: palette[Math.floor(Math.random()*palette.length)]
       }
@@ -63,14 +63,14 @@
       ctx.fillStyle = gradient
       ctx.beginPath()
       ctx.moveTo(-1.1,0)
-      ctx.bezierCurveTo(-.45,-.91,.51,-.83,1.1,0)
-      ctx.bezierCurveTo(.41,.9,-.6,.86,-1.1,0)
+      ctx.bezierCurveTo(-.6,-.15,.07,-1.32,1.1,-.27)
+      ctx.bezierCurveTo(.6,.14,.12,.97,-1.1,0)
       ctx.fill()
       ctx.strokeStyle = "rgba(93,85,73,.07)"
       ctx.lineWidth = .035
       ctx.beginPath()
       ctx.moveTo(-1,0)
-      ctx.quadraticCurveTo(0,-.08,1,0)
+      ctx.quadraticCurveTo(0,-.32,.86,-.22)
       ctx.stroke()
       ctx.restore()
     }
