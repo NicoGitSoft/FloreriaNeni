@@ -2,7 +2,7 @@
 
 **Rama v3.1 · Desarrollo y pruebas.** La tienda muestra el catálogo, conserva el carrito y guarda una preferencia de retiro o despacho. Guardar datos no envía un pedido al taller, no reserva flores y no cobra. El planificador funciona con una jornada ingresada manualmente.
 
-[Auditoría y pendientes](AUDITORIA.md) · [Reglas de Denise](docs/NENI_PRODUCTION_LOGIC.md) · [Hoja de ruta](docs/IMPLEMENTATION_ROADMAP.md)
+[Auditoría y pendientes](AUDITORIA.md) · [Reglas de Denise](docs/NENI_PRODUCTION_LOGIC.md) · [Hoja de ruta](docs/IMPLEMENTATION_ROADMAP.md) · [Ecosistema open source e-commerce](docs/ECOSISTEMA_OPEN_SOURCE_ECOMMERCE.md)
 
 ## Levantar el entorno local
 
