@@ -36,3 +36,7 @@ infra/dev/.env
 node_modules/
 .medusa/
 dist/
+
+# Archivos comprimidos y respaldos locales
+*.zip
+*.bak
