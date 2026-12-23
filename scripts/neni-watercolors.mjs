@@ -133,64 +133,106 @@ function petal(shape, color, detail) {
   return `<use href="#${id}"/>`
 }
 
+// Bleed pigment into a transparent edge instead of outlining the receptacle.
+function pool(id, light, middle, shadow) {
+  define(
+    id,
+    `<radialGradient id="${id}" cx=".48" cy=".48" fx=".39" fy=".32" r=".5">
+<stop stop-color="${light}"/><stop offset=".42" stop-color="${middle}" stop-opacity=".94"/>
+<stop offset=".68" stop-color="${shadow}" stop-opacity=".77"/>
+<stop offset=".86" stop-color="${shadow}" stop-opacity=".32"/>
+<stop offset="1" stop-color="${shadow}" stop-opacity="0"/></radialGradient>`,
+  )
+  return pigment(id)
+}
+
 function heart(dark, compact) {
-  const pollen = dark ? "#35213f" : "#db9236"
+  const pollen = dark ? "#764446" : "#ca7634"
+  const depth = pool("depth", "#140f24", "#301736", "#45183a")
+  const glaze = dark
+    ? pool("mulberry", "#db9182", "#7f3646", "#401837")
+    : pool("saffron", "#ffedac", "#f7ae42", "#933c23")
+  const bud = dark ? "umber" : "ochre"
+  const pollenWash = dark
+    ? pool("russetPollen", "#ffdab1", "#cc794f", "#953f40")
+    : pool("amberPollen", "#fff2b9", "#efac48", "#bc552a")
+  define(
+    bud,
+    group(
+      `id="${bud}"`,
+      dot(0, -0.5, 2.2, pollenWash, 0.46) +
+        paint("M-.7 1C-2 .4-1.2-1.6-.2-1.9S1.5-1.1 1.3-.3Q.8 1.4-.7 1", pollen, 0.49) +
+        paint("M-1.3-.3Q-.1-2.6 1.2-1Q.4-.9.1-.1Z", dark ? "#ffd2a1" : "#ffda83", 0.59) +
+        ink("M-.9-.7l.65-.65", "#fffbe5", 0.42, 0.62),
+    ),
+  )
   const count = compact ? 17 : 48
   const rays = repeat(count, (i) => {
-    const angle = (i * 360) / count + between(-4, 4)
-    const y = dark ? between(-26, -14) : between(-39, -17),
-      x = between(-4, 4)
+    const angle = (i * 360) / count + between(-7, 7)
+    const y = dark ? between(-25, -12) : between(-35, -13)
+    const x = between(-5, 5)
+    const width = between(0.21, 0.53)
+    const size = between(0.47, 1.08)
+    const filament = i % 4 ? (dark ? "#e5a178" : "#ecab55") : "#ffe1a3"
     return place(
       0,
       0,
       angle,
       1,
       1,
-      ink(
-        `M0 0Q${point(x - 4, y * 0.65)} ${point(x, y)}`,
-        i % 4 ? pollen : "#fce3a9",
-        between(0.62, 1.17),
-        0.9,
-      ) +
-        dot(x, y, between(1, 2), pollen) +
-        dot(x - 0.3, y - 0.6, 0.72, "#ffe7ac", 0.89),
+      ink(`M-1 -5Q${point(x * 2, y * 0.72)} ${point(x, y)}`, filament, width, 0.73) +
+        place(x, y, x * 17, size * (0.73 + 0.21 * Math.sin(i)), size, `<use href="#${bud}"/>`),
+    )
+  })
+  const flecks = repeat(compact ? 15 : 60, (i) => {
+    const r = Math.sqrt(i / (compact ? 15 : 60)) * 9.5
+    const a = i * 2.4 + 0.35 * Math.sin(i)
+    const size = between(0.19, 0.93)
+    const tone = i % 3 ? "#562037" : "#fff1af"
+    return place(
+      r * Math.sin(a),
+      r * Math.cos(a) - 1,
+      i * 104,
+      size,
+      size,
+      paint("M-1 .5Q-1-1.4.7-.65Q1.4.9-1 .5", tone, between(0.26, 0.72)),
     )
   })
   return (
-    dot(0, 0, 23, "#27113f", 0.27) +
-    dot(0, 0, 17, "#251131", 0.45) +
+    dot(0, 0, 29, depth, 0.66) +
+    dot(1, 2, 19, depth, 0.89) +
     rays +
-    dot(0, 0, 12, "#431d39") +
-    dot(-1, -2, 10, dark ? "#512848" : "#e69a2e") +
-    repeat(compact ? 15 : 60, (i) => {
-      const r = Math.sqrt(i / (compact ? 15 : 60)) * 10
-      return dot(
-        r * Math.sin(i * 2.4),
-        r * Math.cos(i * 2.4) - 1,
-        between(0.36, 1.6),
-        i % 3 ? "#49152f" : "#ffe5a0",
-        between(0.4, 1),
-      )
-    })
+    dot(0, 0, 13, depth, 0.84) +
+    dot(0, -1, 13, glaze, 0.95) +
+    paint("M-9-3Q-9-9-4-9C-1-9 2-12 7-6Q12-2 7 3L4 6Q-2 8-6 5Q-10 2-9-3Z", glaze, 0.62) +
+    flecks
   )
 }
 
 function peonyHeart() {
-  // Rolled petals catching the light on only the outer lip.
-  const curl = "M-24 6C-26-9-7-21 8-20Q18-21 23-14C8-19 1-10-3-9Q-19-4-14 10Q-22 14-24 6Z"
+  const lake = pool("lake", "#611030", "#952a4b", "#de6474")
+  const lip = pool("lip", "#ffedc3", "#ffc7b4", "#dd6778")
+  const folds = [
+    "M-26 4C-29-12-18-17-8-21Q-1-26 7-22Q20-23 23-12C11-19 3-10-4-8Q-19-5-15 12Q-23 14-26 4Z",
+    "M-23 11C-27-12-5-20 4-17Q18-19 23-8C5-12-6 0-11 9Q-17 15-23 11Z",
+    "M-27 3Q-27-12-9-13C1-16 9-26 23-9Q4-12-8 3Q-22 13-27 3Z",
+  ]
   return (
-    dot(0, 0, 20, "#732342", 0.65) +
-    repeat(13, (i) => {
-      const scale = 1.38 * 0.855 ** i
+    dot(0, 0, 36, lake, 0.67) +
+    repeat(11, (i) => {
+      const size = 1.15 * 0.83 ** i
+      const curl = folds[i % 3]
       return place(
-        0,
-        0,
-        131 * i,
-        scale,
-        scale,
-        paint(curl, i % 2 ? "#94365b" : "#c85c74", 0.88) +
-          paint(curl, pigment("rose-fold")) +
-          ink("M-26 3C-21-10-8-20 5-20Q14-21 21-15", "#ffe3ca", 1.13, 0.62),
+        2 * Math.sin(i),
+        Math.cos(i * 0.8),
+        136 * i + 26 * Math.sin(i),
+        size,
+        size,
+        paint(curl, i % 2 ? "#9c3059" : "#da7883", 0.52) +
+          paint(curl, pigment("rose-fold"), 0.73) +
+          dot(-8, -6, 15, lake, 0.38) +
+          paint(curl, lip, 0.51) +
+          paint("M-19-9Q-7-21 14-16Q5-15-4-11Q-13-12-19-9", lip, 0.43),
       )
     })
   )
@@ -231,7 +273,9 @@ function flower(x, y, radius, angle, kind, detail = true) {
     body = group(`transform="scale(1 ${kind === "anemona" ? 0.77 : 0.89})" filter="url(#petals)"`, body)
     const scale = kind === "cosmos" ? 0.76 : 1
     body +=
-      kind === "peonia" ? peonyHeart() : place(0, 0, 0, scale, scale, heart(kind !== "anemona", !detail))
+      kind === "peonia"
+        ? group(`filter="url(#petals)"`, peonyHeart())
+        : place(0, 0, 0, scale, scale, heart(kind !== "anemona", !detail))
     define(id, group(`id="${id}"`, body))
   }
   return place(x, y, angle, radius / 100, radius / 100, `<use href="#${id}"/>`)
