@@ -90,6 +90,7 @@ export async function POST(
         ...(cart.metadata ?? {}),
         neni_checkout: {
           fulfillment_method: checkout.fulfillment_method,
+          gift_message: checkout.gift_message ?? "",
           requested_date: checkout.requested_date,
           first_name: checkout.first_name,
           last_name: checkout.last_name,

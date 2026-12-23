@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { whatsapp } from "../lib/contact"
 import { fallbackTone, toneFromImage, type FloralTone } from "../lib/floralPalette"
 import {
   formatCLP, getProductImage, getProductPrice, getProductVariantId,
@@ -26,7 +27,13 @@ function productPhotos(product: MedusaProduct) {
   return [...photos]
 }
 
+function searchable(text: string) {
+  return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+}
+
 export default function ProductGrid() {
+  const [search, setSearch] = useState("")
+  const [order, setOrder] = useState("original")
   const [products, setProducts] = useState<MedusaProduct[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -99,6 +106,20 @@ export default function ProductGrid() {
     return tone ? { "--flower-wash": tone.wash, "--flower-ink": tone.ink, "--flower-frame": tone.frame } as CSSProperties : {}
   }
 
+  const query = searchable(search.trim())
+  const visible = products.filter(product =>
+    searchable([product.title, product.metadata?.composition, product.description].join(" ")).includes(query)
+  )
+  if (order === "title") visible.sort((a, b) => a.title.localeCompare(b.title, "es-CL"))
+  if (order === "asc" || order === "desc") {
+    visible.sort((a, b) => {
+      const left = getProductPrice(a)
+      const right = getProductPrice(b)
+      if (left === undefined || right === undefined) return Number(left === undefined) - Number(right === undefined)
+      return order === "asc" ? left - right : right - left
+    })
+  }
+
   const selectedPrice = selected ? getProductPrice(selected) : undefined
 
   if (loading) return <p className="catalog-feedback" role="status">Estamos preparando las flores del taller…</p>
@@ -108,8 +129,26 @@ export default function ProductGrid() {
   return (
     <>
       {cartError && <p className="catalog-feedback" role="alert">{cartError}</p>}
+      <div className="collection-tools">
+        <label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <input aria-label="Buscar en la colección" type="search" placeholder="Buscar un ramo o una flor"
+            value={search} onChange={event => setSearch(event.target.value)} />
+        </label>
+        <span role="status">{visible.length === 1 ? "1 diseño" : visible.length + " diseños"}</span>
+        <select aria-label="Ordenar colección" value={order} onChange={event => setOrder(event.target.value)}>
+          <option value="original">Selección del taller</option>
+          <option value="asc">Menor precio primero</option>
+          <option value="desc">Mayor precio primero</option>
+          <option value="title">Nombre, A a Z</option>
+        </select>
+      </div>
+      {!visible.length && <p className="catalog-feedback">No encontramos ese diseño.{" "}
+        <button type="button" onClick={() => setSearch("")}>Ver toda la colección</button></p>}
       <div className="products-grid">
-        {products.map((product, index) => {
+        {visible.map(product => {
           const [image, secondary] = productPhotos(product)
           const price = getProductPrice(product)
           const variantId = getProductVariantId(product)
@@ -124,7 +163,7 @@ export default function ProductGrid() {
                   {secondary && <img className="product-card__secondary" src={secondary}
                     alt="" loading="lazy" decoding="async"
                     onError={event => { event.currentTarget.style.display = "none" }} />}
-                  <span className="product-card__edition">{index < 3 ? "DESTACADO DEL TALLER" : "HECHO A MANO"}</span>
+                  <span className="product-card__edition">{products.indexOf(product) < 3 ? "DESTACADO DEL TALLER" : "HECHO A MANO"}</span>
                   <span className="product-card__preview">Ver este diseño <span aria-hidden="true" className="link-arrow" /></span>
                 </button>
               </div>
@@ -206,6 +245,8 @@ export default function ProductGrid() {
                   const variant = getProductVariantId(selected)
                   if (variant) void addItem(variant, 1)
                 }}>{busy ? "Agregando…" : "Agregar al carrito +"}</button>
+                <a className="ask-workshop" href={whatsapp(`Hola, Neni. Me gustaría consultar por el ramo ${selected.title}.`)}
+                  target="_blank" rel="noopener noreferrer">Consultar este ramo por WhatsApp</a>
               </div>
               <img className="neni-quick-dialog__ornament" src="/images/botanical/acuarela/bruma.svg" alt="" aria-hidden="true" />
             </div>

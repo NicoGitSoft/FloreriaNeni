@@ -33,6 +33,11 @@ function validate(input: unknown, hasItems = true) {
 }
 
 describe("Neni checkout input validation", () => {
+  it("trims optional dedications and limits card length", () => {
+    expect(validate({ ...pickupCheckout, gift_message: "  Con cariño  " }).gift_message).toBe("Con cariño")
+    expect(() => validate({ ...deliveryCheckout, gift_message: "a".repeat(401) })).toThrow(MedusaError)
+  })
+
   it("rejects an empty cart", () => {
     expect(() => validate(pickupCheckout, false)).toThrow(MedusaError)
   })

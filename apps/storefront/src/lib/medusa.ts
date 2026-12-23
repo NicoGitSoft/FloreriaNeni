@@ -244,6 +244,7 @@ export type MedusaCartLineItem = {
 export type NeniCheckoutMetadata = {
   fulfillment_method?: "pickup" | "delivery"
   requested_date?: string
+  gift_message?: string
   first_name?: string
   last_name?: string
   phone?: string
@@ -286,6 +287,7 @@ export type NeniCheckoutInput = {
   phone: string
   fulfillment_method: "pickup" | "delivery"
   requested_date: string
+  gift_message?: string
   delivery_address?: {
     address_1: string
     address_2?: string

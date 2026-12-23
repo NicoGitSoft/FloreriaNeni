@@ -1,0 +1,67 @@
+.collection-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .6rem 1.5rem;
+  margin: 0 auto 2rem;
+  color: var(--neni-wine);
+  font: 500 .86rem var(--neni-sans);
+}
+.collection-tools label {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  border-bottom: 1px solid #85473d66;
+  width: min(100%, 320px);
+  margin-right: auto;
+}
+.collection-tools input, .collection-tools select {
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+}
+.collection-tools input { width: 100%; min-width: 0; }
+.collection-tools select {
+  border-bottom: 1px solid #85473d66;
+  border-radius: 0;
+  appearance: none;
+  cursor: pointer;
+  padding-right: 1.45rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath fill='none' stroke='%236d3040' stroke-width='1.5' d='M2 2l6 6 6-6'/%3E%3C/svg%3E") right center / .85rem auto no-repeat;
+}
+.ask-workshop, .gift-card button, .catalog-feedback button {
+  color: var(--flower-ink, var(--neni-wine));
+  text-decoration: underline;
+  text-underline-offset: .25em;
+  text-decoration-thickness: 1px;
+  padding-block: .8rem;
+  min-height: 44px;
+  font: 500 .92rem/1.5 var(--neni-sans);
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: block;
+  text-align: left;
+}
+.gift-card textarea {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #85473d66;
+  border-radius: 4px 22px;
+  margin: .7rem 0;
+  color: inherit;
+  background: var(--neni-paper);
+  font: 400 1rem/1.5 var(--neni-sans);
+  resize: vertical;
+}
+.gift-card summary { cursor: pointer; padding-block: .8rem; }
+.gift-card button:disabled { opacity: .5; }
+@media (max-width: 720px) {
+  .collection-tools { justify-content: space-between; gap: .5rem; }
+  .collection-tools label { width: 100%; }
+  .collection-tools select { max-width: 70%; }
+}

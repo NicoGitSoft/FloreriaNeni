@@ -27,6 +27,7 @@ export const checkoutRequestSchema = z
         "Ingresa un teléfono válido."
       ),
     fulfillment_method: z.enum(["pickup", "delivery"]),
+    gift_message: z.string().trim().max(400, "La dedicatoria admite hasta 400 caracteres.").optional(),
     requested_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Elige una fecha válida."),
     delivery_address: deliveryAddressSchema.optional(),
   })

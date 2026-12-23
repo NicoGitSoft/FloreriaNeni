@@ -4,6 +4,7 @@ import {
   type FormEvent,
 } from "react"
 
+import "../styles/commerce.css"
 import { CartProvider, useCart } from "./CartContext"
 import {
   formatCLP,
@@ -19,6 +20,7 @@ type CheckoutFields = {
   email: string
   phone: string
   fulfillment_method: "pickup" | "delivery"
+  gift_message: string
   requested_date: string
   address_1: string
   address_2: string
@@ -33,6 +35,7 @@ const emptyFields: CheckoutFields = {
   email: "",
   phone: "",
   fulfillment_method: "pickup",
+  gift_message: "",
   requested_date: "",
   address_1: "",
   address_2: "",
@@ -51,6 +54,7 @@ function fieldsFromCart(cart: MedusaCart): CheckoutFields {
     email: cart.email ?? "",
     phone: saved?.phone ?? address?.phone ?? "",
     fulfillment_method: saved?.fulfillment_method ?? "pickup",
+    gift_message: saved?.gift_message ?? "",
     requested_date: saved?.requested_date ?? "",
     address_1: address?.address_1 ?? "",
     address_2: address?.address_2 ?? "",
@@ -98,6 +102,7 @@ function CheckoutForm() {
       email: fields.email,
       phone: fields.phone,
       fulfillment_method: fields.fulfillment_method,
+      gift_message: fields.gift_message.trim(),
       requested_date: fields.requested_date,
       ...(fields.fulfillment_method === "delivery"
         ? {
@@ -164,6 +169,7 @@ function CheckoutForm() {
         <form className="checkout-form" onSubmit={submitCheckout}>
           <fieldset className="checkout-fieldset">
             <legend>Datos de contacto</legend>
+            <p className="checkout-note">Puedes continuar como invitado, sin crear una cuenta.</p>
             <div className="checkout-fields checkout-fields--two">
               <label>
                 Nombre
@@ -320,6 +326,22 @@ function CheckoutForm() {
             </p>
           </fieldset>
 
+          <fieldset className="checkout-fieldset gift-card">
+            <legend>Una tarjeta para tu ramo</legend>
+            <label htmlFor="gift-message">Dedicatoria opcional</label>
+            <textarea id="gift-message" name="gift_message" rows={4} maxLength={400}
+              placeholder="Escribe tu mensaje y recuerda firmarlo."
+              value={fields.gift_message} onChange={event => updateField("gift_message", event.target.value)} />
+            <small>{fields.gift_message.length} / 400</small>
+            <details>
+              <summary>Ideas para acompañar tus flores</summary>
+              {["Gracias por hacer más bonitos mis días.", "Te abrazo en este momento de dolor. Mis más sinceras condolencias."].map(message =>
+                <button key={message} type="button" disabled={fields.gift_message.length + message.length + 1 > 400}
+                  onClick={() => updateField("gift_message", [fields.gift_message, message].filter(Boolean).join("\n"))}>
+                  Añadir «{message}»
+                </button>)}
+            </details>
+          </fieldset>
           {error && <p className="checkout-error" role="alert">{error}</p>}
           {saved && (
             <div className="checkout-success" role="status">
