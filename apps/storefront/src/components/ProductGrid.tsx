@@ -154,7 +154,11 @@ export default function ProductGrid() {
             <div className="neni-dialog__header">
               <span className="section-kicker">UN DISEÑO DEL TALLER</span>
               <button type="button" className="neni-dialog__close" aria-label="Cerrar detalle" autoFocus
-                onClick={() => dialogRef.current?.close()}>×</button>
+                onClick={() => dialogRef.current?.close()}>
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M4 4L14 14M14 4L4 14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+              </button>
             </div>
             <div className="neni-quick-dialog__content">
               <div className="neni-quick-dialog__gallery">

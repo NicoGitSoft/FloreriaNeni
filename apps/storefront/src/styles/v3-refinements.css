@@ -140,6 +140,9 @@ html:has(.neni-dialog[open]),
 body.neni-v3:has(.neni-dialog[open]) { overflow: hidden; }
 body.neni-v3 .neni-quick-dialog[open] {
   display: grid;
+  /* A definite block size keeps WebKit from collapsing the scrollable row. */
+  height: min(90vh, 780px);
+  height: min(91svh, 780px);
   grid-template-rows: auto minmax(0, 1fr);
 }
 body.neni-v3 .neni-quick-dialog .neni-dialog__header {
@@ -171,6 +174,9 @@ body.neni-v3 .neni-quick-dialog__content {
   gap: clamp(1rem,3vw,2.3rem);
   padding: clamp(1rem, 2.5vw, 2rem);
   min-height: 0;
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-content: safe center;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -193,7 +199,8 @@ body.neni-v3 .neni-quick-dialog__frame::before {
 body.neni-v3 .neni-quick-dialog__frame > img {
   display: block;
   width: 100%;
-  height: clamp(180px, 92dvh - 250px, 515px);
+  height: clamp(180px, 90vh - 250px, 515px);
+  height: clamp(180px, 91svh - 250px, 515px);
   object-fit: contain;
   background: var(--flower-wash);
   border-radius: 3px 32px 3px 27px;
@@ -234,11 +241,15 @@ body.neni-v3 .neni-quick-dialog__text > button:focus-visible {
 body.neni-v3 .neni-quick-dialog__text > button:active { transform: scale(.97); }
 body.neni-v3 .neni-dialog__close {
   position: relative;
-  transition: transform .25s ease, background-color .25s ease, color .25s ease;
+  width: 44px;
+  height: 44px;
+  appearance: none;
+  padding: 0;
+  line-height: 1;
+  transition: background-color .25s ease, color .25s ease;
 }
 body.neni-v3 .neni-dialog__close:hover,
 body.neni-v3 .neni-dialog__close:focus-visible {
-  transform: rotate(8deg) scale(1.14);
   background: var(--neni-wine);
   color: #fff;
 }
@@ -254,8 +265,12 @@ body.neni-v3 .neni-quick-dialog__thumbnails button:hover { transform: translateY
   body.neni-v3 .catalog { padding-inline: 1.1rem; }
   body.neni-v3 .neni-quick-dialog { max-height: 91dvh; width: calc(100% - 1rem); }
   body.neni-v3 .neni-quick-dialog__content { grid-template-columns: minmax(0, 1fr); padding: 1.1rem; gap: 1rem; }
-  body.neni-v3 .neni-quick-dialog__frame > img { height: clamp(170px, 35dvh, 355px); }
-  body.neni-v3 .neni-quick-dialog__text { padding: 0; }
+  body.neni-v3 .neni-quick-dialog__frame > img {
+    height: clamp(165px, 90vh - 460px, 355px);
+    height: clamp(165px, 91svh - 460px, 355px);
+  }
+  body.neni-v3 .neni-quick-dialog__text { padding: 0 0 1rem; }
+  body.neni-v3 .neni-quick-dialog__text strong { margin: .75rem 0; }
   body.neni-v3 .neni-quick-dialog__text p { margin: .6rem 0; line-height: 1.5; }
   body.neni-v3 .neni-quick-dialog__thumbnails button { width: 46px; height: 52px; }
   body.neni-v3 .neni-quick-dialog__gallery { padding: 0 10px 10px 0; }
