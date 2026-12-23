@@ -66,8 +66,10 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   const gallery = source(folder + "coleccion.html")
   const files = readdirSync(resolve(root, folder)).filter(name => name.endsWith(".svg"))
   const links = [...gallery.matchAll(/href="([^"]+\.svg)"/g)].map(match => match[1])
-  assert.ok(files.length >= 9)
+  assert.ok(files.length >= 15)
   assert.deepEqual(links.sort(), files.sort())
+  const thumbnails = [...gallery.matchAll(/src="([^"]+\.svg)"/g)].map(match => match[1])
+  assert.deepEqual(thumbnails.sort(), files)
   const layers = "apps/storefront/public/images/botanical/brisa/"
   const sections = readdirSync(resolve(root, layers)).filter(name => name.endsWith(".svg"))
   assert.equal(sections.length, 7)

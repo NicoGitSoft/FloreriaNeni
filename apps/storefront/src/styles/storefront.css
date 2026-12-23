@@ -1021,9 +1021,8 @@ body.neni-v3 .site-header {
   max-width: none; position: sticky; top: 0; z-index: 30;
   padding: .62rem clamp(1.4rem,5vw,6.2rem);
   min-height: 86px; margin: 0;
-  background: rgba(250,247,240,.82);
+  background: #faf7f0;
   border-bottom: 1px solid rgba(112,73,76,.12);
-  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   box-shadow: 0 8px 22px rgba(54,43,39,.027);
 }
 body.neni-v3 .brand img { width: 112px; height: auto; max-height: 64px; object-fit: contain; }
