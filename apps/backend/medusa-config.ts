@@ -69,59 +69,56 @@ module.exports = defineConfig({
       ? { backendUrl: process.env.MEDUSA_BACKEND_URL }
       : {}),
   },
-  ...(enableRedisModules
-    ? {
-        featureFlags: {
-          caching: true,
-        },
-        modules: [
-          {
-            resolve: '@medusajs/medusa/caching',
-            options: {
-              providers: [
-                {
-                  resolve: '@medusajs/medusa/caching-redis',
-                  id: 'caching-redis',
-                  is_default: true,
-                  options: {
-                    redisUrl:
-                      process.env.CACHE_REDIS_URL || process.env.REDIS_URL,
-                  },
-                },
-              ],
-            },
-          },
-          {
-            resolve: '@medusajs/medusa/event-bus-redis',
-            options: {
-              redisUrl: process.env.REDIS_URL,
-            },
-          },
-          {
-            resolve: '@medusajs/medusa/workflow-engine-redis',
-            options: {
-              redis: {
-                redisUrl: process.env.REDIS_URL,
+  ...(enableRedisModules ? { featureFlags: { caching: true } } : {}),
+  modules: [
+    { resolve: './src/modules/reviews' },
+    ...(enableRedisModules ? [
+      {
+        resolve: '@medusajs/medusa/caching',
+        options: {
+          providers: [
+            {
+              resolve: '@medusajs/medusa/caching-redis',
+              id: 'caching-redis',
+              is_default: true,
+              options: {
+                redisUrl:
+                  process.env.CACHE_REDIS_URL || process.env.REDIS_URL,
               },
             },
+          ],
+        },
+      },
+      {
+        resolve: '@medusajs/medusa/event-bus-redis',
+        options: {
+          redisUrl: process.env.REDIS_URL,
+        },
+      },
+      {
+        resolve: '@medusajs/medusa/workflow-engine-redis',
+        options: {
+          redis: {
+            redisUrl: process.env.REDIS_URL,
           },
-          {
-            resolve: '@medusajs/medusa/locking',
-            options: {
-              providers: [
-                {
-                  resolve: '@medusajs/medusa/locking-redis',
-                  id: 'locking-redis',
-                  is_default: true,
-                  options: {
-                    redisUrl:
-                      process.env.LOCKING_REDIS_URL || process.env.REDIS_URL,
-                  },
-                },
-              ],
+        },
+      },
+      {
+        resolve: '@medusajs/medusa/locking',
+        options: {
+          providers: [
+            {
+              resolve: '@medusajs/medusa/locking-redis',
+              id: 'locking-redis',
+              is_default: true,
+              options: {
+                redisUrl:
+                  process.env.LOCKING_REDIS_URL || process.env.REDIS_URL,
+              },
             },
-          },
-        ],
-      }
-    : {}),
+          ],
+        },
+      },
+    ] : []),
+  ],
 })
