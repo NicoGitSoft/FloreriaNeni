@@ -150,7 +150,7 @@
 <path d="M-.9-.7l.65-.65" fill="none" stroke="#fffbe5" stroke-width="0.42" opacity="0.62"/>
 </g>
 
-<g id="cosmos-large"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(21.21) scale(0.53 0.9)"><use href="#p3-rose-silk"/></g>
+<g id="cosmos-large"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(21.21) scale(0.53 0.9)"><use href="#p3-rose-silk"/></g>
 <g transform="translate(0 0) rotate(66.85) scale(0.6 1.01)"><use href="#p3-peach-silk"/></g>
 <g transform="translate(0 0) rotate(115.47) scale(0.58 0.85)"><use href="#p3-rose-silk"/></g>
 <g transform="translate(0 0) rotate(159.07) scale(0.55 0.88)"><use href="#p3-rose-silk"/></g>

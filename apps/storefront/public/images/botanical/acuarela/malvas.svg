@@ -130,7 +130,7 @@
 <path d="M-.9-.7l.65-.65" fill="none" stroke="#fffbe5" stroke-width="0.42" opacity="0.62"/>
 </g>
 
-<g id="malva"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(16.79) scale(0.86 0.95)"><use href="#p4-iris"/></g>
+<g id="malva"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(16.79) scale(0.86 0.95)"><use href="#p4-iris"/></g>
 <g transform="translate(0 0) rotate(85.19) scale(0.91 0.87)"><use href="#p4-plum"/></g>
 <g transform="translate(0 0) rotate(155.22) scale(0.96 0.88)"><use href="#p4-iris"/></g>
 <g transform="translate(0 0) rotate(229.07) scale(0.91 0.93)"><use href="#p4-iris"/></g>
@@ -275,7 +275,7 @@
 <path d="M0 0Q-5 -35.36 -7.49 -65.48" fill="none" stroke="#fff" stroke-width="0.63" opacity="0.2"/>
 <circle cx="-8.33" cy="-19.72" r="0.85" fill="#784164" opacity="0.2"/><circle cx="13.64" cy="-31.96" r="1.02" fill="#784164" opacity="0.07"/><circle cx="-8.22" cy="-19.2" r="0.74" fill="#784164" opacity="0.11"/><circle cx="-0.39" cy="-44.02" r="0.89" fill="#784164" opacity="0.08"/><circle cx="8.05" cy="-25.34" r="0.7" fill="#784164" opacity="0.11"/><circle cx="-4.11" cy="-21.48" r="0.55" fill="#784164" opacity="0.11"/><circle cx="-15.07" cy="-40.66" r="0.77" fill="#784164" opacity="0.23"/><circle cx="13.86" cy="-43.78" r="0.82" fill="#784164" opacity="0.16"/><circle cx="1.91" cy="-42.81" r="0.23" fill="#784164" opacity="0.12"/><circle cx="2.3" cy="-46.18" r="0.73" fill="#784164" opacity="0.07"/><circle cx="-13.29" cy="-30.05" r="0.58" fill="#784164" opacity="0.19"/><circle cx="2.62" cy="-20.21" r="0.92" fill="#784164" opacity="0.13"/><circle cx="6.74" cy="-43.19" r="1.24" fill="#784164" opacity="0.12"/><circle cx="-17.49" cy="-45.6" r="1.17" fill="#784164" opacity="0.08"/><circle cx="-13.23" cy="-47.96" r="0.45" fill="#784164" opacity="0.16"/><circle cx="-4.31" cy="-37.53" r="0.66" fill="#784164" opacity="0.1"/><circle cx="4.9" cy="-25.75" r="1.01" fill="#784164" opacity="0.09"/></g>
 
-<g id="malva-large"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(6.48) scale(0.99 0.95)"><use href="#p4-iris-silk"/></g>
+<g id="malva-large"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(6.48) scale(0.99 0.95)"><use href="#p4-iris-silk"/></g>
 <g transform="translate(0 0) rotate(75.51) scale(0.85 0.88)"><use href="#p4-plum-silk"/></g>
 <g transform="translate(0 0) rotate(147.8) scale(1 1.01)"><use href="#p4-iris-silk"/></g>
 <g transform="translate(0 0) rotate(230.92) scale(1 0.9)"><use href="#p4-iris-silk"/></g>

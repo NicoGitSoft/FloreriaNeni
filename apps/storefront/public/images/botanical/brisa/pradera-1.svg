@@ -137,7 +137,7 @@
 <path d="M-.9-.7l.65-.65" fill="none" stroke="#fffbe5" stroke-width="0.42" opacity="0.62"/>
 </g>
 
-<g id="cosmos"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(20.26) scale(0.61 0.87)"><use href="#p3-rose"/></g>
+<g id="cosmos"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(20.26) scale(0.61 0.87)"><use href="#p3-rose"/></g>
 <g transform="translate(0 0) rotate(65.08) scale(0.6 0.96)"><use href="#p3-peach"/></g>
 <g transform="translate(0 0) rotate(113.53) scale(0.55 0.88)"><use href="#p3-rose"/></g>
 <g transform="translate(0 0) rotate(165.13) scale(0.6 0.85)"><use href="#p3-rose"/></g>
@@ -365,7 +365,7 @@
 <path d="M-.9-.7l.65-.65" fill="none" stroke="#fffbe5" stroke-width="0.42" opacity="0.62"/>
 </g>
 
-<g id="anemona"><g transform="scale(1 0.77)" filter="url(#petals)"><g transform="translate(0 0) rotate(-6.86) scale(1.01 1)"><use href="#p2-indigo"/></g>
+<g id="anemona"><g transform="scale(0.87)" filter="url(#petals)"><g transform="translate(0 0) rotate(-6.86) scale(1.01 1)"><use href="#p2-indigo"/></g>
 <g transform="translate(0 0) rotate(56.27) scale(1.1 0.88)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(127.98) scale(1.09 0.9)"><use href="#p0-indigo"/></g>
 <g transform="translate(0 0) rotate(205.15) scale(1.06 0.97)"><use href="#p1-indigo"/></g>
@@ -493,7 +493,7 @@
 <path d="M-4-18Q-14-55-7-77M3-11Q10-27 15-35" fill="none" stroke="#f0ccdb" stroke-width="0.74" opacity="0.55"/>
 </g>
 
-<g id="malva"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(13.08) scale(0.89 0.95)"><use href="#p4-iris"/></g>
+<g id="malva"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(13.08) scale(0.89 0.95)"><use href="#p4-iris"/></g>
 <g transform="translate(0 0) rotate(84.93) scale(0.94 1.02)"><use href="#p4-plum"/></g>
 <g transform="translate(0 0) rotate(157.17) scale(1 0.93)"><use href="#p4-iris"/></g>
 <g transform="translate(0 0) rotate(220.77) scale(0.89 0.93)"><use href="#p4-iris"/></g>

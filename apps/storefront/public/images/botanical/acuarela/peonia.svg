@@ -329,7 +329,7 @@
 <stop offset=".68" stop-color="#dd6778" stop-opacity=".77"/>
 <stop offset=".86" stop-color="#dd6778" stop-opacity=".32"/>
 <stop offset="1" stop-color="#dd6778" stop-opacity="0"/></radialGradient>
-<g id="peonia-large"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(-0.08) scale(1.07 0.91)"><use href="#p0-peach-silk"/></g>
+<g id="peonia-large"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(-0.08) scale(1.07 0.91)"><use href="#p0-peach-silk"/></g>
 <g transform="translate(0 0) rotate(55.28) scale(1.23 0.93)"><use href="#p2-rose-silk"/></g>
 <g transform="translate(0 0) rotate(111.12) scale(1.14 0.92)"><use href="#p0-rose-silk"/></g>
 <g transform="translate(0 0) rotate(155.13) scale(1.04 0.9)"><use href="#p0-peach-silk"/></g>

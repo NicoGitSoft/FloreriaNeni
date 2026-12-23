@@ -160,7 +160,7 @@
 <path d="M-.9-.7l.65-.65" fill="none" stroke="#fffbe5" stroke-width="0.42" opacity="0.62"/>
 </g>
 
-<g id="malva"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(16.06) scale(0.91 0.93)"><use href="#p4-iris"/></g>
+<g id="malva"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(16.06) scale(0.91 0.93)"><use href="#p4-iris"/></g>
 <g transform="translate(0 0) rotate(83.02) scale(0.96 1.03)"><use href="#p4-plum"/></g>
 <g transform="translate(0 0) rotate(157.09) scale(0.89 0.9)"><use href="#p4-iris"/></g>
 <g transform="translate(0 0) rotate(226.14) scale(0.99 1)"><use href="#p4-iris"/></g>
@@ -303,7 +303,7 @@
 <path d="M-4-18Q-14-55-7-77M3-11Q10-27 15-35" fill="none" stroke="#fff1c6" stroke-width="0.74" opacity="0.55"/>
 </g>
 
-<g id="cosmos"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(19.92) scale(0.57 0.85)"><use href="#p3-rose"/></g>
+<g id="cosmos"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(19.92) scale(0.57 0.85)"><use href="#p3-rose"/></g>
 <g transform="translate(0 0) rotate(67.88) scale(0.52 0.85)"><use href="#p3-peach"/></g>
 <g transform="translate(0 0) rotate(108.68) scale(0.56 0.86)"><use href="#p3-rose"/></g>
 <g transform="translate(0 0) rotate(155.02) scale(0.56 1.02)"><use href="#p3-rose"/></g>
@@ -650,7 +650,7 @@
 <stop offset=".68" stop-color="#dd6778" stop-opacity=".77"/>
 <stop offset=".86" stop-color="#dd6778" stop-opacity=".32"/>
 <stop offset="1" stop-color="#dd6778" stop-opacity="0"/></radialGradient>
-<g id="peonia-large"><g transform="scale(1 0.89)" filter="url(#petals)"><g transform="translate(0 0) rotate(3.48) scale(1.2 0.89)"><use href="#p2-peach-silk"/></g>
+<g id="peonia-large"><g transform="scale(0.945)" filter="url(#petals)"><g transform="translate(0 0) rotate(3.48) scale(1.2 0.89)"><use href="#p2-peach-silk"/></g>
 <g transform="translate(0 0) rotate(62.65) scale(1.14 0.92)"><use href="#p2-rose-silk"/></g>
 <g transform="translate(0 0) rotate(103.05) scale(1.21 0.98)"><use href="#p2-rose-silk"/></g>
 <g transform="translate(0 0) rotate(155.61) scale(1.07 0.86)"><use href="#p0-peach-silk"/></g>

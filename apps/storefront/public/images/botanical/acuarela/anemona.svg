@@ -195,7 +195,7 @@
 <path d="M-.9-.7l.65-.65" fill="none" stroke="#fffbe5" stroke-width="0.42" opacity="0.62"/>
 </g>
 
-<g id="anemona-large"><g transform="scale(1 0.77)" filter="url(#petals)"><g transform="translate(0 0) rotate(-17) scale(1.03 1.03)"><use href="#p0-indigo-silk"/></g>
+<g id="anemona-large"><g transform="scale(0.87)" filter="url(#petals)"><g transform="translate(0 0) rotate(-17) scale(1.03 1.03)"><use href="#p0-indigo-silk"/></g>
 <g transform="translate(0 0) rotate(63.59) scale(1.12 0.94)"><use href="#p2-iris-silk"/></g>
 <g transform="translate(0 0) rotate(129.76) scale(1.07 1)"><use href="#p2-indigo-silk"/></g>
 <g transform="translate(0 0) rotate(198.28) scale(1.14 1.01)"><use href="#p0-indigo-silk"/></g>
