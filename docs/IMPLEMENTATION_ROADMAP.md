@@ -68,7 +68,7 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 - [x] Galería automática por ramo, con pausa, miniaturas y cambio de color por foto.
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
 - [x] Brisa por ramas y pétalos de acuarela que reaccionan al tacto y al puntero.
-- [ ] Sello circular de Florería Neni en SVG y nueva composición del pie de página.
+- [x] Sello circular de Florería Neni en SVG y nueva composición del pie de página.
 - [ ] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
 

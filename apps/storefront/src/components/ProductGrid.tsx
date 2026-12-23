@@ -125,7 +125,7 @@ export default function ProductGrid() {
                     alt="" loading="lazy" decoding="async"
                     onError={event => { event.currentTarget.style.display = "none" }} />}
                   <span className="product-card__edition">{index < 3 ? "DESTACADO DEL TALLER" : "HECHO A MANO"}</span>
-                  <span className="product-card__preview">Ver este diseño ↗</span>
+                  <span className="product-card__preview">Ver este diseño <span aria-hidden="true" className="link-arrow" /></span>
                 </button>
               </div>
               <div className="product-card__content">

@@ -58,8 +58,8 @@ import "../styles/v3-refinements.css"
           <h1 id="hero-title">Hay flores que <em>dicen todo.</em></h1>
           <p>Ramos que abrazan, colores que recuerdan y pequeños gestos que se quedan. Flores pensadas para cada historia, hechas a mano y con mucho amor.</p>
           <div class="hero__actions">
-            <a class="hero__action" href="#flores">Explorar la colección <span aria-hidden="true">↗</span></a>
-            <a class="hero__secondary" href="#neni">Conoce nuestro taller <span aria-hidden="true">↗</span></a>
+            <a class="hero__action" href="#flores">Explorar la colección <span aria-hidden="true" class="link-arrow"></span></a>
+            <a class="hero__secondary" href="#neni">Conoce nuestro taller <span aria-hidden="true" class="link-arrow"></span></a>
           </div>
           <span class="hero__signature">tu vecina que te salva en momentos especiales</span>
         </div>
@@ -109,7 +109,7 @@ import "../styles/v3-refinements.css"
           <h2 id="story-title">No son solo flores. <em>Es lo que quieres decir.</em></h2>
           <p>En Neni creemos en la belleza de los detalles. Cada tallo, cada textura y cada color tiene un lugar en la historia que quieres contar.</p>
           <p>Composiciones que conservan ese toque de naturaleza viva: espontáneas, sensibles y siempre únicas.</p>
-          <a class="story-block__link" href="#contacto">Hablemos de tus flores <span aria-hidden="true">↗</span></a>
+          <a class="story-block__link" href="#contacto">Hablemos de tus flores <span aria-hidden="true" class="link-arrow"></span></a>
           <img class="story-block__ornament" data-bend="4" src="/images/botanical/acuarela/campanulas.svg" loading="lazy" width="340" height="620" alt="" />
         </div>
       </section>
@@ -124,14 +124,23 @@ import "../styles/v3-refinements.css"
         </div>
         <span class="section-kicker">03 / ESE DETALLE ESPECIAL</span>
         <h2 id="closing-title">Para los <em>te quiero,</em> los <em>gracias</em> y los <em>porque sí.</em></h2>
-        <a class="hero__action" href="#flores">Encontrar mis flores <span aria-hidden="true">↗</span></a>
+        <a class="hero__action" href="#flores">Encontrar mis flores <span aria-hidden="true" class="link-arrow"></span></a>
       </section>
     </main>
 
     <footer class="footer" id="contacto">
       <div class="footer__inner">
-        <div><img src="/images/Logos/Neni_marfil.png" alt="" width="155" height="155" /><p>Tu contacto de emergencias de flores.</p></div>
-        <div class="footer__side"><span>TALLER DE FLORES · SANTIAGO, CHILE</span><a href="#inicio">Volver arriba ↑</a></div>
+        <a class="footer__seal" href="#inicio" aria-label="Florería Neni, volver al inicio">
+          <img src="/images/Logos/Floreria-Neni.svg" alt="Florería Neni" width="182" height="182" loading="lazy" />
+        </a>
+        <div class="footer__message">
+          <span>Taller de flores · Santiago, Chile</span>
+          <p>Tu contacto de <em>emergencia floral.</em></p>
+        </div>
+        <div class="footer__side">
+          <a href="#flores">Elegir un ramo <span aria-hidden="true" class="link-arrow"></span></a>
+          <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+        </div>
       </div>
       <div class="footer__bottom"><span>© {new Date().getFullYear()} Neni — Taller de flores</span><span>Hecho con amor, flor a flor.</span></div>
     </footer>

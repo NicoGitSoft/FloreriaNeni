@@ -1166,13 +1166,41 @@ body.neni-v3 .story-block h2 { margin: 1.2rem 0 2rem; }
 }
 .closing-note { display: grid; justify-items: center; gap: 2rem; padding: clamp(5rem,9vw,10rem) 1.4rem; text-align: center; background: radial-gradient(ellipse at center,rgba(216,179,169,.2),transparent 65%); }
 body.neni-v3 .closing-note h2 { max-width: 880px; margin: 0; }
-body.neni-v3 .footer { min-height: 0; display: block; padding: 4rem clamp(1.4rem,7vw,8rem) 1.5rem; background: #303a32; color: #f9f3e9; }
-.footer__inner,.footer__bottom { width: 100%; max-width: 1450px; margin: 0 auto; display: flex; justify-content: space-between; align-items: end; gap: 3rem; }
-.footer__inner img { display: block; width: 155px; height: auto; margin-bottom: 1rem; }
-.footer__inner p { margin: 0; color: #e7d3c8; font: italic 1.55rem var(--neni-serif); }
-.footer__side { display: grid; text-align: right; gap: 1.25rem; font-size: .7rem; letter-spacing: .12em; }
-.footer__side a { text-decoration: underline; text-underline-offset: .4rem; }
-.footer__bottom { border-top: 1px solid rgba(255,255,255,.21); margin-top: 5rem; padding-top: 1.3rem; color: rgba(255,255,255,.64); font-size: .72rem; }
+body.neni-v3 .footer {
+  min-height: 0; display: block; padding: clamp(3rem, 6vw, 6rem) clamp(1.4rem,7vw,8rem) 1.5rem;
+  background: radial-gradient(ellipse at 16% 25%, #445644, transparent 60%), #27392f;
+  color: #fff7e9;
+}
+.footer__inner,.footer__bottom {
+  width: 100%; max-width: 1450px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: center; gap: clamp(1.8rem, 4vw, 4rem);
+}
+.footer__seal { flex: none; border-radius: 50%; }
+.footer__seal img {
+  display: block; width: clamp(148px, 15vw, 205px); height: auto; margin: 0;
+  filter: drop-shadow(0 12px 20px #14281c42);
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .footer__seal { transition: transform 850ms cubic-bezier(.22, 1.55, .38, 1); }
+  .footer__seal:hover { transform: rotate(-6deg); }
+}
+.footer__message { flex: 1; }
+.footer__message > span { color: #ecd8b7; font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.footer__message p { margin: 1rem 0 0; font: 400 clamp(2.4rem, 4vw, 4.5rem)/.96 var(--neni-serif); letter-spacing: -.03em; }
+.footer__message em { display: block; color: #f3c7bd; }
+.footer__side { display: grid; justify-items: end; gap: .75rem; font-size: .84rem; }
+.footer__side a { display: inline-flex; align-items: center; min-height: 44px; gap: 1rem; }
+.footer__side a:first-child { border: 1px solid #d5ae8c; border-radius: 3px 23px; padding: .85rem 1.3rem; }
+.footer__side a:hover { color: #ffcbb9; }
+.link-arrow {
+  display: inline-block; position: relative; width: .75em; height: .75em; margin-inline-start: .15em;
+  border-top: 1.5px solid; border-right: 1.5px solid;
+}
+.link-arrow::after {
+  content: ""; position: absolute; height: 1.5px; width: 140%; right: 0; top: 0;
+  transform-origin: right top; transform: rotate(-45deg); background: currentColor;
+}
+.footer__bottom { border-top: 1px solid rgba(255,255,255,.21); margin-top: clamp(2rem, 4vw, 4rem); padding-top: 1.3rem; color: rgba(255,255,255,.78); font-size: .72rem; }
 
 /* Accessible native modal surfaces, sharing commerce state with Medusa. */
 .neni-dialog { padding: 0; border: 1px solid var(--neni-border); background: var(--neni-paper); color: var(--neni-graphite); max-height: min(92dvh,920px); box-shadow: 0 25px 100px rgba(44,37,36,.3); }
@@ -1233,8 +1261,9 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   .story-block { grid-template-columns: 1fr; padding: 4rem 1.4rem; }
   .story-block__visual { max-width: 450px; }
   .story-block__ornament { right: -.75rem; bottom: -4rem; width: min(23vw, 80px); }
-  .footer__inner,.footer__bottom { align-items: flex-start; flex-direction: column; gap: 2rem; }
-  .footer__side { text-align: left; }
+  .footer__inner,.footer__bottom { flex-direction: column; text-align: center; gap: 1.6rem; }
+  .footer__bottom { gap: .5rem; }
+  .footer__side { justify-items: center; gap: .35rem; }
   .neni-quick-dialog__content { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
