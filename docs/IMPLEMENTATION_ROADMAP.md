@@ -31,6 +31,7 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 ## Tienda, atención y posventa
 
 - [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.
+- [x] Sello con caligrafía curva, ranúnculo y favicons SVG e ICO. [Herbario de 15 acuarelas](DISENO_BOTANICO_ACUARELA_INVESTIGACION.md) con enredaderas laterales y separadores entre ramos en móvil.
 - [x] Contacto por WhatsApp y correo, solicitudes personalizadas, condolencias y dedicatoria en el carrito.
 - [x] Galería del taller con integración opcional de Instagram y enlace directo al perfil.
 - [x] Confirmación de pedido, invitación personal por producto y moderación de reseñas en Medusa, probadas con transporte simulado.
@@ -80,8 +81,8 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 
 - [x] Galería automática por ramo, con navegación por mitades de la foto, flechas del teclado y miniaturas. El color sigue a la foto activa.
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
-- [x] Brisa limitada al follaje de portada y a unos pocos pétalos. La pradera y las flores de la portada quedan ancladas.
-- [x] Sello vectorial con «FLORERÍA» arriba, lettering a pincel y una amapola sobre la «i». Centros florales con manchas translúcidas.
+- [x] Brisa en dos ramas de portada, pétalos y cuatro tallos de sauce y olivo detrás de la pradera. Las flores de ambas composiciones quedan ancladas.
+- [x] Corolas más redondas con centros de manchas translúcidas.
 - [x] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
 
@@ -90,13 +91,16 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 1. Abrir la portada y pasar el cursor o tocar cerca del ramillete. Comprobar que solo las dos ramas se mecen desde el tallo, que «Pausar brisa» congela la escena y que «Activar brisa» la reanuda.
 2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. Tocar la mitad izquierda para retroceder o la derecha para avanzar. Elegir una miniatura detiene el carrusel. Volver a tocar la miniatura activa lo reanuda.
 3. Con movimiento reducido, comprobar que la galería empieza en pausa y la portada se ve sin pétalos en movimiento.
-4. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
+4. Al final del catálogo, abrir «El herbario de Neni» y volver a los ramos. En móvil, comprobar que hay una ilustración cada cuatro ramos.
+5. En el cierre, mirar las puntas de las ramas y verificar que la base de las flores permanece fija. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
 
 La prueba de la ficha se hizo en WebKit y Chromium con pantallas emuladas de 320 × 568, 393 × 750, 740 × 360 y 390 × 844. La altura se mantuvo estable al alternar fotos y Medusa respondió HTTP 200 al agregar al carrito de desarrollo. Sin pago.
 
 #### Auditoría del movimiento
 
-Se probó la portada y el cierre con WebKit y Chromium en 390 × 844, 820 × 1180 y 1366 × 768. En cada ancho se verificaron los 17 productos, la pausa, el movimiento reducido, la ausencia de desplazamiento horizontal y el borde inferior fijo. El recorte permanece en la sección. La tienda carga solo `acuarela/pradera.svg` (116 339 bytes), frente a cuatro capas que sumaban 232 328 bytes antes de la compresión.
+Con las cuatro ramas nuevas se verificó en WebKit a 390 y 1366 px que la pradera permanece fija mientras el follaje se mueve. La pradera usa un SVG de 116 334 bytes y las ramas reutilizan dos SVG que suman 12 282 bytes, antes de compresión. La escena del cierre no crea lienzos para pétalos.
+
+Las mediciones de la tabla corresponden a la versión anterior con la pradera fija sin tallos móviles. En esa revisión se probó la portada y el cierre con WebKit y Chromium en 390 × 844, 820 × 1180 y 1366 × 768. En cada ancho se verificaron los 17 productos, la pausa, el movimiento reducido, la ausencia de desplazamiento horizontal y el borde inferior fijo.
 
 Comparación en Chromium en Cloud con el commit `eac5f68`. Una ventana de 3,6 segundos por sección tras estabilizar la vista durante 1,6 segundos. Se contaron callbacks de `requestAnimationFrame` por segundo y se calculó el incremento de `Performance.getMetrics().TaskDuration` en milisegundos por segundo. El muestreo incluye el propio instrumento. Las cifras son orientativas.
 

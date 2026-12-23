@@ -2,6 +2,50 @@
 
 Fecha de consulta: 22 de diciembre de 2026.
 
+## Sello pintado y herbario de la tienda
+
+El [sello de Florería Neni](../apps/storefront/public/images/Logos/Floreria-Neni.svg)
+parte del logo original. El grosor del trazo cambia al girar la N. Las franjas
+claras siguen la dirección de las cerdas y un filtro varía la cobertura del
+pigmento sin deformar el contorno. El punto de la i queda libre. Su salida
+forma un tallo y dos hojas bajo la copa del ranúnculo. Las capas de pétalos
+coral y durazno dejan asomar el centro verde por encima de la mitad de la flor.
+
+Para estudiar el pincel seco se consultaron [las cerdas de Krita](https://docs.krita.org/en/reference_manual/brushes/brush_engines/bristle_engine.html),
+[la textura de papel](https://docs.krita.org/en/reference_manual/brushes/brush_settings/texture.html), [la dinámica de GIMP](https://docs.gimp.org/3.0/en/gimp-tool-dynamics.html),
+[MyPaint](https://github.com/mypaint/libmypaint) y [la pluma caligráfica de Inkscape](https://inkscape-manuals.readthedocs.io/en/latest/calligraphy-tool.html).
+Los trazos son SVG locales. No se descargan pinceles ni motores en el navegador.
+
+El [favicon vectorial](../apps/storefront/public/favicon.svg) conserva la N,
+el ranúnculo y el aro exterior para que se distingan a 16 px. Para reconstruir
+el ICO desde la raíz del repositorio con Bash, Inkscape e ImageMagick se usa
+
+```bash
+(
+  set -e
+  cd apps/storefront/public
+  tmp=$(mktemp -d)
+  for size in 16 24 32 48 64 128 256; do
+    inkscape favicon.svg --export-width="$size" --export-height="$size" \
+      --export-filename="$tmp/$size.png"
+  done
+  convert "$tmp"/{16,24,32,48,64,128,256}.png favicon.ico
+  identify favicon.ico
+)
+```
+
+El [herbario](../apps/storefront/public/images/botanical/acuarela/coleccion.html)
+reúne 15 láminas. Para cambiar una flor, editar `scripts/neni-watercolors.mjs`
+y ejecutar `node scripts/neni-watercolors.mjs`. El generador también actualiza
+las capas de portada. El sello y el favicon se editan por separado.
+
+En pantallas de hasta 760 px las ramas laterales dejan paso a ilustraciones
+entre grupos de cuatro ramos. En el cierre se mueven únicamente las puntas del
+follaje mediante inclinaciones desde la base. Comprobar la pausa, el movimiento
+reducido y las ilustraciones al buscar y ordenar. Ejecutar
+`pnpm neni:test:frontend-v3` para revisar los vínculos, las miniaturas, las
+referencias internas del SVG y los tamaños del ICO.
+
 ## Dirección recomendada para Neni
 
 La dirección que mejor encaja con la marca es una acuarela editorial ligera.

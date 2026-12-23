@@ -8,7 +8,7 @@ En **Colección** se puede buscar por nombre, flor o descripción sin distinguir
 
 La persona puede continuar como invitada. **Guardar datos** guarda en el carrito la dirección, fecha y dedicatoria opcional de hasta 400 caracteres. La sugerencia de condolencias se puede editar. Esta operación no crea una cuenta ni un pedido, no reserva inventario y no cobra. Siguen activos los bloqueos de cierre de carrito y cobro.
 
-El sello es [un SVG autónomo](../apps/storefront/public/images/Logos/Floreria-Neni.svg). La N tiene un contorno continuo de pincel verde y la i lleva un ranúnculo de pétalos superpuestos. «Florería» usa contornos de [Allura, SIL OFL](https://github.com/google/fonts/tree/main/ofl/allura). La cabecera conserva el logo original.
+El sello es [un SVG autónomo](../apps/storefront/public/images/Logos/Floreria-Neni.svg). La N tiene un trazo continuo de pincel verde. La i conserva su punto y su trazo final sube hasta un ranúnculo inclinado. «Florería» sigue el arco del sello con contornos de [Allura, SIL OFL](https://github.com/google/fonts/tree/main/ofl/allura). La cabecera conserva el logo original. En las pestañas pequeñas se ven la N y el ranúnculo.
 
 ## Configurar integraciones opcionales
 
