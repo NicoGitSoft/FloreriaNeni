@@ -1,5 +1,5 @@
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
-import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
+import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
 import { REVIEWS } from "../modules/reviews"
 import type ReviewService from "../modules/reviews/service"
 import { signInvitation } from "../modules/reviews/invitation"
@@ -33,7 +33,7 @@ export default async function orderEmails({ event, container }: SubscriberArgs<{
     if (order.status !== "completed" || !order.sales_channel_id) return
     if (!origin || !/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(origin) || origin.endsWith(".invalid") ||
         !secret || secret.length < 32) {
-      throw new Error("Configura el origen de la tienda y la firma de invitaciones.")
+      throw new MedusaError(MedusaError.Types.INVALID_DATA, "Configura el origen de la tienda y la firma de invitaciones.")
     }
 
     const service = container.resolve<ReviewService>(REVIEWS)

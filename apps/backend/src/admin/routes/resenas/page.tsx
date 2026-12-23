@@ -6,7 +6,7 @@ type State = keyof typeof tabs
 type Review = { id: string; product_title: string; rating: number; comment: string; status: State }
 const endpoint = "/admin/neni/reviews"
 
-export default function Reviews() {
+const Reviews = () => {
   const [status, setStatus] = useState<State>("pending")
   const [offset, setOffset] = useState(0)
   const [version, setVersion] = useState(0)
@@ -80,3 +80,5 @@ export default function Reviews() {
 }
 
 export const config = defineRouteConfig({ label: "Reseñas" })
+
+export default Reviews

@@ -1,5 +1,6 @@
 import type { AuthenticatedMedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { z } from "@medusajs/framework/zod"
+import { moderateReview } from "../../../../workflows/moderate-review"
 import { REVIEWS } from "../../../../modules/reviews"
 import type ReviewService from "../../../../modules/reviews/service"
 
@@ -28,11 +29,9 @@ export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) 
 export async function POST(req: AuthenticatedMedusaRequest, res: MedusaResponse) {
   const parsed = decision.safeParse(req.body)
   if (!parsed.success) return res.status(400).json({ message: "Decisión inválida." })
-  const service = req.scope.resolve<ReviewService>(REVIEWS)
-  const review = await service.retrieveNeniReview(parsed.data.id)
-  if (review.status === "invited" || !review.rating) {
+  const { result } = await moderateReview(req.scope).run({ input: parsed.data })
+  if (!result) {
     return res.status(409).json({ message: "Esta invitación no tiene respuesta." })
   }
-  await service.updateNeniReviews(parsed.data)
   res.json({ status: parsed.data.status })
 }

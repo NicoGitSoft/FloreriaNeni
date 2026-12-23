@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto"
+import { MedusaError } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 
 export const responseSchema = z.object({
@@ -9,7 +10,7 @@ export const responseSchema = z.object({
 
 // Stable across delivery retries. The database also enforces expiry and single use.
 export function signInvitation(id: string, key: string) {
-  if (key.length < 32) throw new Error("Falta configurar la firma de invitaciones.")
+  if (key.length < 32) throw new MedusaError(MedusaError.Types.INVALID_DATA, "Falta configurar la firma de invitaciones.")
   return id + "." + createHmac("sha256", key).update("neni-review:" + id).digest("hex")
 }
 

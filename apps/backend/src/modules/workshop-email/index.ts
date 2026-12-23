@@ -1,5 +1,5 @@
 import type { NotificationTypes } from "@medusajs/framework/types"
-import { AbstractNotificationProviderService, ModuleProvider, Modules } from "@medusajs/framework/utils"
+import { AbstractNotificationProviderService, MedusaError, ModuleProvider, Modules } from "@medusajs/framework/utils"
 
 export class WorkshopEmail extends AbstractNotificationProviderService {
   static identifier = "workshop-email"
@@ -9,7 +9,7 @@ export class WorkshopEmail extends AbstractNotificationProviderService {
     const from = process.env.NENI_EMAIL_FROM
     const { subject, text, key } = notification.data ?? {}
     if (!apiKey || !from || typeof subject !== "string" || typeof text !== "string" || typeof key !== "string") {
-      throw new Error("Revisa la configuración de correo del taller.")
+      throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, "Revisa la configuración de correo del taller.")
     }
     const result = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -18,7 +18,7 @@ export class WorkshopEmail extends AbstractNotificationProviderService {
       headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json", "Idempotency-Key": key },
       body: JSON.stringify({ from, to: [notification.to], subject, text }),
     })
-    if (!result.ok) throw new Error("El proveedor rechazó la notificación del pedido.")
+    if (!result.ok) throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, "El proveedor rechazó la notificación del pedido.")
     const { id } = await result.json()
     return { id }
   }
