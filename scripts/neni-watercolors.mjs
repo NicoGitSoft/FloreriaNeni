@@ -4,6 +4,8 @@ import { writeFileSync, mkdirSync } from "node:fs"
 
 const output = new URL("../apps/storefront/public/images/botanical/acuarela/", import.meta.url)
 mkdirSync(output, { recursive: true })
+const layers = new URL("../brisa/", output)
+mkdirSync(layers, { recursive: true })
 
 let seed
 function between(min, max) {
@@ -232,14 +234,7 @@ function flower(x, y, radius, angle, kind, detail = true) {
       kind === "peonia" ? peonyHeart() : place(0, 0, 0, scale, scale, heart(kind !== "anemona", !detail))
     define(id, group(`id="${id}"`, body))
   }
-  return place(
-    x,
-    y,
-    angle,
-    radius / 100,
-    radius / 100,
-    `<use href="#${id}"/>`,
-  )
+  return place(x, y, angle, radius / 100, radius / 100, `<use href="#${id}"/>`)
 }
 
 function leaf(x, y, angle, length, width, color) {
@@ -372,20 +367,50 @@ function flecks(x, y, spread) {
   )
 }
 
+// Export only the pigments and shapes used by this moving layer. Browsers can
+// composite each prepainted SVG without re-running the wet filters every frame.
+function layerDefinitions(body) {
+  const used = new Set()
+  function collect(markup) {
+    for (const [, id] of markup.matchAll(/(?:href="#|url\(#)([^")]+)/g)) {
+      if (used.has(id)) continue
+      used.add(id)
+      collect(definitions.get(id) ?? "")
+    }
+  }
+  collect(body)
+  return [...definitions]
+    .filter(([key, value]) => used.has(key) || [...used].some((id) => value.includes(`id="${id}"`)))
+    .map(([, value]) => value)
+}
+
 function plate(file, title, width, height, draw) {
   seed = 1729
   definitions.clear()
-  const body = draw()
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" stroke-linecap="round">
+  const parts = new Map()
+  function layer(name, artwork) {
+    parts.set(name, (parts.get(name) ?? "") + artwork)
+    return artwork
+  }
+  const body = draw(layer)
+  function svg(art, defs, x, w) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} 0 ${w} ${height}" stroke-linecap="round">
 <title>${title}</title>
 <defs>
 ${wet}
-${Array.from(definitions.values()).join("\n")}
+${defs.join("\n")}
 </defs>
 <g filter="url(#wet)">
-${body}
+${art}
 </g></svg>\n`
-  writeFileSync(new URL(file + ".svg", output), svg)
+  }
+  writeFileSync(new URL(file + ".svg", output), svg(body, [...definitions.values()], 0, width))
+  for (const [name, part] of parts) {
+    // Leave space for stems that lean into the neighbouring quarter.
+    const x = file === "pradera" ? (name - 1) * 310 - 155 : 0
+    const w = file === "pradera" ? 620 : width
+    writeFileSync(new URL(`${file}-${name}.svg`, layers), svg(part, layerDefinitions(part), x, w))
+  }
 }
 
 const silver = ["sage", "teal", "sage"]
@@ -570,18 +595,27 @@ plate(
   "Ramillete de durazno · esquina inferior izquierda",
   620,
   450,
-  () =>
-    spray([91, 350], [59, 222], [79, 66], 10, 84, silver, true) +
-    spray([104, 353], [288, 409], [528, 315], 11, 90, silver) +
-    spray([153, 370], [138, 210], [211, 116], 7, 71, amber, true) +
-    berries([75, 289], [155, 158], [133, 114], "plum") +
-    berries([164, 324], [274, 220], [361, 206], "honey") +
-    spray([198, 358], [334, 352], [438, 247], 6, 79, inkberry, true) +
-    flecks(239, 203, 58) +
-    flecks(380, 320, 51) +
-    flower(290, 337, 85, 19, "malva", false) +
-    flower(104, 202, 70, 14, "cosmos", false) +
-    flower(141, 319, 129, -12, "peonia"),
+  (layer) =>
+    layer("alto", spray([91, 350], [59, 222], [79, 66], 10, 84, silver, true)) +
+    layer("bajo", spray([104, 353], [288, 409], [528, 315], 11, 90, silver)) +
+    layer(
+      "alto",
+      spray([153, 370], [138, 210], [211, 116], 7, 71, amber, true) +
+        berries([75, 289], [155, 158], [133, 114], "plum"),
+    ) +
+    layer(
+      "bajo",
+      berries([164, 324], [274, 220], [361, 206], "honey") +
+        spray([198, 358], [334, 352], [438, 247], 6, 79, inkberry, true),
+    ) +
+    layer(
+      "flores",
+      flecks(239, 203, 58) +
+        flecks(380, 320, 51) +
+        flower(290, 337, 85, 19, "malva", false) +
+        flower(104, 202, 70, 14, "cosmos", false) +
+        flower(141, 319, 129, -12, "peonia"),
+    ),
 )
 
 plate(
@@ -602,7 +636,7 @@ plate(
     flower(461, 109, 126, -14, "anemona"),
 )
 
-plate("pradera", "Pradera de flores · borde inferior", 1240, 305, () => {
+plate("pradera", "Pradera de flores · borde inferior", 1240, 305, (layer) => {
   let stems = "",
     blossoms = ""
   for (const [x, y, r, a, kind] of [
@@ -619,19 +653,22 @@ plate("pradera", "Pradera de flores · borde inferior", 1240, 305, () => {
     [1224, 282, 78, 20, "cosmos"],
   ]) {
     const root = [x + 28, 319]
-    stems +=
+    const section = Math.floor(x / 310) + 1
+    stems += layer(
+      section,
       stem(root, [x - 17, y + 32], [x, y], 3) +
-      spray(
-        root,
-        [x + 98, y + 47],
-        [x + between(47, 125), y - between(48, 100)],
-        7,
-        76,
-        x % 2 ? inkberry : silver,
-        x % 3 === 0,
-      ) +
-      berries(root, [x - 86, y + 27], [x - 58, y - 61], x % 2 ? "plum" : "honey")
-    blossoms += flower(x, y, r, a, kind, false)
+        spray(
+          root,
+          [x + 98, y + 47],
+          [x + between(47, 125), y - between(48, 100)],
+          7,
+          76,
+          x % 2 ? inkberry : silver,
+          x % 3 === 0,
+        ) +
+        berries(root, [x - 86, y + 27], [x - 58, y - 61], x % 2 ? "plum" : "honey"),
+    )
+    blossoms += layer(section, flower(x, y, r, a, kind, false))
   }
   return stems + blossoms
 })

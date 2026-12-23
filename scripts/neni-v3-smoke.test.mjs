@@ -8,7 +8,9 @@ import { runInNewContext } from "node:vm"
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const source = file => readFileSync(resolve(root, file), "utf8")
-const wind = source("apps/storefront/public/js/botanical-wind.js")
+// Load both browser modules in the same isolated fake DOM.
+const wind = source("apps/storefront/public/js/botanical-wind.js").replace("export function", "function") +
+  "\n" + source("apps/storefront/public/js/floral-scenes.js").replace(/^import .*$/m, "")
 
 test("home static artwork references resolve to real public assets", () => {
   const home = source("apps/storefront/src/pages/index.astro")
@@ -37,7 +39,7 @@ test("React monorepo boundaries preserve Medusa 18 and storefront 19", () => {
 
 test("checkout never downloads ambient animation", () => {
   const checkout = source("apps/storefront/src/pages/checkout.astro")
-  assert.doesNotMatch(checkout, /botanical-wind\.js/)
+  assert.doesNotMatch(checkout, /(?:botanical-wind|floral-scenes)\.js/)
   assert.match(checkout, /class="neni-v3"/)
   assert.match(checkout, /<CheckoutPage client:load/)
 })
@@ -49,9 +51,12 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   const links = [...gallery.matchAll(/href="([^"]+\.svg)"/g)].map(match => match[1])
   assert.ok(files.length >= 9)
   assert.deepEqual(links.sort(), files.sort())
-  for (const name of files) {
-    const svg = source(folder + name)
-    assert.match(svg, /<svg [^>]*viewBox="0 0 \d+ \d+"/, name)
+  const layers = "apps/storefront/public/images/botanical/brisa/"
+  const sections = readdirSync(resolve(root, layers)).filter(name => name.endsWith(".svg"))
+  assert.equal(sections.length, 7)
+  for (const name of [...files.map(file => folder + file), ...sections.map(file => layers + file)]) {
+    const svg = source(name)
+    assert.match(svg, /<svg [^>]*viewBox="-?\d+ 0 \d+ \d+"/, name)
     assert.match(svg, /<(linear|radial)Gradient /, name)
     assert.doesNotMatch(svg, /<(image|script|foreignObject)\b|data:|href="(?!#)/i, name)
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
@@ -70,21 +75,26 @@ function bootWind(reduced, touch = false) {
     addEventListener(name, listener) { calls.listeners["host:" + name] = listener }
     removeEventListener() {}
   }
+  const layer = { dataset: { bend: "4" }, style: { removeProperty(key) { delete this[key] } } }
+  const stops = () => ({ addColorStop() {} })
   const draw = {
-    setTransform() {}, clearRect() { calls.cleared++ }, beginPath() {}, moveTo() {},
-    bezierCurveTo() {}, quadraticCurveTo() {}, fill() { calls.fills++ }, stroke() {},
+    setTransform() {}, clearRect() { calls.cleared++ }, drawImage() { calls.fills++ },
     save() {}, restore() {}, translate() {}, rotate() {}, scale() {},
-    createLinearGradient() { return { addColorStop() {} } },
+    clip() {}, fill() {}, stroke() {}, fillRect() {},
+    createLinearGradient: stops, createRadialGradient: stops,
   }
-  class Canvas {
-    style = {}
+  class Canvas extends Element {
     getContext() { return draw }
   }
   const canvas = new Canvas()
-  const host = Object.assign(new Element(), { querySelector() { return canvas } })
+  const host = Object.assign(new Element(), {
+    querySelector() { return canvas }, querySelectorAll() { return [layer] },
+    hasAttribute() { return true }, isConnected: true,
+  })
   const motion = { matches: reduced, addEventListener(name, cb) { calls.media.motion = cb }, removeEventListener() {} }
   const coarse = { matches: touch, addEventListener() {}, removeEventListener() {} }
-  const document = { hidden: false, querySelector() { return host },
+  const document = { hidden: false, querySelector() { return null }, querySelectorAll() { return [host] },
+    createElement() { return new Canvas() },
     addEventListener(name, cb) { calls.listeners["document:" + name] = cb },
     removeEventListener() {} }
   const window = {
@@ -93,14 +103,20 @@ function bootWind(reduced, touch = false) {
     addEventListener(name, cb) { calls.listeners["window:" + name] = cb },
   }
   runInNewContext(wind, {
-    document, window, HTMLElement: Element, HTMLCanvasElement: Canvas,
+    document, window, HTMLDialogElement: class {}, Path2D: class {},
+    MutationObserver: class { observe() {} },
     ResizeObserver: class { observe() {} disconnect() {} },
-    IntersectionObserver: class { observe() {} disconnect() {} },
+    IntersectionObserver: class {
+      constructor(cb) { calls.intersection = cb }
+      observe() {}
+      disconnect() {}
+    },
     requestAnimationFrame(cb) { calls.frame = cb; calls.scheduled++; return calls.scheduled },
     cancelAnimationFrame() { calls.cancelled++ },
     Math,
   }, { timeout: 2000 })
-  return { calls, document, motion }
+  calls.intersection([{ isIntersecting: true }])
+  return { calls, document, motion, layer }
 }
 
 test("ambient Canvas schedules a frame when motion is allowed", () => {
@@ -108,12 +124,24 @@ test("ambient Canvas schedules a frame when motion is allowed", () => {
   assert.equal(calls.scheduled, 1)
 })
 
-test("hero paints eight leaves and petals for touch, fifteen for a fine pointer", () => {
+test("hero paints eight watercolor petals for touch, fifteen for a fine pointer", () => {
   for (const touch of [true, false]) {
     const { calls } = bootWind(false, touch)
     calls.frame(16)
     assert.equal(calls.fills, touch ? 8 : 15)
   }
+})
+
+test("wind moves branch layers, stops off screen and clears rotation on reduced motion", () => {
+  const { calls, motion, layer } = bootWind(false)
+  calls.frame(16)
+  calls.frame(32)
+  assert.notEqual(parseFloat(layer.style.rotate), 0)
+  calls.intersection([{ isIntersecting: false }])
+  assert.equal(calls.cancelled, 1)
+  motion.matches = true
+  calls.media.motion()
+  assert.equal(layer.style.rotate, undefined)
 })
 
 test("reduced motion disables ambient Canvas without scheduling frames", () => {
