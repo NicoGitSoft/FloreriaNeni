@@ -72,6 +72,15 @@ module.exports = defineConfig({
   ...(enableRedisModules ? { featureFlags: { caching: true } } : {}),
   modules: [
     { resolve: './src/modules/reviews' },
+    ...(process.env.NENI_ORDER_EMAILS === 'true' ? [{
+      resolve: '@medusajs/medusa/notification',
+      options: {
+        providers: [
+          { resolve: '@medusajs/medusa/notification-local', id: 'local', options: { channels: ['feed'] } },
+          { resolve: './src/modules/workshop-email', id: 'neni-email', options: { channels: ['email'] } },
+        ],
+      },
+    }] : []),
     ...(enableRedisModules ? [
       {
         resolve: '@medusajs/medusa/caching',
