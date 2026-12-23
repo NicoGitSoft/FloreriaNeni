@@ -28,6 +28,19 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 ---
 
+## Tienda, atención y posventa
+
+- [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.
+- [x] Contacto por WhatsApp y correo, solicitudes personalizadas, condolencias y dedicatoria en el carrito.
+- [x] Galería del taller con integración opcional de Instagram y enlace directo al perfil.
+- [x] Confirmación de pedido, invitación personal por producto y moderación de reseñas en Medusa, probadas con transporte simulado.
+- [ ] Autorizar la cuenta profesional, revisar fotos reales y validar el correo de colaboraciones.
+- [ ] Verificar el dominio remitente, la entrega en una bandeja de prueba y el flujo de pedidos de principio a fin antes de habilitar cobros.
+- [ ] Probar en Safari de iPhone físico y comprobar los enlaces a aplicaciones de contacto.
+- [ ] Evaluar favoritos sin registro, avisos de reposición por temporada y seguimiento del pedido con enlace personal.
+
+Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.md).
+
 ## Estado actual
 
 - [x] PostgreSQL
