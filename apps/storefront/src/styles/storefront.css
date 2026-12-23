@@ -1012,11 +1012,11 @@ body.neni-v3 button { font-family: inherit; }
 .skip-link { position: fixed; top: -100px; left: 1rem; z-index: 999; padding: 1rem; background: white; color: #302d2b; }
 .skip-link:focus { top: 1rem; }
 .top-ribbon {
-  min-height: 32px; display: flex; gap: clamp(.8rem,3vw,2.5rem);
+  min-height: 32px; display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; padding: .5rem;
   justify-content: center; align-items: center; background: #35483c; color: #faf5ed;
-  font-size: .61rem; font-weight: 600; letter-spacing: .2em;
+  font-size: .78rem; font-weight: 600; text-align: center; line-height: 1.4;
 }
-.top-ribbon span:nth-child(2) { color: #e6c7b4; font-size: .9rem; }
+.top-ribbon span:last-child { color: #f2dacb; }
 body.neni-v3 .site-header {
   max-width: none; position: sticky; top: 0; z-index: 30;
   padding: .62rem clamp(1.4rem,5vw,6.2rem);
@@ -1238,8 +1238,8 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   .neni-quick-dialog__content { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  .top-ribbon { font-size: .53rem; padding: .6rem; }
-  .top-ribbon span:last-child { display: none; }
+  .top-ribbon { font-size: .75rem; column-gap: .75rem; }
+  .top-ribbon span:last-child { flex-basis: 100%; }
   body.neni-v3 .site-header { gap: .4rem; }
   body.neni-v3 .navigation { gap: .5rem; }
   body.neni-v3 .navigation a { font-size: .61rem; }
