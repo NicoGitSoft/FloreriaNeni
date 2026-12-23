@@ -65,21 +65,36 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 ### Acuarelas y experiencia de compra
 
-- [x] Galería automática por ramo, con pausa, miniaturas y cambio de color por foto.
+- [x] Galería automática por ramo, con navegación por mitades de la foto, flechas del teclado y miniaturas. El color sigue a la foto activa.
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
-- [x] Brisa por ramas y pétalos de acuarela que reaccionan al tacto y al puntero.
-- [x] Sello circular de Florería Neni en SVG y nueva composición del pie de página.
+- [x] Brisa limitada al follaje de portada y a unos pocos pétalos. La pradera y las flores de la portada quedan ancladas.
+- [x] Sello vectorial con «FLORERÍA» arriba, lettering a pincel y una amapola sobre la «i». Centros florales con manchas translúcidas.
 - [x] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
 
 #### Cómo revisar la tienda en Cloud
 
-1. Abrir la portada y pasar el cursor o tocar cerca del ramillete. Comprobar que las capas giran desde el tallo, que «Pausar brisa» congela la escena y que «Activar brisa» la reanuda.
-2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. La miniatura elegida detiene el carrusel y el control circular permite reanudarlo.
+1. Abrir la portada y pasar el cursor o tocar cerca del ramillete. Comprobar que solo las dos ramas se mecen desde el tallo, que «Pausar brisa» congela la escena y que «Activar brisa» la reanuda.
+2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. Tocar la mitad izquierda para retroceder o la derecha para avanzar. Elegir una miniatura detiene el carrusel. Volver a tocar la miniatura activa lo reanuda.
 3. Con movimiento reducido, comprobar que la galería empieza en pausa y la portada se ve sin pétalos en movimiento.
 4. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
 
 La prueba de la ficha se hizo en WebKit y Chromium con pantallas emuladas de 320 × 568, 393 × 750, 740 × 360 y 390 × 844. La altura se mantuvo estable al alternar fotos y Medusa respondió HTTP 200 al agregar al carrito de desarrollo. Sin pago.
+
+#### Auditoría del movimiento
+
+Se probó la portada y el cierre con WebKit y Chromium en 390 × 844, 820 × 1180 y 1366 × 768. En cada ancho se verificaron los 17 productos, la pausa, el movimiento reducido, la ausencia de desplazamiento horizontal y el borde inferior fijo. El recorte permanece en la sección. La tienda carga solo `acuarela/pradera.svg` (116 339 bytes), frente a cuatro capas que sumaban 232 328 bytes antes de la compresión.
+
+Comparación en Chromium en Cloud con el commit `eac5f68`. Una ventana de 3,6 segundos por sección tras estabilizar la vista durante 1,6 segundos. Se contaron callbacks de `requestAnimationFrame` por segundo y se calculó el incremento de `Performance.getMetrics().TaskDuration` en milisegundos por segundo. El muestreo incluye el propio instrumento. Las cifras son orientativas.
+
+| Vista | Cuadros/s antes → después | Trabajo del hilo principal, ms/s antes → después |
+| --- | ---: | ---: |
+| Portada 1366 × 768 | 56 → 60 | 118 → 66 |
+| Cierre 1366 × 768 | 9 → 60 | 34 → 39 |
+| Portada 390 × 844, CPU ralentizada 4× | 59 → 60 | 390 → 220 |
+| Cierre 390 × 844, CPU ralentizada 4× | 45 → 60 | 487 → 121 |
+
+El tiempo del hilo principal excluye el trabajo de GPU y otros procesos. En el cierre de escritorio subió 5 ms/s aunque mejoró la cadencia. Los perfiles emulados no miden batería ni garantizan el rendimiento de un teléfono físico. La brisa se ejecuta en el navegador. No se observaron solicitudes nuevas durante cuatro segundos de animación en reposo. Al aumentar las visitas siguen creciendo las descargas iniciales y las consultas a Medusa. Queda pendiente una prueba de carga concurrente antes de dimensionar producción.
 
 ### Funciones de compra
 
@@ -93,7 +108,7 @@ La prueba de la ficha se hizo en WebKit y Chromium con pantallas emuladas de 320
 - Recuperar carrito después de recargar
 - Página/ficha de producto
 - [x] Nueve acuarelas SVG en `apps/storefront/public/images/botanical/acuarela/`. Abrir `/images/botanical/acuarela/coleccion.html` para comparar las piezas. Para regenerarlas de forma reproducible, editar `scripts/neni-watercolors.mjs` y ejecutar `node scripts/neni-watercolors.mjs` desde la raíz.
-- [x] Pétalos en portada, catálogo y vista rápida. La brisa se puede pausar desde la portada y respeta el movimiento reducido. El checkout se mantiene sin animación ambiental. El generador también exporta las capas de `ramillete` y `pradera` en `images/botanical/brisa/`.
+- [x] Pétalos en portada, catálogo y sección del taller. La brisa se puede pausar desde la portada y respeta el movimiento reducido. El checkout se mantiene sin animación ambiental. El generador también exporta las capas de `ramillete` y `pradera` en `images/botanical/brisa/`.
 
 ---
 
