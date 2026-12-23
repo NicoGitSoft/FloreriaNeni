@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react"
 
-export const slideDuration = 5500
+const slideDuration = 5500
 
-// A new product starts at its cover. Picking a thumbnail always holds that view.
+// Tapping either half restarts the current interval. A thumbnail holds that
+// view until its next tap. A manual step never overrides a paused gallery.
 export function useBouquetGallery(handle: string | undefined, count: number) {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -32,9 +33,13 @@ export function useBouquetGallery(handle: string | undefined, count: number) {
   }, [handle, count, playing, index])
 
   function select(next: number) {
-    setPaused(true)
+    setPaused(value => next === index ? !value : true)
     setIndex(next)
   }
 
-  return { index: index < count ? index : 0, select, playing, toggle: () => setPaused(value => !value) }
+  function step(direction: -1 | 1) {
+    if (count > 1) setIndex(current => (current + direction + count) % count)
+  }
+
+  return { index: index < count ? index : 0, select, step, playing }
 }

@@ -4,7 +4,7 @@ import {
   formatCLP, getProductImage, getProductPrice, getProductVariantId,
   getProducts, type MedusaProduct,
 } from "../lib/medusa"
-import { slideDuration, useBouquetGallery } from "./useBouquetGallery"
+import { useBouquetGallery } from "./useBouquetGallery"
 import { useCart } from "./CartContext"
 
 const localPhotoCounts = new Map([
@@ -146,6 +146,13 @@ export default function ProductGrid() {
       </div>
       <dialog ref={dialogRef} className="neni-dialog neni-quick-dialog" style={selected ? toneStyle(selected, quickImages[gallery.index]) : {}}
         aria-labelledby="neni-quick-title"
+        onKeyDown={event => {
+          if (quickImages.length < 2 || event.metaKey || event.ctrlKey || event.altKey) return
+          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault()
+            gallery.step(event.key === "ArrowLeft" ? -1 : 1)
+          }
+        }}
         onClose={() => { if (selected) closeProduct() }}
         onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close() }}>
         {selected && (
@@ -168,23 +175,22 @@ export default function ProductGrid() {
                       onLoad={event => captureTone(image, event.currentTarget)} />
                   ))}
                   {quickImages.length > 1 && (
-                    <button type="button" className="gallery-play" onClick={gallery.toggle}
-                      aria-label={gallery.playing ? "Pausar fotografías" : "Reproducir fotografías"}>
-                      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-                        <circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" opacity=".25" />
-                        {gallery.playing && <circle key={gallery.index} className="gallery-progress"
-                          style={{ animationDuration: slideDuration + "ms" }} cx="13" cy="13" r="11"
-                          pathLength="1" fill="none" stroke="currentColor" strokeWidth="1.5" />}
-                        <path fill="currentColor" d={gallery.playing ? "M9 8h3v10H9zM14 8h3v10h-3z" : "M10 7.5 18 13 10 18.5Z"} />
-                      </svg>
-                      <span aria-hidden="true">{gallery.index + 1} / {quickImages.length}</span>
-                    </button>
+                    <>
+                      <button type="button" className="gallery-step previous" aria-label="Foto anterior"
+                        onClick={() => gallery.step(-1)} />
+                      <button type="button" className="gallery-step next" aria-label="Foto siguiente"
+                        onClick={() => gallery.step(1)} />
+                    </>
                   )}
                 </div>
                 {quickImages.length > 1 && (
                   <div className="neni-quick-dialog__thumbnails" aria-label="Fotografías del diseño">
                     {quickImages.map((image, index) => (
-                      <button key={image} type="button" aria-label={`Ver fotografía ${index + 1} de ${quickImages.length}`} aria-pressed={gallery.index === index} onClick={() => gallery.select(index)}>
+                      <button key={image} type="button" aria-pressed={gallery.index === index}
+                        aria-label={index === gallery.index
+                          ? (gallery.playing ? "Pausar fotografías" : "Reanudar fotografías")
+                          : `Ver fotografía ${index + 1} de ${quickImages.length}`}
+                        onClick={() => gallery.select(index)}>
                         <img src={image} alt="" loading="lazy" />
                       </button>
                     ))}

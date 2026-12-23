@@ -210,21 +210,25 @@ body.neni-v3 .neni-quick-dialog__frame > img {
 }
 body.neni-v3 .neni-quick-dialog__frame > img[aria-hidden="true"] { opacity: 0; pointer-events: none; }
 body.neni-v3 .neni-quick-dialog__frame::before { transition: background-color .65s ease; }
-body.neni-v3 .neni-quick-dialog .gallery-play {
-  position: absolute; bottom: 9px; right: 9px;
-  display: inline-flex; align-items: center; gap: .45rem;
-  height: 44px; padding: 0 .9rem 0 .55rem;
-  border-radius: 2rem; border: 1px solid var(--flower-frame);
-  color: var(--flower-ink); background: #fffaf5f5;
-  font-size: .76rem; font-weight: 700; cursor: pointer;
-  font-variant-numeric: tabular-nums;
-  transition: color .45s, border-color .45s;
+/* The photo itself is the target. No badge competes with the bouquet. */
+body.neni-v3 .neni-quick-dialog .gallery-step {
+  position: absolute; top: 0; bottom: 0; width: 50%; border: 0; background: transparent;
+  padding: 0; appearance: none; cursor: pointer; outline-offset: -5px;
+  -webkit-tap-highlight-color: transparent;
 }
-.gallery-progress {
-  transform: rotate(-90deg); transform-origin: center; stroke-dasharray: 1;
-  animation: gallery-clock linear both;
+.gallery-step.previous { left: 0; }
+.gallery-step.next { right: 0; }
+.gallery-step::after {
+  content: ""; position: absolute; top: calc(50% - 6px); width: 12px; height: 12px;
+  border: solid white; border-width: 0 2px 2px 0; opacity: 0;
+  filter: drop-shadow(0 1px 3px #382219); transition: opacity .22s;
 }
-@keyframes gallery-clock { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.gallery-step.previous::after { left: 17px; transform: rotate(135deg); }
+.gallery-step.next::after { right: 17px; transform: rotate(-45deg); }
+.gallery-step:focus-visible::after { opacity: 1; }
+@media (hover:hover) and (pointer:fine) {
+  .gallery-step:hover::after { opacity: .9; }
+}
 body.neni-v3 .neni-quick-dialog__thumbnails button[aria-pressed="true"] {
   border-color: var(--flower-ink); background: var(--flower-wash);
 }
