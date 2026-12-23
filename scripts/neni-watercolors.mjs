@@ -34,15 +34,22 @@ const pigments = {
   plum: ["#321736", "#784164", "#ae709e", "#f0ccdb"],
 }
 
-// A single wet pass after composition keeps the stem and leaf junctions intact.
-// Perturb at two scales, then vary the alpha within the painted area only.
-const wet = `<filter id="wet" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+// Only petals bleed. Paper grain changes opacity without displacing thin stems.
+const wet = `<linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
+<stop stop-color="#916632" stop-opacity=".73"/>
+<stop offset=".46" stop-color="#c99553" stop-opacity=".58"/>
+<stop offset="1" stop-color="#845636" stop-opacity=".76"/>
+</linearGradient>
+<filter id="petals" color-interpolation-filters="sRGB">
 <feTurbulence baseFrequency=".053" numOctaves="4" seed="19" type="fractalNoise" result="water"/>
 <feDisplacementMap in="SourceGraphic" in2="water" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="edge"/>
 <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="3" result="tooth"/>
 <feDisplacementMap in="edge" in2="tooth" scale=".94" xChannelSelector="R" yChannelSelector="G" result="bleed"/>
+</filter>
+<filter id="wet" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="3" result="tooth"/>
 <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .39 0 0 0 .74" result="grain"/>
-<feComposite in="bleed" in2="grain" operator="in"/>
+<feComposite in="SourceGraphic" in2="grain" operator="in"/>
 </filter>`
 
 const definitions = new Map()
@@ -218,6 +225,8 @@ function flower(x, y, radius, angle, kind, detail = true) {
     } else if (kind === "malva") {
       ring(5, 1, 10, ["iris", "plum", "iris"], 0.92, 4)
     }
+    // Foreshorten petals only. The pistils share the same radius on both axes.
+    body = group(`transform="scale(1 ${kind === "anemona" ? 0.77 : 0.89})" filter="url(#petals)"`, body)
     const scale = kind === "cosmos" ? 0.76 : 1
     body +=
       kind === "peonia" ? peonyHeart() : place(0, 0, 0, scale, scale, heart(kind !== "anemona", !detail))
@@ -228,7 +237,7 @@ function flower(x, y, radius, angle, kind, detail = true) {
     y,
     angle,
     radius / 100,
-    radius * (kind === "anemona" ? 0.0077 : 0.0089),
+    radius / 100,
     `<use href="#${id}"/>`,
   )
 }
@@ -267,7 +276,7 @@ function stem([x, y], [cx, cy], [ex, ey], width, nodes = () => "") {
       (Math.atan2(dx, -dy) * 180) / Math.PI,
     ]
   }
-  return ink(line, "#735038", width, 0.77) + ink(line, "#e8b96c", width * 0.42, 0.88) + nodes(at)
+  return ink(line, pigment("stemWash"), width * 0.9, 1) + nodes(at)
 }
 
 function spray(start, control, end, count, size, colors, slim = false) {
