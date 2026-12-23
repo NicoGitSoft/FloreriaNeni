@@ -4,7 +4,7 @@ import type ReviewService from "../modules/reviews/service"
 
 type Decision = { id: string; status: "published" | "hidden" }
 
-const moderate = createStep("moderate-neni-review", async (input: Decision, { container }) => {
+const moderateNeniReview = createStep("moderate-neni-review", async (input: Decision, { container }) => {
   const service = container.resolve<ReviewService>(REVIEWS)
   const review = await service.retrieveNeniReview(input.id)
   if (review.status === "invited" || !review.rating) return new StepResponse(false)
@@ -12,6 +12,6 @@ const moderate = createStep("moderate-neni-review", async (input: Decision, { co
   return new StepResponse(true)
 })
 
-export const moderateReview = createWorkflow("moderate-neni-review-workflow", (input: Decision) =>
-  new WorkflowResponse(moderate(input))
+export const moderateReview = createWorkflow("moderate-review", (input: Decision) =>
+  new WorkflowResponse(moderateNeniReview(input))
 )

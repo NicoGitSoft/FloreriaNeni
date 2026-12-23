@@ -58,7 +58,20 @@
   font: 400 1rem/1.5 var(--neni-sans);
   resize: vertical;
 }
+.gift-card summary, .bouquet-reviews summary { list-style: none; color: var(--flower-ink, var(--neni-wine)); }
+.gift-card summary::-webkit-details-marker, .bouquet-reviews summary::-webkit-details-marker { display: none; }
 .gift-card summary { cursor: pointer; padding-block: .8rem; }
+.gift-card summary::after, .bouquet-reviews summary::after {
+  content: "";
+  display: inline-block;
+  width: .48em;
+  height: .48em;
+  margin: 0 .5em .18em .8em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.gift-card details[open] summary::after, .bouquet-reviews[open] summary::after { transform: rotate(225deg); margin-bottom: 0; }
 .gift-card button:disabled { opacity: .5; }
 @media (max-width: 720px) {
   .collection-tools { justify-content: space-between; gap: .5rem; }
