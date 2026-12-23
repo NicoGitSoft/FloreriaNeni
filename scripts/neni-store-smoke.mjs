@@ -16,6 +16,9 @@ async function store(path, body, expected = 200) {
   return response.json()
 }
 
+assert.ok(Array.isArray((await store("neni/reviews")).ratings))
+assert.ok(Array.isArray((await store("neni/instagram")).photos))
+await store("neni/reviews", { rating: 5, status: "published" }, 400)
 const { regions } = await store("regions")
 const region = regions.find(r => r.name === "Chile" && r.currency_code === "clp")
 assert.ok(region)
@@ -37,9 +40,10 @@ await store("neni/checkout", { ...data, total: 1 }, 400)
 await store("neni/checkout", { ...data, fulfillment_method: "delivery",
   delivery_address: { city: "Santiago", address_1: "Prueba 123" } })
 assert.equal((await store(path)).cart.shipping_address.city, "Santiago")
-await store("neni/checkout", data)
+await store("neni/checkout", { ...data, gift_message: "Con cariño" })
 const saved = (await store(path)).cart
 assert.equal(saved.metadata.neni_checkout.fulfillment_method, "pickup")
+assert.equal(saved.metadata.neni_checkout.gift_message, "Con cariño")
 assert.ok(!saved.shipping_address?.address_1)
 assert.equal(saved.total, 42000)
 await store("payment-collections", { cart_id: cart.id }, 503)

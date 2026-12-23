@@ -441,3 +441,20 @@ export function formatCLP(
 export function getInstagramPhotos() {
   return medusaFetch<{ photos: { url: string; image: string }[] }>("/store/neni/instagram")
 }
+
+export type ProductRating = { product_id: string; count: number; average: number }
+export type Review = { rating: number; comment: string }
+
+export function getRatings() {
+  return medusaFetch<{ ratings: ProductRating[] }>("/store/neni/reviews")
+}
+
+export function getReviews(productId: string) {
+  return medusaFetch<{ reviews: Review[] }>("/store/neni/reviews?product_id=" + encodeURIComponent(productId))
+}
+
+export function sendReview(token: string, review: Review) {
+  return medusaFetch<{ status: "pending" }>("/store/neni/reviews", {
+    method: "POST", body: { token, ...review },
+  })
+}

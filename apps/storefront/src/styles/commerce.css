@@ -65,3 +65,11 @@
   .collection-tools label { width: 100%; }
   .collection-tools select { max-width: 70%; }
 }
+
+.bouquet-score, .bouquet-reviews blockquote span {
+  color: var(--flower-ink, var(--neni-wine));
+  font: 500 .85rem/1.6 var(--neni-sans);
+}
+.bouquet-reviews summary { padding-block: .65rem; cursor: pointer; }
+.bouquet-reviews blockquote { margin: 1rem 0; border-left: 2px solid var(--flower-frame); padding-left: 1rem; overflow-wrap: anywhere; }
+.bouquet-reviews blockquote p { white-space: pre-wrap; }

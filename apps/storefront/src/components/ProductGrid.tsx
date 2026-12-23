@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { BouquetReviews, Score } from "./BouquetReviews"
 import { whatsapp } from "../lib/contact"
 import { fallbackTone, toneFromImage, type FloralTone } from "../lib/floralPalette"
 import {
   formatCLP, getProductImage, getProductPrice, getProductVariantId,
-  getProducts, type MedusaProduct,
+  getProducts, getRatings, type ProductRating, type MedusaProduct,
 } from "../lib/medusa"
 import { useBouquetGallery } from "./useBouquetGallery"
 import { useCart } from "./CartContext"
@@ -34,6 +35,7 @@ function searchable(text: string) {
 export default function ProductGrid() {
   const [search, setSearch] = useState("")
   const [order, setOrder] = useState("original")
+  const [ratings, setRatings] = useState(new Map<string, ProductRating>())
   const [products, setProducts] = useState<MedusaProduct[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -47,6 +49,9 @@ export default function ProductGrid() {
 
   useEffect(() => {
     let active = true
+    getRatings().then(({ ratings }) => {
+      if (active) setRatings(new Map(ratings.map(score => [score.product_id, score])))
+    }).catch(() => { /* The catalog remains usable when ratings are unavailable. */ })
     getProducts().then(result => {
       if (active) {
         setProducts(result)
@@ -120,6 +125,7 @@ export default function ProductGrid() {
     })
   }
 
+  const selectedScore = selected && ratings.get(selected.id)
   const selectedPrice = selected ? getProductPrice(selected) : undefined
 
   if (loading) return <p className="catalog-feedback" role="status">Estamos preparando las flores del taller…</p>
@@ -150,6 +156,7 @@ export default function ProductGrid() {
       <div className="products-grid">
         {visible.map(product => {
           const [image, secondary] = productPhotos(product)
+          const score = ratings.get(product.id)
           const price = getProductPrice(product)
           const variantId = getProductVariantId(product)
           return (
@@ -169,6 +176,7 @@ export default function ProductGrid() {
               </div>
               <div className="product-card__content">
                 <h3>{product.title}</h3>
+                {score && <Score score={score} />}
                 {product.metadata?.composition && <p className="composition">{product.metadata.composition}</p>}
                 {product.description && <p className="product-card__description">{product.description}</p>}
                 <div className="product-card__footer">
@@ -240,6 +248,7 @@ export default function ProductGrid() {
                 <h2 id="neni-quick-title">{selected.title}</h2>
                 {selected.metadata?.composition && <p className="composition">{selected.metadata.composition}</p>}
                 {selected.description && <p>{selected.description}</p>}
+                {selectedScore && <BouquetReviews key={selected.id} score={selectedScore} />}
                 <strong>{formatCLP(selectedPrice)}{selectedPrice !== undefined && <small> CLP</small>}</strong>
                 <button type="button" disabled={!getProductVariantId(selected) || busy} onClick={() => {
                   const variant = getProductVariantId(selected)

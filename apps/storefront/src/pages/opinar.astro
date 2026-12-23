@@ -1,0 +1,79 @@
+---
+import "../styles/storefront.css"
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Tu opinión | Florería Neni</title>
+  </head>
+  <body class="neni-v3">
+    <main>
+      <img src="/images/Logos/Floreria-Neni.svg" width="124" height="124" alt="Florería Neni" />
+      <h1>¿Te gustó tu ramo?</h1>
+      <p id="result" role="status">Abre el enlace personal que te enviamos por correo para evaluar el diseño de tu pedido.</p>
+      <form hidden>
+        <fieldset>
+          <legend>Elige de una a cinco estrellas</legend>
+          {[1, 2, 3, 4, 5].map(value =>
+            <label><input type="radio" name="rating" value={value} required />
+              <span aria-hidden="true">★</span>{value}
+            </label>
+          )}
+        </fieldset>
+        <label for="comment">Tu experiencia (opcional)</label>
+        <textarea id="comment" name="comment" rows="4" maxlength="600" placeholder="Cuéntanos cómo llegó tu ramo."></textarea>
+        <p>El taller podrá publicar tu puntuación y tu comentario sin tu nombre tras revisarlos. Evita incluir datos personales.</p>
+        <button class="hero__action" type="submit">Enviar mi opinión</button>
+      </form>
+      <a href="/">Volver a la florería</a>
+    </main>
+    <script>
+      import { sendReview, StoreError } from "../lib/medusa"
+
+      const token = location.hash.slice(1)
+      history.replaceState(null, "", location.pathname)
+      const form = document.querySelector("form")!
+      const message = document.querySelector("#result")!
+      const submit = form.querySelector("button")!
+      if (/^[a-zA-Z0-9_-]{1,100}\.[a-f0-9]{64}$/.test(token)) {
+        form.hidden = false
+        message.textContent = ""
+      }
+      form.addEventListener("submit", async event => {
+        event.preventDefault()
+        if (submit.disabled) return
+        const fields = new FormData(form)
+        submit.disabled = true
+        try {
+          await sendReview(token, { rating: Number(fields.get("rating")), comment: String(fields.get("comment") || "") })
+          form.hidden = true
+          message.textContent = "¡Gracias por contarnos! Tu opinión está pendiente de revisión."
+        } catch (error) {
+          message.textContent = error instanceof StoreError ? error.message : "No pudimos guardar tu opinión. Vuelve a intentarlo."
+          if (error instanceof StoreError && error.status === 410) form.hidden = true
+          submit.disabled = false
+        }
+      })
+    </script>
+  </body>
+</html>
+<style>
+  main { width: min(92%, 32rem); padding: 2.5rem 1rem; margin: auto; text-align: center; }
+  h1 { margin: 1rem auto; font: italic 500 2.8rem/1.1 "Cormorant Garamond", Georgia, serif; color: var(--neni-wine); }
+  p { color: var(--neni-muted); line-height: 1.6; }
+  fieldset { border: 0; margin: 1.6rem 0; padding: 0; }
+  fieldset label { display: inline-grid; position: relative; padding: .5rem; color: var(--neni-muted); cursor: pointer; min-width: 44px; }
+  input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; margin: 0; }
+  label:has(input:focus-visible) { outline: 2px solid var(--neni-wine); }
+  label span { font-size: 1.9rem; color: #bcafa7; }
+  label:has(~ label input:checked) span, input:checked + span { color: var(--neni-wine); }
+  textarea { width: 100%; padding: 1rem; background: var(--neni-paper); font: inherit; border-radius: 3px 26px; border: 1px solid var(--neni-border); margin-top: .7rem; }
+  a { display: inline-block; padding-block: 1.5rem; text-decoration: underline; }
+</style>
