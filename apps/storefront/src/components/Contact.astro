@@ -37,6 +37,9 @@ const topics = [
       <small>Podrás revisar el mensaje antes de enviarlo desde tu aplicación.</small>
     </div>
   </div>
+  <div class="floral-rule" aria-hidden="true">
+    <img src="/images/botanical/acuarela/guirnalda.svg" width="850" height="228" alt="" loading="lazy" />
+  </div>
   <aside>¿Te gustaría colaborar con nosotros en un proyecto de ornamentación? Escríbenos a
     <a href={"mailto:" + workshopEmail + "?subject=Colaboración%20de%20ornamentación"}>{workshopEmail}</a>.
   </aside>
@@ -124,7 +127,10 @@ const topics = [
   .send a.hero__action { padding: .9rem 1.2rem; }
   small, aside { color: var(--neni-muted); line-height: 1.6; }
   small { display: block; margin-top: .85rem; }
-  aside { margin: 2rem 0 3rem; padding-block: 1.2rem; border-block: 1px solid var(--neni-border); font-size: .91rem; text-align: center; }
+  .floral-rule { display: flex; align-items: center; gap: 1rem; margin: 1.75rem auto 0; }
+  .floral-rule::before, .floral-rule::after { content: ""; flex: 1; height: 1px; background: var(--neni-border); }
+  .floral-rule img { width: min(76%, 370px); height: auto; }
+  aside { margin: .4rem 0 3rem; padding-block: .6rem 1.6rem; border-bottom: 1px solid var(--neni-border); font-size: .91rem; text-align: center; }
   aside a:not(.hero__action) { min-height: auto; }
   .journal { justify-content: space-between; margin-bottom: 1.2rem; }
   h3 { font: italic 500 clamp(2rem,4vw,3.6rem)/1 var(--neni-serif); margin: 0; }

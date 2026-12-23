@@ -1101,7 +1101,10 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
 .manifesto-strip { min-height: 104px; display: flex; gap: clamp(1.2rem,4vw,4.5rem); justify-content: center; align-items: center; background: #ece1d7; color: #704955; border-top: 1px solid #e6d6cd; border-bottom: 1px solid #e6d6cd; }
 .manifesto-strip span { font: italic clamp(1.35rem,2.6vw,2.3rem) var(--neni-serif); }
 .manifesto-strip i { font-style: normal; font-size: 1.1rem; color: #ac8d7a; }
-body.neni-v3 .catalog { max-width: 1500px; padding: clamp(5rem,10vw,10rem) clamp(1.4rem,6vw,6rem); }
+body.neni-v3 .catalog {
+  max-width: 1620px;
+  padding: clamp(5rem,10vw,10rem) var(--garden-margin, 6vw);
+}
 body.neni-v3 .section-heading { max-width: none; margin-bottom: 2.7rem; }
 .section-heading__inner { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
 .section-kicker { font: 700 .7rem var(--neni-sans); letter-spacing: .18em; color: var(--neni-wine); }
@@ -1249,7 +1252,7 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   .header-cart-slot { min-width: 0; }
   .cart-trigger { font-size: 0; gap: 0; padding: .6rem; }
   .cart-trigger__count { font-size: .7rem; }
-  body.neni-v3 .hero { min-height: 0; padding: 4rem 1.4rem 5rem; grid-template-columns: 1fr; gap: 3rem; }
+  body.neni-v3 .hero { min-height: 0; padding: clamp(5.35rem, 20vw, 7.6rem) 1.4rem 5rem; grid-template-columns: 1fr; gap: 3rem; }
   body.neni-v3 .hero h1 { max-width: 580px; font-size: clamp(4.2rem,15vw,7rem); }
   body.neni-v3 .hero__copy > p { margin: 1.5rem 0; }
   .hero__photo-wrap { max-width: min(80%, 390px); }

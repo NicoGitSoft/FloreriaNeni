@@ -20,6 +20,8 @@
     a:hover, a:focus-visible { outline: 2px solid #905a6a; background: white }
     img { width: 100%; height: clamp(230px, 31vw, 370px); object-fit: contain; margin-bottom: 1rem }
     .corner { grid-column: span 3 }
+    .back { display: block; margin: 0 auto 1.2rem; width: fit-content; padding: .5rem .85rem; border-radius: 3px 16px; font: 500 .85rem system-ui, sans-serif; text-decoration: underline; text-underline-offset: .25rem; background: none }
+    .portrait { grid-column: span 3 }
     .corner img { height: auto; align-self: center }
     .border { grid-column: 1/-1; padding: 1.5rem 0 0 }
     .border img { height: auto; margin: 0 }
@@ -34,6 +36,7 @@
 <body>
 <main>
   <header>
+    <a class="back" href="/#flores">← Volver a la colección de ramos</a>
     <small>NENI &nbsp; / &nbsp; TALLER DE FLORES</small>
     <h1>Herbario de acuarelas</h1>
     <p>Toca una ilustración para abrir el SVG y ampliar sus detalles.</p>
@@ -48,8 +51,8 @@
     <a href="jazmin.svg"><img src="jazmin.svg" alt="">Jazmín de la mañana</a>
     <a href="enredadera.svg"><img src="enredadera.svg" alt="">Enredadera de jazmines</a>
     <a href="clematide.svg"><img src="clematide.svg" alt="">Clemátides y campánulas</a>
-    <a href="sauce.svg"><img src="sauce.svg" alt="">Sauce de plata</a>
-    <a href="olivo.svg"><img src="olivo.svg" alt="">Olivo azul</a>
+    <a class="portrait" href="sauce.svg"><img src="sauce.svg" alt="">Sauce de plata</a>
+    <a class="portrait" href="olivo.svg"><img src="olivo.svg" alt="">Olivo azul</a>
     <a class="border" href="guirnalda.svg">Guirnalda de durazno y jazmín<img src="guirnalda.svg" alt=""></a>
     <a class="corner" href="ramillete.svg"><img src="ramillete.svg" alt="">Ramillete · esquina inferior</a>
     <a class="corner" href="esquina.svg"><img src="esquina.svg" alt="">Jardín violeta · esquina superior</a>

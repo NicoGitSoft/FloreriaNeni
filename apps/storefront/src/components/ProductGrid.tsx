@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react"
 import { BouquetReviews, Score } from "./BouquetReviews"
 import { whatsapp } from "../lib/contact"
 import { fallbackTone, toneFromImage, type FloralTone } from "../lib/floralPalette"
@@ -26,6 +26,22 @@ function productPhotos(product: MedusaProduct) {
     for (let i = 1; i <= count; i++) photos.add(`/images/products/${name}-${i}.jpeg`)
   }
   return [...photos]
+}
+
+const herbarium = "/images/botanical/acuarela/"
+const dividers = ["anemona", "guirnalda", "malvas", "cosmos"]
+
+function CatalogMargins({ count }: { count: number }) {
+  // Reserve the gutters for artwork. Short search results need fewer sprigs.
+  const left = ["clematide", "anemona", "enredadera", "cosmos", "campanulas", "peonia"]
+  const right = ["malvas", "enredadera", "bruma", "clematide", "jazmin", "enredadera"]
+  const plants = Math.ceil(count / 3)
+  return <>{[left, right].map((side, i) =>
+    <div className={"botanic-rail " + (i ? "right" : "left")} key={i} aria-hidden="true">
+      {side.slice(0, plants).map((name, j) =>
+        <img key={j} src={herbarium + name + ".svg"} alt="" loading="lazy" decoding="async" />)}
+    </div>
+  )}</>
 }
 
 function searchable(text: string) {
@@ -154,42 +170,58 @@ export default function ProductGrid() {
       {!visible.length && <p className="catalog-feedback">No encontramos ese diseño.{" "}
         <button type="button" onClick={() => setSearch("")}>Ver toda la colección</button></p>}
       <div className="products-grid">
-        {visible.map(product => {
+        {visible.map((product, index) => {
           const [image, secondary] = productPhotos(product)
           const score = ratings.get(product.id)
           const price = getProductPrice(product)
           const variantId = getProductVariantId(product)
           return (
-            <article key={product.id} className="product-card" data-product-handle={product.handle} style={toneStyle(product)}>
-              <div className="product-card__visual">
-                <button type="button" className="product-card__media"
-                  aria-haspopup="dialog" aria-label={`Ver detalles de ${product.title}`}
-                  onClick={event => openProduct(product, event.currentTarget)}>
-                  {image && <img src={image} alt={product.title} loading="lazy" decoding="async"
-                    onLoad={event => captureTone(image, event.currentTarget)} />}
-                  {secondary && <img className="product-card__secondary" src={secondary}
-                    alt="" loading="lazy" decoding="async"
-                    onError={event => { event.currentTarget.style.display = "none" }} />}
-                  <span className="product-card__edition">{products.indexOf(product) < 3 ? "DESTACADO DEL TALLER" : "HECHO A MANO"}</span>
-                  <span className="product-card__preview">Ver este diseño <span aria-hidden="true" className="link-arrow" /></span>
-                </button>
-              </div>
-              <div className="product-card__content">
-                <h3>{product.title}</h3>
-                {score && <Score score={score} />}
-                {product.metadata?.composition && <p className="composition">{product.metadata.composition}</p>}
-                {product.description && <p className="product-card__description">{product.description}</p>}
-                <div className="product-card__footer">
-                  <strong>{price === undefined ? "Consultar" : formatCLP(price)}</strong>
-                  <button type="button" disabled={!variantId || busy}
-                    onClick={() => { if (variantId) void addItem(variantId, 1) }}>
-                    {busy ? "Agregando…" : "Agregar +"}
+            <Fragment key={product.id}>
+              <article className="product-card" data-product-handle={product.handle} style={toneStyle(product)}>
+                <div className="product-card__visual">
+                  <button type="button" className="product-card__media"
+                    aria-haspopup="dialog" aria-label={`Ver detalles de ${product.title}`}
+                    onClick={event => openProduct(product, event.currentTarget)}>
+                    {image && <img src={image} alt={product.title} loading="lazy" decoding="async"
+                      onLoad={event => captureTone(image, event.currentTarget)} />}
+                    {secondary && <img className="product-card__secondary" src={secondary}
+                      alt="" loading="lazy" decoding="async"
+                      onError={event => { event.currentTarget.style.display = "none" }} />}
+                    <span className="product-card__edition">{products.indexOf(product) < 3 ? "DESTACADO DEL TALLER" : "HECHO A MANO"}</span>
+                    <span className="product-card__preview">Ver este diseño <span aria-hidden="true" className="link-arrow" /></span>
                   </button>
                 </div>
-              </div>
-            </article>
+                <div className="product-card__content">
+                  <h3>{product.title}</h3>
+                  {score && <Score score={score} />}
+                  {product.metadata?.composition && <p className="composition">{product.metadata.composition}</p>}
+                  {product.description && <p className="product-card__description">{product.description}</p>}
+                  <div className="product-card__footer">
+                    <strong>{price === undefined ? "Consultar" : formatCLP(price)}</strong>
+                    <button type="button" disabled={!variantId || busy}
+                      onClick={() => { if (variantId) void addItem(variantId, 1) }}>
+                      {busy ? "Agregando…" : "Agregar +"}
+                    </button>
+                  </div>
+                </div>
+              </article>
+              {(index + 1) % 4 === 0 && index + 1 < visible.length && (
+                <div className="petal-break" aria-hidden="true">
+                  <img src={herbarium + dividers[Math.floor(index / 4) % dividers.length] + ".svg"}
+                    loading="lazy" decoding="async" alt="" />
+                </div>
+              )}
+            </Fragment>
           )
         })}
+        {!query && (
+          <a href={herbarium + "coleccion.html"} className="herbarium-link">
+            <img src={herbarium + "anemona.svg"} alt="" width="440" height="540" loading="lazy" />
+            <span>El herbario de Neni</span>
+            <small>Explorar las acuarelas <span className="link-arrow" aria-hidden="true" /></small>
+          </a>
+        )}
+        {visible.length > 0 && <CatalogMargins count={visible.length} />}
       </div>
       <dialog ref={dialogRef} className="neni-dialog neni-quick-dialog" style={selected ? toneStyle(selected, quickImages[gallery.index]) : {}}
         aria-labelledby="neni-quick-title"
