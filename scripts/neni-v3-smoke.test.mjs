@@ -12,13 +12,30 @@ const source = file => readFileSync(resolve(root, file), "utf8")
 const wind = source("apps/storefront/public/js/botanical-wind.js").replace("export function", "function") +
   "\n" + source("apps/storefront/public/js/floral-scenes.js").replace(/^import .*$/m, "")
 
+test("every customer page offers the ranunculus SVG and a multi-size ICO", () => {
+  for (const page of ["index", "checkout", "opinar"]) {
+    const html = source("apps/storefront/src/pages/" + page + ".astro")
+    assert.match(html, /href="\/favicon\.svg\?v=ranunculo"/)
+    assert.match(html, /href="\/favicon\.ico\?v=ranunculo"/)
+  }
+  for (const name of ["favicon.svg", "images/Logos/Floreria-Neni.svg"]) {
+    const svg = source("apps/storefront/public/" + name)
+    assert.match(svg, /id="ranunculus"/)
+    assert.doesNotMatch(svg, /<(image|script|foreignObject)\b|data:|href="(?!#)/i)
+  }
+  const ico = readFileSync(resolve(root, "apps/storefront/public/favicon.ico"))
+  assert.equal(ico.readUInt32LE(0), 65536)
+  const sizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + 16 * i] || 256)
+  assert.deepEqual(sizes, [16, 24, 32, 48, 64, 128, 256])
+})
+
 test("home static artwork references resolve to real public assets", () => {
   const home = source("apps/storefront/src/pages/index.astro")
   const all = [...home.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map(match => match[1])
   for (const path of all) {
     if (path.startsWith("/#")) continue
     if (path === "/") continue
-    assert.ok(existsSync(resolve(root, "apps/storefront/public" + path)),
+    assert.ok(existsSync(resolve(root, "apps/storefront/public" + path.split("?")[0])),
       "Missing static asset: " + path)
   }
 })

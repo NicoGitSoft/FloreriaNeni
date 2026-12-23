@@ -1,9 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 128 128">
-    <path d="M50.4 78.5a75.1 75.1 0 0 0-28.5 6.9l24.2-65.7c.7-2 1.9-3.2 3.4-3.2h29c1.5 0 2.7 1.2 3.4 3.2l24.2 65.7s-11.6-7-28.5-7L67 45.5c-.4-1.7-1.6-2.8-2.9-2.8-1.3 0-2.5 1.1-2.9 2.7L50.4 78.5Zm-1.1 28.2Zm-4.2-20.2c-2 6.6-.6 15.8 4.2 20.2a17.5 17.5 0 0 1 .2-.7 5.5 5.5 0 0 1 5.7-4.5c2.8.1 4.3 1.5 4.7 4.7.2 1.1.2 2.3.2 3.5v.4c0 2.7.7 5.2 2.2 7.4a13 13 0 0 0 5.7 4.9v-.3l-.2-.3c-1.8-5.6-.5-9.5 4.4-12.8l1.5-1a73 73 0 0 0 3.2-2.2 16 16 0 0 0 6.8-11.4c.3-2 .1-4-.6-6l-.8.6-1.6 1a37 37 0 0 1-22.4 2.7c-5-.7-9.7-2-13.2-6.2Z" />
-    <style>
-        path { fill: #000; }
-        @media (prefers-color-scheme: dark) {
-            path { fill: #FFF; }
-        }
-    </style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Florería Neni">
+  <defs>
+    <radialGradient id="paper" cx=".4" cy=".28" r=".78">
+      <stop stop-color="#fffef7"/><stop offset=".74" stop-color="#fff9eb"/><stop offset="1" stop-color="#faedda"/>
+    </radialGradient>
+    <linearGradient id="gold" x1=".12" y1=".14" x2=".9" y2=".86">
+      <stop stop-color="#a96339"/><stop offset=".26" stop-color="#f0c66a"/><stop offset=".51" stop-color="#ae652d"/>
+      <stop offset=".76" stop-color="#ebbd61"/><stop offset="1" stop-color="#9d5b3e"/>
+    </linearGradient>
+    <linearGradient id="pine" gradientUnits="userSpaceOnUse" x1="67" y1="155" x2="306" y2="321">
+      <stop stop-color="#283f25"/><stop offset=".19" stop-color="#40572a"/><stop offset=".38" stop-color="#223e20"/>
+      <stop offset=".52" stop-color="#536427"/><stop offset=".66" stop-color="#304822"/><stop offset=".89" stop-color="#213d29"/>
+      <stop offset="1" stop-color="#566d26"/>
+    </linearGradient>
+    <linearGradient id="moss" x1=".6" y1="0" x2=".38" y2="1">
+      <stop stop-color="#a6a539"/><stop offset=".32" stop-color="#597425"/><stop offset=".72" stop-color="#768624"/>
+      <stop offset="1" stop-color="#304c20"/>
+    </linearGradient>
+    <radialGradient id="rose" cx=".6" cy=".27" r=".81">
+      <stop stop-color="#fff5c5"/><stop offset=".36" stop-color="#ffbe92"/><stop offset=".65" stop-color="#fe7378"/>
+      <stop offset=".92" stop-color="#de2651"/><stop offset="1" stop-color="#b42455"/>
+    </radialGradient>
+    <linearGradient id="blush" x1=".23" y1=".9" x2=".75" y2=".11">
+      <stop stop-color="#c21145"/><stop offset=".37" stop-color="#f0445d"/><stop offset=".73" stop-color="#ff8981"/>
+      <stop offset="1" stop-color="#ffd8af"/>
+    </linearGradient>
+    <linearGradient id="cream" x1=".33" y1="0" x2=".76" y2="1">
+      <stop stop-color="#ff9996"/><stop offset=".37" stop-color="#ffded5"/>
+      <stop offset=".69" stop-color="#fff1d6"/><stop offset="1" stop-color="#f48b78"/>
+    </linearGradient>
+    <linearGradient id="red" x1=".2" y1=".1" x2=".8" y2=".8">
+      <stop stop-color="#f07469"/><stop offset=".51" stop-color="#ab1335"/><stop offset="1" stop-color="#f13d59"/>
+    </linearGradient>
+  </defs>
+  <circle cx="300" cy="300" r="296" fill="url(#paper)"/>
+  <circle cx="300" cy="300" r="283" fill="none" stroke="url(#gold)" stroke-width="9"/>
+  <g transform="translate(95 -47) scale(1.61 1.82)">
+    <path fill="none" stroke="#294722" stroke-width="10" stroke-linejoin="round" d="M9 274C16 251 40 197 58 168C71 146 86 118 98 114C116 107 117 133 118 149C120 180 122 227 134 252C148 222 174 146 206 112C212 106 218 102 225 109Q232 116 224 124C194 159 164 222 148 265C144 276 138 284 128 280C103 272 105 177 98 141C73 176 48 232 29 273C24 285 13 290 9 282Q7 279 9 274Z"/>
+    <path fill="url(#pine)" d="M9 274C16 251 40 197 58 168C71 146 86 118 98 114C116 107 117 133 118 149C120 180 122 227 134 252C148 222 174 146 206 112C212 106 218 102 225 109Q232 116 224 124C194 159 164 222 148 265C144 276 138 284 128 280C103 272 105 177 98 141C73 176 48 232 29 273C24 285 13 290 9 282Q7 279 9 274Z"/>
+    <path fill="#ecdfa1" opacity=".58" d="M16 281Q67 160 94 133Q57 187 16 281M107 143Q118 260 129 267Q111 238 107 143M145 253Q196 124 222 113Q191 145 145 253"/>
+  </g>
+  <g transform="translate(-134 45) scale(1.19 1.23)">
+    <!-- Three-quarter ranunculus. High, off-centre heart and a longer lower cup. -->
+    <g id="ranunculus">
+      <path fill="#89903c" d="M447 215Q490 189 517 157Q499 185 447 215Z"/>
+      <path fill="url(#moss)" d="M449 192Q458 174 452 149Q463 157 458 184L452 202Z"/>
+      <path fill="url(#moss)" d="M448 206C446 193 432 197 417 181Q407 172 406 155C437 158 446 174 448 206M440 224C464 185 507 177 535 192C514 219 491 220 472 218Q457 217 440 224M507 170C518 143 540 131 556 132Q550 164 507 170Z"/>
+      <path fill="#2c5020" opacity=".9" d="M445 195Q417 175 410 160Q436 167 445 195M446 219Q473 192 521 193Q480 200 446 219M512 166Q532 144 552 136Q535 156 512 166"/>
+      <path fill="#ebe190" opacity=".8" d="M441 218Q482 195 522 194Q478 199 441 218M464 214Q496 216 512 205Q493 217 464 214M479 204Q492 193 501 186L486 201M443 189Q426 165 407 160Q430 169 443 189M523 155L548 139L531 152"/>
+      <g transform="rotate(14 448 108)">
+        <path fill="url(#rose)" d="M366 114C361 88 375 79 383 71C396 57 416 53 427 48Q452 38 471 47C480 53 500 49 509 71C533 74 532 105 526 121C523 131 524 154 497 159C487 179 461 178 444 166Q424 168 410 157C392 157 368 146 366 114Z"/>
+        <path fill="url(#blush)" d="M404 152C378 153 353 130 361 100C364 91 369 86 373 90C370 113 387 135 404 152M442 48C453 37 471 41 480 51C466 49 453 55 442 48M508 75C529 69 540 106 520 127Q532 98 508 75M438 157Q496 165 516 132C513 156 494 182 472 178Q449 175 438 157"/>
+        <path fill="#dd254a" d="M377 121Q358 87 398 68Q370 97 392 131Q379 126 377 121M389 78C393 56 425 47 439 51C416 56 405 63 389 78M396 116Q411 166 460 159Q409 169 396 116M513 100Q515 160 457 157Q508 151 513 100"/>
+        <path fill="#fff0de" d="M417 56C399 74 406 136 434 148C402 144 391 111 394 94C396 76 405 64 417 56M378 100C379 142 412 154 427 156Q378 153 378 100M454 151C508 146 516 99 500 72C532 115 500 160 454 151" opacity=".88"/>
+        <path fill="url(#red)" d="M414 141C387 118 386 72 427 57Q461 44 483 66Q441 48 417 77Q396 102 414 141M384 106C379 80 396 64 403 66Q386 76 384 106"/>
+        <path fill="url(#cream)" d="M422 60C456 45 493 55 500 79C482 58 447 64 425 83Q403 105 422 135C400 109 400 72 422 60M503 94Q510 147 452 151C426 155 398 126 400 103C410 127 438 138 455 133Q497 132 503 94"/>
+        <path fill="url(#red)" d="M411 103C410 68 449 56 473 63Q412 61 421 120Q412 110 411 103M478 61Q517 74 497 117Q505 83 478 61M429 132C454 144 484 127 497 112C486 137 453 149 429 132M425 145Q460 160 489 133Q466 160 425 145"/>
+        <path fill="#ffdda6" d="M422 98C421 76 452 58 476 70C504 84 490 118 469 128Q431 145 422 98Z"/>
+        <path fill="#f16956" d="M424 106Q428 59 476 72C445 68 439 84 424 106M437 118C460 127 496 112 488 84Q506 133 437 118"/>
+        <path fill="#ffc594" d="M427 111C431 124 452 128 480 118Q453 141 427 111"/>
+        <path fill="#fffbdf" d="M438 106C430 82 452 68 474 77Q495 86 476 108Q460 119 438 106M427 111Q442 125 469 118Q440 134 427 111"/>
+        <path fill="#798926" d="M439 98C434 83 452 72 470 79Q483 84 478 95C473 81 448 80 441 100Z"/>
+        <path fill="#3c5525" d="M440 94Q447 76 462 81Q449 82 446 98M470 86Q483 96 464 102Q474 94 470 86"/>
+        <path fill="#a8ac3e" d="M452 95Q450 85 464 88Q473 94 461 98Z"/>
+        <path fill="#f8e8af" d="M443 99Q458 104 472 100Q462 113 443 99M452 90L458 93L455 88"/>
+        <path fill="url(#cream)" d="M426 96C442 120 476 112 483 99C474 121 436 126 426 96"/>
+        <path fill="#fff8e2" opacity=".84" d="M392 77Q379 111 410 144Q383 126 384 103Q384 91 392 77M403 88Q409 62 449 56Q417 65 403 88M419 122Q409 93 430 84Q413 98 419 122M470 60Q504 60 508 90Q500 66 470 60M418 147Q442 165 472 155Q443 169 418 147M486 145Q518 131 518 95Q522 131 486 145M408 74Q416 62 431 58Q421 60 408 74M381 136L396 147L391 146"/>
+        <path fill="#aa1440" opacity=".62" d="M365 107Q369 138 391 147Q367 145 365 107M383 86Q385 77 398 70L391 72M390 92Q383 115 403 131Q387 108 390 92M415 80Q422 62 464 63Q425 64 415 80M416 126Q444 153 475 136Q444 156 416 126M468 168Q498 165 504 149Q490 165 468 168M476 73Q494 85 489 102Q498 80 476 73"/>
+      </g>
+      <path fill="#eb4161" opacity=".78" d="M528 83Q527 66 536 63C543 62 541 75 528 83"/>
+      <path fill="#fff7db" opacity=".85" d="M532 74L536 67L534 72"/>
+    </g>
+  </g>
 </svg>
