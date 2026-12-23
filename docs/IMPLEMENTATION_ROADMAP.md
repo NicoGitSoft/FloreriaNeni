@@ -69,8 +69,17 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
 - [x] Brisa por ramas y pétalos de acuarela que reaccionan al tacto y al puntero.
 - [x] Sello circular de Florería Neni en SVG y nueva composición del pie de página.
-- [ ] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
+- [x] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
+
+#### Cómo revisar la tienda en Cloud
+
+1. Abrir la portada y pasar el cursor o tocar cerca del ramillete. Comprobar que las capas giran desde el tallo, que «Pausar brisa» congela la escena y que «Activar brisa» la reanuda.
+2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. La miniatura elegida detiene el carrusel y el control circular permite reanudarlo.
+3. Con movimiento reducido, comprobar que la galería empieza en pausa y la portada se ve sin pétalos en movimiento.
+4. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
+
+La prueba de la ficha se hizo en WebKit y Chromium con pantallas emuladas de 320 × 568, 393 × 750, 740 × 360 y 390 × 844. La altura se mantuvo estable al alternar fotos y Medusa respondió HTTP 200 al agregar al carrito de desarrollo. Sin pago.
 
 ### Funciones de compra
 
