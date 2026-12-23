@@ -11,11 +11,11 @@ const petals = [
   "M-44 12C-26-6-25-43 6-37C18-33 20-25 33-22C52-15 42 11 27 18Q-7 40-44 12Z",
   "M-43 28Q-32-28-4-31C16-34 20-13 41-30Q43 3 15 15C-6 28-19 15-43 28Z",
 ]
-let studies
 function paintPetal([deep, tint, light], index) {
   const canvas = document.createElement("canvas")
   canvas.width = canvas.height = 112
   const ctx = canvas.getContext("2d")
+  if (!ctx) return null
   ctx.translate(56, 56)
   const path = new Path2D(petals[index % petals.length])
   const wash = ctx.createLinearGradient(-36, 23, 21, -36)
@@ -46,104 +46,88 @@ function paintPetal([deep, tint, light], index) {
 
 const random = (min, max) => min + Math.random() * (max - min)
 const tau = Math.PI * 2
-// Travel left to right with a slow gust and a shorter oscillation on its tail.
-function air(t, x) {
-  const phase = t - x * 1.25
-  return .78 * Math.sin(phase * 1.16) + .36 * Math.sin(phase * 2.04 + .8) +
-    .19 * Math.sin(phase * 3.17) * Math.cos(t * .56)
+
+// Each petal is a tiny, once-painted surface. The browser interpolates the
+// flight between samples. No screen-sized buffer or per-frame JS drawing.
+function flight(height, phase, turns) {
+  return Array.from({ length: 65 }, (_, i) => {
+    const t = i / 64
+    const wave = tau * turns * t + phase
+    const x = 26 * Math.sin(wave) + 12 * Math.sin(wave * .59)
+    const y = (height + 84) * t - 42 + 6 * Math.cos(wave)
+    const angle = 115 * t + 28 * Math.sin(wave) + phase * 50
+    const roll = .66 + .32 * Math.sin(wave * 1.7)
+    return { transform: `translate3d(${x}px,${y}px,0) rotate(${angle}deg) scaleY(${roll})` }
+  })
 }
 
-export function createWind(canvas, layers, count, touch) {
-  const ctx = canvas.getContext("2d", { alpha: true })
-  if (!ctx) return null
-  let width = 0, height = 0, time = 0, gust = 0, pointer = null
-  const branches = Array.from(layers, (el, i) => ({
-    el, bend: Number(el.dataset.bend), delay: i * .18, angle: 0, speed: 0,
-  }))
-  const drops = Array.from({ length: count }, (_, i) => ({
-    x: (i + Math.random()) / count, y: Math.random(),
-    depth: random(.38, 1), phase: random(0, tau), spin: random(-.6, .6),
-    frequency: random(1.2, 2.1), angle: random(0, tau), vx: 0, vy: 0,
-    pigment: i % colors.length,
-  }))
+export function createWind(field, layers, count) {
+  const petals = []
+  const animations = []
+  let playing = false
+  let height = 0
+  let gust
+
+  for (let i = 0; i < count; i++) {
+    const petal = paintPetal(colors[i % colors.length], i)
+    if (!petal) continue
+    const depth = random(.54, 1)
+    const size = Math.round(depth * 35)
+    petal.style.width = petal.style.height = size + "px"
+    petal.style.left = ((i + random(.2, .8)) / count * 100) + "%"
+    petal.style.opacity = String(depth * .37)
+    field.append(petal)
+    petals.push({ petal, depth, phase: random(0, tau), turns: random(2.4, 4.1) })
+  }
 
   function resize() {
-    const box = canvas.getBoundingClientRect()
-    if (!box.width || !box.height) return
-    width = box.width
-    height = box.height
-    const scale = Math.min(window.devicePixelRatio || 1, 1.65)
-    canvas.width = Math.ceil(width * scale)
-    canvas.height = Math.ceil(height * scale)
-    ctx.setTransform(scale, 0, 0, scale, 0, 0)
+    const next = field.clientHeight
+    if (!next || next === height) return
+    height = next
+    for (const anim of animations) anim.cancel()
+    animations.length = 0
+    petals.forEach(({ petal, depth, phase, turns }, i) => {
+      const duration = 1000 * (height + 84) / (19 + 17 * depth)
+      const stagger = ((i * .618 + .13) % 1)
+      animations.push(petal.animate(flight(height, phase, turns), {
+        duration, delay: -duration * stagger, iterations: Infinity,
+      }))
+    })
+    layers.forEach((el, i) => {
+      const bend = Number(el.dataset.bend)
+      const poses = [0, .45, .24, .92, .32, -.48, -.25, -.66, 0]
+      animations.push(el.animate(poses.map(value => ({
+        transform: `rotate(${bend * value}deg)`, easing: "ease-in-out",
+      })), { duration: 15200, delay: -2300 + 780 * i, iterations: Infinity }))
+    })
+    if (!playing) animations.forEach(anim => anim.pause())
   }
 
+  // One short, local gust per interaction, independent of pointer sample rate.
   function stir(event) {
-    const rect = canvas.getBoundingClientRect()
-    const x = event.clientX - rect.left
-    const y = event.clientY - rect.top
-    const impulse = event.type === "pointerdown" ? .95 : (event.movementX || 0) * .035
-    gust = Math.max(-1.5, Math.min(1.5, gust + impulse))
-    pointer = { x, y, strength: 1 }
+    if (!playing || gust?.playState === "running" || !petals.length) return
+    const rect = field.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width
+    const nearest = petals[Math.max(0, Math.min(petals.length - 1, Math.floor(x * petals.length)))]
+    const push = event.movementX < 0 ? -16 : 16
+    gust = nearest.petal.animate([
+      { translate: "0px 0px" }, { translate: `${push}px -11px`, offset: .36 }, { translate: "0px 0px" },
+    ], { duration: 1550, easing: "ease-in-out" })
   }
 
-  function draw(seconds) {
-    if (!width || !height) return
-    studies ??= colors.map(paintPetal)
-    const dt = Math.min(seconds, .04)
-    time += dt
-    gust *= Math.exp(-2.3 * dt)
-    if (pointer) pointer.strength *= Math.exp(-3.6 * dt)
-
-    // Damped springs pivot at the cut stems. Different stiffness and phase
-    // keep the flowers, taller shoots and low foliage from moving in lockstep.
-    for (const branch of branches) {
-      const target = branch.bend * (air(time, branch.delay) + gust)
-      const stiffness = 24 + Math.abs(branch.bend) * 4
-      branch.speed += ((target - branch.angle) * stiffness - 7.5 * branch.speed) * dt
-      branch.angle += branch.speed * dt
-      branch.el.style.rotate = branch.angle.toFixed(3) + "deg"
-    }
-
-    ctx.clearRect(0, 0, width, height)
-    for (const petal of drops) {
-      const { phase, depth } = petal
-      const wave = time * petal.frequency + phase
-      const tilt = Math.sin(wave)
-      const breeze = air(time, petal.x)
-      const dx = pointer ? petal.x * width - pointer.x : 0
-      const dy = pointer ? petal.y * height - pointer.y : 0
-      const force = pointer ? pointer.strength * Math.max(0, 1 - Math.hypot(dx, dy) / 165) : 0
-      const drift = (breeze * 47 + tilt * 30 + 8 + gust * 46) * depth + force * dx * 2
-      const fall = (26 + depth * 31) * (.68 + .32 * tilt * tilt) - force * 118
-      const drag = 1 - Math.exp(-3.8 * dt)
-      petal.vx += (drift - petal.vx) * drag
-      petal.vy += (fall - petal.vy) * drag
-      petal.x += petal.vx * dt / width
-      petal.y += petal.vy * dt / height
-      petal.angle += dt * (petal.spin + .43 * breeze + force * 2)
-      if (petal.y * height > height + 32) {
-        petal.y = -32 / height
-        petal.x = Math.random()
-      }
-      if (petal.x * width > width + 32) petal.x = -32 / width
-      if (petal.x * width < -32) petal.x = 1 + 32 / width
-      const size = (touch ? 35 : 46) * depth
-      ctx.save()
-      ctx.translate(petal.x * width, petal.y * height)
-      ctx.rotate(petal.angle + .64 * tilt)
-      // Project the curled petal as it rolls edge-on, with a lighter back.
-      const roll = Math.cos(wave * .86)
-      ctx.scale(1, .19 + .81 * Math.abs(roll))
-      ctx.globalAlpha = (.19 + depth * .34) * (.88 + .12 * roll)
-      ctx.drawImage(studies[petal.pigment], -size / 2, -size / 2, size, size)
-      ctx.restore()
-    }
+  function setActive(active) {
+    if (active === playing) return
+    playing = active
+    if (active) resize()
+    if (!active) gust?.cancel()
+    for (const anim of animations) active ? anim.play() : anim.pause()
   }
 
-  function clear() {
-    ctx.clearRect(0, 0, width, height)
-    for (const branch of branches) branch.el.style.removeProperty("rotate")
+  function dispose() {
+    gust?.cancel()
+    animations.forEach(anim => anim.cancel())
+    field.replaceChildren()
   }
-  return { draw, resize, stir, clear }
+
+  return { resize, setActive, stir, dispose }
 }

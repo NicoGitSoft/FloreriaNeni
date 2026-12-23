@@ -144,11 +144,10 @@ export default function ProductGrid() {
           )
         })}
       </div>
-      <dialog ref={dialogRef} className="neni-dialog neni-quick-dialog" data-floral-scene style={selected ? toneStyle(selected, quickImages[gallery.index]) : {}}
+      <dialog ref={dialogRef} className="neni-dialog neni-quick-dialog" style={selected ? toneStyle(selected, quickImages[gallery.index]) : {}}
         aria-labelledby="neni-quick-title"
         onClose={() => { if (selected) closeProduct() }}
         onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close() }}>
-        <canvas className="floral-scene__canvas" aria-hidden="true" />
         {selected && (
           <>
             <div className="neni-dialog__header">

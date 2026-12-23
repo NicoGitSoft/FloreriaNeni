@@ -69,97 +69,87 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
 })
 
 function bootWind(reduced, touch = false) {
-  const calls = { scheduled: 0, cancelled: 0, cleared: 0, fills: 0, listeners: {}, media: {} }
-  class Element {
-    getBoundingClientRect() { return { width: 900, height: 600, left: 0, top: 0 } }
-    addEventListener(name, listener) { calls.listeners["host:" + name] = listener }
-    removeEventListener() {}
-  }
-  const layer = { dataset: { bend: "4" }, style: { removeProperty(key) { delete this[key] } } }
+  const calls = { animations: [], pixels: 0 }
   const stops = () => ({ addColorStop() {} })
-  const draw = {
-    setTransform() {}, clearRect() { calls.cleared++ }, drawImage() { calls.fills++ },
-    save() {}, restore() {}, translate() {}, rotate() {}, scale() {},
-    clip() {}, fill() {}, stroke() {}, fillRect() {},
+  const ctx = {
+    translate() {}, clip() {}, fill() {}, stroke() {}, fillRect() {},
     createLinearGradient: stops, createRadialGradient: stops,
   }
-  class Canvas extends Element {
-    getContext() { return draw }
+  function animate(frames) {
+    const anim = {
+      frames, state: "running",
+      play() { this.state = "running" }, pause() { this.state = "paused" },
+      cancel() { this.state = "idle" },
+    }
+    calls.animations.push(anim)
+    return anim
   }
-  const canvas = new Canvas()
-  const host = Object.assign(new Element(), {
-    querySelector() { return canvas }, querySelectorAll() { return [layer] },
-    hasAttribute() { return true }, isConnected: true,
-  })
-  const motion = { matches: reduced, addEventListener(name, cb) { calls.media.motion = cb }, removeEventListener() {} }
-  const coarse = { matches: touch, addEventListener() {}, removeEventListener() {} }
-  const document = { hidden: false, querySelector() { return null }, querySelectorAll() { return [host] },
-    createElement() { return new Canvas() },
-    addEventListener(name, cb) { calls.listeners["document:" + name] = cb },
-    removeEventListener() {} }
+  const field = {
+    clientHeight: 730, animate,
+    append(canvas) { calls.pixels += canvas.width * canvas.height },
+    replaceChildren() { calls.pixels = 0 },
+  }
+  const host = {
+    querySelector() { return field }, querySelectorAll() { return [{ dataset: { bend: "1.65" }, animate }] },
+    hasAttribute() { return true }, addEventListener() {},
+  }
+  const motion = { matches: reduced, addEventListener(name, cb) { calls.motion = cb } }
+  const document = {
+    hidden: false, querySelector() { return null }, querySelectorAll() { return [host] },
+    createElement() { return { style: {}, getContext() { return ctx }, animate } },
+    addEventListener(name, cb) { calls.visibility = cb },
+  }
   const window = {
-    devicePixelRatio: 1,
-    matchMedia(query) { return query.includes("reduced-motion") ? motion : coarse },
-    addEventListener(name, cb) { calls.listeners["window:" + name] = cb },
+    matchMedia(query) { return query.includes("reduced-motion") ? motion : { matches: touch } },
+    addEventListener() {},
   }
   runInNewContext(wind, {
-    document, window, HTMLDialogElement: class {}, Path2D: class {},
+    document, window, Path2D: class {},
     MutationObserver: class { observe() {} },
-    ResizeObserver: class { observe() {} disconnect() {} },
+    ResizeObserver: class { observe() {} },
     IntersectionObserver: class {
       constructor(cb) { calls.intersection = cb }
       observe() {}
-      disconnect() {}
     },
-    requestAnimationFrame(cb) { calls.frame = cb; calls.scheduled++; return calls.scheduled },
-    cancelAnimationFrame() { calls.cancelled++ },
-    Math,
   }, { timeout: 2000 })
   calls.intersection([{ isIntersecting: true }])
-  return { calls, document, motion, layer }
+  return { calls, document, motion }
 }
 
-test("ambient Canvas schedules a frame when motion is allowed", () => {
-  const { calls } = bootWind(false)
-  assert.equal(calls.scheduled, 1)
-})
-
-test("hero paints eight watercolor petals for touch, fifteen for a fine pointer", () => {
+test("wind paints small petals once and only bends foliage slightly", () => {
   for (const touch of [true, false]) {
     const { calls } = bootWind(false, touch)
-    calls.frame(16)
-    assert.equal(calls.fills, touch ? 8 : 15)
+    const count = touch ? 5 : 9
+    assert.equal(calls.pixels, 112 * 112 * count)
+    assert.equal(calls.animations.length, count + 1)
+    const branch = calls.animations.at(-1)
+    for (const frame of branch.frames) assert.ok(Math.abs(parseFloat(frame.transform.slice(7))) < 2)
+    calls.intersection([{ isIntersecting: false }])
+    assert.ok(calls.animations.every(anim => anim.state === "paused"))
+    calls.intersection([{ isIntersecting: true }])
+    assert.equal(calls.animations.length, count + 1)
+    assert.ok(calls.animations.every(anim => anim.state === "running"))
   }
 })
 
-test("wind moves branch layers, stops off screen and clears rotation on reduced motion", () => {
-  const { calls, motion, layer } = bootWind(false)
-  calls.frame(16)
-  calls.frame(32)
-  assert.notEqual(parseFloat(layer.style.rotate), 0)
-  calls.intersection([{ isIntersecting: false }])
-  assert.equal(calls.cancelled, 1)
+test("reduced motion avoids allocating canvases and releases existing animations", () => {
+  assert.equal(bootWind(true).calls.pixels, 0)
+  const { calls, motion } = bootWind(false)
   motion.matches = true
-  calls.media.motion()
-  assert.equal(layer.style.rotate, undefined)
+  calls.motion()
+  assert.equal(calls.pixels, 0)
+  assert.ok(calls.animations.every(anim => anim.state === "idle"))
 })
 
-test("reduced motion disables ambient Canvas without scheduling frames", () => {
-  const { calls } = bootWind(true)
-  assert.equal(calls.scheduled, 0)
-  assert.ok(calls.cleared >= 1)
-})
-
-test("hidden tab cancels active frame, resuming on visibility", () => {
+test("hidden tab pauses wind until visible again", () => {
   const { calls, document } = bootWind(false)
   document.hidden = true
-  calls.listeners["document:visibilitychange"]()
-  assert.equal(calls.cancelled, 1)
+  calls.visibility()
+  assert.ok(calls.animations.every(anim => anim.state === "paused"))
   document.hidden = false
-  calls.listeners["document:visibilitychange"]()
-  assert.equal(calls.scheduled, 2)
+  calls.visibility()
+  assert.ok(calls.animations.every(anim => anim.state === "running"))
 })
-
 
 test("B3 product artwork stays rectangular with an offset frame", () => {
   const styles = source("apps/storefront/src/styles/v3-refinements.css")
@@ -198,13 +188,16 @@ test("petal pixels outweigh wrapping and foliage in a bouquet photo", () => {
   assert.equal(selectFloralTone(new Uint8ClampedArray(4), 1, 1), null)
 })
 
-test("B3 modal and catalog have scoped background wind scenes", () => {
+test("the meadow and quick view stay still while the foreground foliage moves", () => {
   const home = source("apps/storefront/src/pages/index.astro")
   const products = source("apps/storefront/src/components/ProductGrid.tsx")
   const scenes = source("apps/storefront/public/js/floral-scenes.js")
   assert.match(home, /data-floral-scene/)
   assert.match(home, /floral-scenes\.js/)
-  assert.match(products, /data-floral-scene/)
+  assert.doesNotMatch(products, /data-floral-scene/)
+  assert.match(home, /class="meadow" src="[^"]+pradera\.svg"/)
+  assert.doesNotMatch(home, /pradera-|ramillete-flores\.svg" data-bend/)
+  assert.equal((home.match(/data-bend=/g) ?? []).length, 2)
   assert.match(products, /neni-quick-dialog__ornament/)
   assert.match(scenes, /pointerdown/)
   assert.match(scenes, /prefers-reduced-motion/)

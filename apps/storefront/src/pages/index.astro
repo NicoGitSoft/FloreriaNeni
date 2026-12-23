@@ -51,7 +51,7 @@ import "../styles/v3-refinements.css"
 
     <main id="contenido">
       <section class="hero" aria-labelledby="hero-title" data-botanical-wind data-floral-scene>
-        <canvas class="hero__wind" aria-hidden="true"></canvas>
+        <div class="hero__wind wind-field" aria-hidden="true"></div>
         <div class="hero__wash" aria-hidden="true"></div>
         <div class="hero__copy">
           <div class="hero__eyebrow"><span class="eyebrow-rule"></span> UN PEQUEÑO TALLER, MUCHOS MOTIVOS PARA FLORECER</div>
@@ -69,9 +69,9 @@ import "../styles/v3-refinements.css"
           </div>
           <span class="hero__photo-note">OPHELIA <span aria-hidden="true">—</span> TALLER NENI</span>
           <div class="hero__illustration" aria-hidden="true">
-            <img src="/images/botanical/brisa/ramillete-alto.svg" data-bend="4.6" alt="" />
-            <img src="/images/botanical/brisa/ramillete-bajo.svg" data-bend="-3.2" alt="" />
-            <img src="/images/botanical/brisa/ramillete-flores.svg" data-bend="1.9" alt="" />
+            <img src="/images/botanical/brisa/ramillete-alto.svg" data-bend="1.65" alt="" />
+            <img src="/images/botanical/brisa/ramillete-bajo.svg" data-bend="-1.1" alt="" />
+            <img src="/images/botanical/brisa/ramillete-flores.svg" alt="" />
           </div>
         </div>
         <button type="button" hidden data-wind-toggle aria-pressed="true" aria-label="Brisa floral">
@@ -86,8 +86,8 @@ import "../styles/v3-refinements.css"
       <div class="manifesto-strip" aria-label="Nuestra filosofía"><span>Flor a flor</span><i aria-hidden="true">✳</i><span>sin prisa</span><i aria-hidden="true">✳</i><span>con intención</span></div>
 
       <section class="catalog" id="flores" aria-labelledby="catalog-title" data-floral-scene>
-        <canvas class="floral-scene__canvas" aria-hidden="true"></canvas>
-        <img class="catalog-spray" src="/images/botanical/acuarela/esquina.svg" data-bend="-2.4" loading="lazy" alt="" />
+        <div class="wind-field" aria-hidden="true"></div>
+        <img class="catalog-spray" src="/images/botanical/acuarela/esquina.svg" loading="lazy" alt="" />
         <header class="section-heading">
           <div class="section-heading__inner">
             <div><span class="section-kicker">01 / NUESTRA COLECCIÓN</span><h2 id="catalog-title">Pequeñas <em>maravillas</em> de temporada.</h2></div>
@@ -99,7 +99,7 @@ import "../styles/v3-refinements.css"
       </section>
 
       <section class="story-block" id="neni" aria-labelledby="story-title" data-floral-scene>
-        <canvas class="floral-scene__canvas" aria-hidden="true"></canvas>
+        <div class="wind-field" aria-hidden="true"></div>
         <div class="story-block__visual">
           <img src="/images/products/rosas-rosadas-eucalipto-5u.jpeg" loading="lazy" width="720" height="920" alt="Composición de rosas y eucalipto del taller Neni" />
           <span class="story-block__image-caption">DE NUESTRO TALLER, CON AMOR</span>
@@ -110,18 +110,12 @@ import "../styles/v3-refinements.css"
           <p>En Neni creemos en la belleza de los detalles. Cada tallo, cada textura y cada color tiene un lugar en la historia que quieres contar.</p>
           <p>Composiciones que conservan ese toque de naturaleza viva: espontáneas, sensibles y siempre únicas.</p>
           <a class="story-block__link" href="#contacto">Hablemos de tus flores <span aria-hidden="true" class="link-arrow"></span></a>
-          <img class="story-block__ornament" data-bend="4" src="/images/botanical/acuarela/campanulas.svg" loading="lazy" width="340" height="620" alt="" />
+          <img class="story-block__ornament" src="/images/botanical/acuarela/campanulas.svg" loading="lazy" width="340" height="620" alt="" />
         </div>
       </section>
 
-      <section class="closing-note" aria-labelledby="closing-title" data-floral-scene>
-        <canvas class="floral-scene__canvas" aria-hidden="true"></canvas>
-        <div class="meadow" aria-hidden="true">
-          {[1, 2, 3, 4].map(section => (
-            <img src={`/images/botanical/brisa/pradera-${section}.svg`} alt="" loading="lazy"
-              data-bend={section % 2 ? 2.8 : 3.7} style={`left: ${(section - 1) * 25 - 12.5}%`} />
-          ))}
-        </div>
+      <section class="closing-note" aria-labelledby="closing-title">
+        <img class="meadow" src="/images/botanical/acuarela/pradera.svg" alt="" loading="lazy" width="1240" height="305" />
         <span class="section-kicker">03 / ESE DETALLE ESPECIAL</span>
         <h2 id="closing-title">Para los <em>te quiero,</em> los <em>gracias</em> y los <em>porque sí.</em></h2>
         <a class="hero__action" href="#flores">Encontrar mis flores <span aria-hidden="true" class="link-arrow"></span></a>

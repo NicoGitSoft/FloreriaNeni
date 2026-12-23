@@ -37,7 +37,10 @@ body.neni-v3 .catalog::after {
   opacity: .45;
   pointer-events: none;
 }
-.floral-scene__canvas {
+.wind-field canvas { position: absolute; top: 0; left: 0; }
+.wind-field {
+  contain: strict;
+  overflow: hidden;
   pointer-events: none;
   display: block;
   position: absolute;
@@ -46,15 +49,17 @@ body.neni-v3 .catalog::after {
   width: 100%;
   height: 100%;
 }
-.catalog > .floral-scene__canvas {
+.catalog > .wind-field {
   position: sticky;
   top: 82px;
-  height: min(88dvh, 850px);
-  margin-bottom: calc(-1 * min(88dvh, 850px));
+  height: min(88vh, 850px);
+  height: min(88svh, 850px);
+  margin-bottom: calc(-1 * min(88vh, 850px));
+  margin-bottom: calc(-1 * min(88svh, 850px));
   opacity: .82;
   z-index: 0;
 }
-body.neni-v3 .catalog > :not(.floral-scene__canvas) { position: relative; z-index: 1; }
+body.neni-v3 .catalog > :not(.wind-field) { position: relative; z-index: 1; }
 body.neni-v3 .products-grid { align-items: stretch; }
 body.neni-v3 .product-card {
   --flower-wash: #f4e9e1;
@@ -163,8 +168,6 @@ body.neni-v3 .neni-quick-dialog {
   background: radial-gradient(ellipse at 8% 4%, #fffaf5 12%, transparent 90%) var(--flower-wash);
   transition: background-color .65s ease, border-color .65s ease;
 }
-body.neni-v3 .neni-quick-dialog > .floral-scene__canvas { z-index: 0; }
-body.neni-v3 .neni-quick-dialog > :not(.floral-scene__canvas) { position: relative; z-index: 1; }
 body.neni-v3 .neni-quick-dialog__content {
   position: relative;
   gap: clamp(1rem,3vw,2.3rem);
@@ -300,7 +303,7 @@ body.neni-v3 .neni-quick-dialog__thumbnails button:hover { transform: translateY
   body.neni-v3 .neni-quick-dialog__text > button { min-height: 46px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  body.neni-v3 .floral-scene__canvas { display: none; }
+  body.neni-v3 .wind-field { display: none; }
   body.neni-v3 .product-card__media img,
   body.neni-v3 .product-card__footer button,
   body.neni-v3 .neni-dialog button { transition: none !important; transform: none !important; }
@@ -319,22 +322,15 @@ body.neni-v3 .neni-quick-dialog__thumbnails button:hover { transform: translateY
 /* Ambient atmosphere continues across the whole editorial page. */
 body.neni-v3 .story-block,
 body.neni-v3 .closing-note { position: relative; isolation: isolate; overflow: hidden; }
-body.neni-v3 .story-block > .floral-scene__canvas,
-body.neni-v3 .closing-note > .floral-scene__canvas { z-index: 0; opacity: .52; }
-body.neni-v3 .story-block > :not(.floral-scene__canvas),
-body.neni-v3 .closing-note > :not(.floral-scene__canvas) { position: relative; z-index: 1; }
-body.neni-v3 .closing-note {
-  padding-bottom: max(9rem, 19vw);
-}
-/* This sheet spans exactly four quarters plus transparent overlap at each seam. */
-body.neni-v3 .closing-note > div.meadow {
-  position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%);
-  width: max(102%, 590px); aspect-ratio: 1240 / 305;
+body.neni-v3 .story-block > .wind-field { opacity: .55; }
+body.neni-v3 .story-block > :not(.wind-field),
+body.neni-v3 .closing-note > :not(.meadow) { position: relative; z-index: 1; }
+body.neni-v3 .closing-note { padding-bottom: max(9rem, 19vw); }
+/* One fixed bottom edge. No seam or cropped corner can rotate into view. */
+.closing-note > .meadow {
+  position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+  width: max(100%, 590px); max-width: none; height: auto;
   z-index: 0; opacity: .86; pointer-events: none;
-}
-.meadow > img {
-  position: absolute; bottom: 0; width: 50%; height: 100%;
-  transform-origin: 50% 105%;
 }
 .hero__illustration { aspect-ratio: 620 / 450; }
 .hero__illustration img {
