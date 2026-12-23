@@ -99,6 +99,7 @@ export default defineMiddlewares({
         }),
       ],
     },
+    { method: ['POST'], matcher: '/store/neni/reviews', middlewares: [checkoutRateLimit] },
     {
       method: ['POST'],
       matcher: '/store/neni/checkout',
