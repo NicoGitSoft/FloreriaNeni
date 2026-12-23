@@ -1,4 +1,5 @@
 import test from "node:test"
+import { selectFloralTone } from "../apps/storefront/src/lib/floralPalette.ts"
 import assert from "node:assert/strict"
 import { readFileSync, readdirSync, existsSync } from "node:fs"
 import { resolve, dirname } from "node:path"
@@ -149,6 +150,24 @@ test("B3 colour harmony analyses photograph pixels, without fake fixed product p
   assert.match(palette, /hue/)
   assert.match(productGrid, /onLoad=\{event => captureTone/)
   assert.match(productGrid, /getProductPrice\(product\)/)
+})
+
+test("petal pixels outweigh wrapping and foliage in a bouquet photo", () => {
+  const pixels = new Uint8ClampedArray(32 * 32 * 4)
+  function photo(petal) {
+    for (let y = 0; y < 32; y++) {
+      for (let x = 0; x < 32; x++) {
+        const center = Math.hypot(x - 16, y - 13) <= 7
+        pixels.set([...(center ? petal : y > 17 ? [110, 145, 24] : [205, 151, 104]), 255], (y * 32 + x) * 4)
+      }
+    }
+    return selectFloralTone(pixels, 32, 32)
+  }
+  const pink = photo([229, 74, 159])
+  const gold = photo([245, 200, 30])
+  assert.ok(pink && gold)
+  for (const part of ["ink", "frame", "wash"]) assert.notEqual(pink[part], gold[part])
+  assert.equal(selectFloralTone(new Uint8ClampedArray(4), 1, 1), null)
 })
 
 test("B3 modal and catalog have scoped background wind scenes", () => {

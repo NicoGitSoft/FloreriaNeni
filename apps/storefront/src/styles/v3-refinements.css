@@ -154,6 +154,7 @@ body.neni-v3 .neni-quick-dialog {
   --flower-wash: #f3e7df;
   --flower-frame: #e1c9bb;
   --flower-ink: #794854;
+  --neni-wine: var(--flower-ink);
   position: fixed;
   isolation: isolate;
   width: min(960px, calc(100% - 1.6rem));
@@ -162,10 +163,8 @@ body.neni-v3 .neni-quick-dialog {
   max-width: none;
   border: 1px solid color-mix(in srgb, var(--flower-frame), white 40%);
   border-radius: 3px 38px 3px 38px;
-  background:
-    radial-gradient(ellipse at 86% 70%, var(--flower-wash) 0%, transparent 66%),
-    radial-gradient(ellipse at 8% 4%, rgba(217,170,156,.15), transparent 55%),
-    #fffaf5;
+  background: radial-gradient(ellipse at 8% 4%, #fffaf5 12%, transparent 90%) var(--flower-wash);
+  transition: background-color .65s ease, border-color .65s ease;
 }
 body.neni-v3 .neni-quick-dialog > .floral-scene__canvas { z-index: 0; }
 body.neni-v3 .neni-quick-dialog > :not(.floral-scene__canvas) { position: relative; z-index: 1; }
@@ -184,6 +183,8 @@ body.neni-v3 .neni-quick-dialog__content {
 }
 body.neni-v3 .neni-quick-dialog__gallery { padding: 0 13px 13px 0; }
 body.neni-v3 .neni-quick-dialog__frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   position: relative;
   isolation: isolate;
 }
@@ -197,6 +198,8 @@ body.neni-v3 .neni-quick-dialog__frame::before {
   border: 1px solid rgba(120,80,75,.1);
 }
 body.neni-v3 .neni-quick-dialog__frame > img {
+  grid-area: 1 / 1;
+  transition: opacity .65s ease;
   display: block;
   width: 100%;
   height: clamp(180px, 90vh - 250px, 515px);
@@ -205,6 +208,27 @@ body.neni-v3 .neni-quick-dialog__frame > img {
   background: var(--flower-wash);
   border-radius: 3px 32px 3px 27px;
 }
+body.neni-v3 .neni-quick-dialog__frame > img[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+body.neni-v3 .neni-quick-dialog__frame::before { transition: background-color .65s ease; }
+body.neni-v3 .neni-quick-dialog .gallery-play {
+  position: absolute; bottom: 9px; right: 9px;
+  display: inline-flex; align-items: center; gap: .45rem;
+  height: 44px; padding: 0 .9rem 0 .55rem;
+  border-radius: 2rem; border: 1px solid var(--flower-frame);
+  color: var(--flower-ink); background: #fffaf5f5;
+  font-size: .76rem; font-weight: 700; cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: color .45s, border-color .45s;
+}
+.gallery-progress {
+  transform: rotate(-90deg); transform-origin: center; stroke-dasharray: 1;
+  animation: gallery-clock linear both;
+}
+@keyframes gallery-clock { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+body.neni-v3 .neni-quick-dialog__thumbnails button[aria-pressed="true"] {
+  border-color: var(--flower-ink); background: var(--flower-wash);
+}
+body.neni-v3 .neni-quick-dialog button:focus-visible { outline-color: var(--flower-ink); }
 body.neni-v3 .neni-quick-dialog__text { position: relative; z-index: 1; }
 body.neni-v3 .neni-quick-dialog__text h2 {
   margin: 0;
@@ -234,7 +258,7 @@ body.neni-v3 .neni-quick-dialog__text > button {
 }
 body.neni-v3 .neni-quick-dialog__text > button:hover,
 body.neni-v3 .neni-quick-dialog__text > button:focus-visible {
-  background: var(--flower-ink);
+  background: color-mix(in srgb, var(--flower-ink), black 15%);
   box-shadow: 0 10px 25px rgba(94,54,61,.2);
   transform: translateY(-2px) scale(1.035);
 }
@@ -283,6 +307,16 @@ body.neni-v3 .neni-quick-dialog__thumbnails button:hover { transform: translateY
   body.neni-v3 .product-card__media img,
   body.neni-v3 .product-card__footer button,
   body.neni-v3 .neni-dialog button { transition: none !important; transform: none !important; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero__photo-wrap, .product-card__visual, .story-block__visual {
+    transform-origin: 50% 85%;
+    transition: rotate 1.15s cubic-bezier(.22, 1.55, .38, 1), translate .85s ease;
+  }
+  .hero__photo-wrap:hover { rotate: -2.8deg; translate: -3px -5px; }
+  .product-card__visual:hover, .story-block__visual:hover { rotate: -1.35deg; translate: -2px -4px; }
+  .product-card:nth-child(even) .product-card__visual:hover { rotate: 1.35deg; translate: 2px -4px; }
 }
 
 /* Ambient atmosphere continues across the whole editorial page. */

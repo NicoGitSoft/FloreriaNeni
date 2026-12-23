@@ -4,6 +4,7 @@ import {
   formatCLP, getProductImage, getProductPrice, getProductVariantId,
   getProducts, type MedusaProduct,
 } from "../lib/medusa"
+import { slideDuration, useBouquetGallery } from "./useBouquetGallery"
 import { useCart } from "./CartContext"
 
 const localPhotoCounts = new Map([
@@ -30,7 +31,8 @@ export default function ProductGrid() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [selected, setSelected] = useState<MedusaProduct | null>(null)
-  const [imageIndex, setImageIndex] = useState(0)
+  const quickImages = selected ? productPhotos(selected) : []
+  const gallery = useBouquetGallery(selected?.handle, quickImages.length)
   const [tones, setTones] = useState<Record<string, FloralTone>>({})
   const dialogRef = useRef<HTMLDialogElement>(null)
   const openerRef = useRef<HTMLButtonElement | null>(null)
@@ -65,7 +67,6 @@ export default function ProductGrid() {
     if (selected && !dialog.open) dialog.showModal()
     if (!selected && dialog.open) dialog.close()
     dialog.querySelector(".neni-quick-dialog__content")?.scrollTo(0, 0)
-    setImageIndex(0)
   }, [selected])
 
   function openProduct(product: MedusaProduct, trigger: HTMLButtonElement) {
@@ -88,17 +89,16 @@ export default function ProductGrid() {
     openerRef.current?.focus({ preventScroll: true })
   }
 
-  function captureTone(handle: string, image: HTMLImageElement) {
+  function captureTone(src: string, image: HTMLImageElement) {
     const tone = toneFromImage(image)
-    if (tone) setTones(prev => prev[handle]?.ink === tone.ink ? prev : { ...prev, [handle]: tone })
+    if (tone) setTones(prev => prev[src] === tone ? prev : { ...prev, [src]: tone })
   }
 
-  function toneStyle(product: MedusaProduct): CSSProperties {
-    const tone = tones[product.handle] ?? fallbackTone(product.handle, getProductImage(product))
+  function toneStyle(product: MedusaProduct, src = getProductImage(product)): CSSProperties {
+    const tone = (src && tones[src]) || fallbackTone(product.handle, src)
     return tone ? { "--flower-wash": tone.wash, "--flower-ink": tone.ink, "--flower-frame": tone.frame } as CSSProperties : {}
   }
 
-  const quickImages = selected ? productPhotos(selected) : []
   const selectedPrice = selected ? getProductPrice(selected) : undefined
 
   if (loading) return <p className="catalog-feedback" role="status">Estamos preparando las flores del taller…</p>
@@ -120,7 +120,7 @@ export default function ProductGrid() {
                   aria-haspopup="dialog" aria-label={`Ver detalles de ${product.title}`}
                   onClick={event => openProduct(product, event.currentTarget)}>
                   {image && <img src={image} alt={product.title} loading="lazy" decoding="async"
-                    onLoad={event => captureTone(product.handle, event.currentTarget)} />}
+                    onLoad={event => captureTone(image, event.currentTarget)} />}
                   {secondary && <img className="product-card__secondary" src={secondary}
                     alt="" loading="lazy" decoding="async"
                     onError={event => { event.currentTarget.style.display = "none" }} />}
@@ -144,7 +144,7 @@ export default function ProductGrid() {
           )
         })}
       </div>
-      <dialog ref={dialogRef} className="neni-dialog neni-quick-dialog" data-floral-scene style={selected ? toneStyle(selected) : {}}
+      <dialog ref={dialogRef} className="neni-dialog neni-quick-dialog" data-floral-scene style={selected ? toneStyle(selected, quickImages[gallery.index]) : {}}
         aria-labelledby="neni-quick-title"
         onClose={() => { if (selected) closeProduct() }}
         onClick={event => { if (event.target === dialogRef.current) dialogRef.current?.close() }}>
@@ -163,16 +163,29 @@ export default function ProductGrid() {
             <div className="neni-quick-dialog__content">
               <div className="neni-quick-dialog__gallery">
                 <div className="neni-quick-dialog__frame">
-                  {quickImages.length > 0 && (
-                    <img src={quickImages[imageIndex] ?? quickImages[0]}
-                      alt={`${selected.title}, fotografía ${imageIndex + 1} de ${quickImages.length}`}
-                      onLoad={event => { if (imageIndex === 0) captureTone(selected.handle, event.currentTarget) }} />
+                  {quickImages.map((image, index) => (
+                    <img key={image} src={image} aria-hidden={index !== gallery.index}
+                      alt={`${selected.title}, fotografía ${index + 1} de ${quickImages.length}`}
+                      onLoad={event => captureTone(image, event.currentTarget)} />
+                  ))}
+                  {quickImages.length > 1 && (
+                    <button type="button" className="gallery-play" onClick={gallery.toggle}
+                      aria-label={gallery.playing ? "Pausar fotografías" : "Reproducir fotografías"}>
+                      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+                        <circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" opacity=".25" />
+                        {gallery.playing && <circle key={gallery.index} className="gallery-progress"
+                          style={{ animationDuration: slideDuration + "ms" }} cx="13" cy="13" r="11"
+                          pathLength="1" fill="none" stroke="currentColor" strokeWidth="1.5" />}
+                        <path fill="currentColor" d={gallery.playing ? "M9 8h3v10H9zM14 8h3v10h-3z" : "M10 7.5 18 13 10 18.5Z"} />
+                      </svg>
+                      <span aria-hidden="true">{gallery.index + 1} / {quickImages.length}</span>
+                    </button>
                   )}
                 </div>
                 {quickImages.length > 1 && (
                   <div className="neni-quick-dialog__thumbnails" aria-label="Fotografías del diseño">
                     {quickImages.map((image, index) => (
-                      <button key={image} type="button" aria-label={`Ver fotografía ${index + 1} de ${quickImages.length}`} aria-pressed={imageIndex === index} onClick={() => setImageIndex(index)}>
+                      <button key={image} type="button" aria-label={`Ver fotografía ${index + 1} de ${quickImages.length}`} aria-pressed={gallery.index === index} onClick={() => gallery.select(index)}>
                         <img src={image} alt="" loading="lazy" />
                       </button>
                     ))}

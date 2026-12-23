@@ -61,11 +61,12 @@ export function selectFloralTone(
         else hue = (r - g) / chroma + 4
       }
       hue = ((hue * 60) + 360) % 360
-      const dx = (x / width - .5) * 2, dy = (y / height - .53) * 2
-      const center = clamp(1 - .48 * (dx * dx + dy * dy), .34, 1)
-      // Flowers, not blue/teal studio paper or the usually-green foliage.
-      const floral = hue >= 175 && hue <= 260 ? .39 : hue >= 75 && hue <= 170 ? .72 : 1.2
-      const weight = saturation ** 1.6 * center * floral
+      const dx = (x / width - .5) * 2, dy = (y / height - .43) * 2
+      const center = clamp(1 - .8 * (dx * dx + dy * dy), .08, 1)
+      // De-emphasize foliage, studio backdrops and kraft paper. Chroma
+      // distinguishes luminous petals from very saturated dark leaves.
+      const floral = hue >= 70 && hue <= 255 ? .14 : hue >= 17 && hue < 43 && saturation < .66 ? .34 : 1
+      const weight = (chroma / 128) ** 1.6 * center * floral
       const bucket = bins[Math.floor(hue / 15)]
       bucket.weight += weight
       bucket.r += r * weight
@@ -80,11 +81,13 @@ export function selectFloralTone(
 }
 
 function floralTone(r: number, g: number, b: number): FloralTone {
-  // Marfil + selected bouquet chroma: keep the surface light and text legible.
+  // Preserve the petal hue in buttons. Limit luminance for the white label.
+  const intensity = Math.min(.84, 99 / (.2126 * r + .7152 * g + .0722 * b))
+  const ink = (channel: number) => Math.round(channel * intensity * .85 + 12)
   return {
     wash: `rgb(${mix(r, 250, .82)} ${mix(g, 246, .82)} ${mix(b, 239, .82)})`,
     frame: `rgb(${mix(r, 246, .47)} ${mix(g, 235, .47)} ${mix(b, 223, .47)})`,
-    ink: `rgb(${mix(r, 73, .77)} ${mix(g, 49, .77)} ${mix(b, 53, .77)})`
+    ink: `rgb(${ink(r)} ${ink(g)} ${ink(b)})`
   }
 }
 

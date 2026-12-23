@@ -65,8 +65,8 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 ### Acuarelas y experiencia de compra
 
-- [ ] Galería automática por ramo, con pausa, miniaturas y cambio de color por foto.
-- [ ] Movimiento sutil de las fotografías al pasar el cursor.
+- [x] Galería automática por ramo, con pausa, miniaturas y cambio de color por foto.
+- [x] Movimiento sutil de las fotografías al pasar el cursor.
 - [ ] Brisa por ramas y pétalos de acuarela que reaccionan al tacto y al puntero.
 - [ ] Sello circular de Florería Neni en SVG y nueva composición del pie de página.
 - [ ] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
