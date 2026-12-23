@@ -1,0 +1,139 @@
+---
+import { instagram, whatsapp, workshopEmail } from "../lib/contact"
+
+const photos = [
+  ["jardin-mix-1", "Jardín Mix"], ["pink-neni-1", "Pink Neni"],
+  ["ophelia-1", "Ophelia"], ["girasoles-1", "Girasoles"],
+]
+const topics = [
+  ["Un ramo a pedido", "Me gustaría encargar un ramo personalizado."],
+  ["Flores de condolencias", "Necesito ayuda para elegir flores de condolencias y escribir una tarjeta."],
+  ["Una idea creativa", "Tengo una idea para un arreglo especial."],
+  ["Consultar por un pedido", "Me gustaría consultar por mi pedido."],
+]
+---
+<section class="workshop" id="contacto" aria-labelledby="contact-title">
+  <div class="inquiries">
+    <div>
+      <span class="section-kicker">03 / CONTÁCTANOS</span>
+      <h2 id="contact-title">¿Qué te gustaría <em>decir con flores?</em></h2>
+      <p>Cuéntanos la ocasión, la fecha y los colores que imaginas. También podemos ayudarte a escribir unas palabras para la tarjeta.</p>
+      <a href={whatsapp("Hola, Neni. Quisiera consultar por un ramo.")} target="_blank" rel="noreferrer">
+        WhatsApp · +56 9 2238 1905
+      </a>
+      <a href={"mailto:" + workshopEmail}>{workshopEmail}</a>
+    </div>
+    <div class="letter">
+      <label for="occasion">Quiero hablar de…</label>
+      <select id="occasion">
+        {topics.map(([title, intro]) => <option value={intro}>{title}</option>)}
+      </select>
+      <label for="inquiry">Tu mensaje</label>
+      <textarea id="inquiry" rows="3" maxlength="600" placeholder="Me gustaría un ramo con…"></textarea>
+      <div class="send">
+        <a class="hero__action" id="open-chat" href={whatsapp(topics[0][1])} target="_blank" rel="noreferrer">Abrir WhatsApp</a>
+        <a id="open-mail" href={"mailto:" + workshopEmail}>Usar correo</a>
+      </div>
+      <small>Podrás revisar el mensaje antes de enviarlo desde tu aplicación.</small>
+    </div>
+  </div>
+  <aside>¿Te gustaría colaborar con nosotros en un proyecto de ornamentación? Escríbenos a
+    <a href={"mailto:" + workshopEmail + "?subject=Colaboración%20de%20ornamentación"}>{workshopEmail}</a>.
+  </aside>
+  <div class="journal">
+    <h3 id="photos-title">Del taller</h3>
+    <a href={instagram} target="_blank" rel="noreferrer">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
+        <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/>
+      </svg>
+      @florerianeni
+    </a>
+  </div>
+  <div id="workshop-photos" aria-labelledby="photos-title" role="group">
+    {photos.map(([file, title]) =>
+      <a href={"?producto=" + file.slice(0, -2) + "#flores"}>
+        <img src={"/images/products/" + file + ".jpeg"} alt={title} width="400" height="400" loading="lazy" />
+      </a>)}
+  </div>
+  <div class="visit"><a href={instagram} target="_blank" rel="noreferrer">Ver las últimas publicaciones en Instagram</a></div>
+</section>
+
+<script>
+  import { whatsapp, workshopEmail } from "../lib/contact"
+  import { getInstagramPhotos } from "../lib/medusa"
+
+  const occasion = document.querySelector<HTMLSelectElement>("#occasion")!
+  const inquiry = document.querySelector<HTMLTextAreaElement>("#inquiry")!
+  const chat = document.querySelector<HTMLAnchorElement>("#open-chat")!
+  const email = document.querySelector<HTMLAnchorElement>("#open-mail")!
+  function compose() {
+    const message = ["Hola, Neni.", occasion.value, inquiry.value.trim()].filter(Boolean).join("\n")
+    chat.href = whatsapp(message)
+    email.href = "mailto:" + workshopEmail + "?subject=" + encodeURIComponent(occasion.selectedOptions[0].text) +
+      "&body=" + encodeURIComponent(message)
+  }
+  occasion.addEventListener("change", compose)
+  inquiry.addEventListener("input", compose)
+  compose()
+
+  const gallery = document.querySelector<HTMLElement>("#workshop-photos")!
+  const observer = new IntersectionObserver(async entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    observer.disconnect()
+    const result = await getInstagramPhotos().catch(() => null)
+    if (result?.photos.length !== 4) return
+    const links = result.photos.map(({ url, image }, i) => {
+      const link = document.createElement("a")
+      link.href = url
+      link.target = "_blank"
+      link.rel = "noreferrer"
+      const photo = new Image()
+      photo.alt = "Ver publicación " + (i + 1) + " de Florería Neni en Instagram"
+      photo.referrerPolicy = "no-referrer"
+      photo.src = image
+      link.append(photo)
+      return link
+    })
+    try {
+      await Promise.all(links.map(link => link.querySelector("img")!.decode()))
+      gallery.replaceChildren(...links)
+      document.querySelector("#photos-title")!.textContent = "En Instagram"
+    } catch { /* Keep local photos when the CDN link is unavailable. */ }
+  }, { rootMargin: "300px" })
+  observer.observe(gallery)
+</script>
+
+<style>
+  .workshop { color: var(--neni-green); padding: clamp(3rem,7vw,7rem) 6vw 2rem; max-width: var(--page-width); margin: auto; }
+  .inquiries { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 8%; align-items: center; }
+  h2 { margin: 1rem 0; font: 500 clamp(3rem,5vw,5.6rem)/.97 var(--neni-serif); letter-spacing: -.045em; }
+  em { color: var(--neni-wine); display: block; }
+  p { max-width: 43ch; line-height: 1.7; color: var(--neni-muted); }
+  a:not(.hero__action) { display: inline-flex; gap: .5rem; align-items: center; color: var(--neni-wine); min-height: 44px; text-decoration: underline; text-underline-offset: .32em; text-decoration-color: #85473d66; }
+  .inquiries > div:first-child a { display: flex; width: fit-content; }
+  .letter { background: #fffbf3b0; padding: clamp(1.3rem,3.5vw,3rem); border-radius: 4px 52px; }
+  label { font: 600 .86rem var(--neni-sans); }
+  select, textarea { display: block; width: 100%; min-height: 48px; padding: .6rem .1rem; margin: .3rem 0 1.25rem; border: 0; border-bottom: 1px solid #85473d55; border-radius: 0; background: transparent; font: 400 1rem/1.6 var(--neni-sans); resize: vertical; color: inherit; }
+  select {
+    appearance: none;
+    padding-right: 1.4rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 10'%3E%3Cpath fill='none' stroke='%236d3040' stroke-width='1.5' d='M2 2l6 6 6-6'/%3E%3C/svg%3E") right center / .85rem auto no-repeat;
+  }
+  .send, .journal { display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; }
+  .send { font-size: .9rem; }
+  .send a.hero__action { padding: .9rem 1.2rem; }
+  small, aside { color: var(--neni-muted); line-height: 1.6; }
+  small { display: block; margin-top: .85rem; }
+  aside { margin: 2rem 0 3rem; padding-block: 1.2rem; border-block: 1px solid var(--neni-border); font-size: .91rem; text-align: center; }
+  aside a:not(.hero__action) { min-height: auto; }
+  .journal { justify-content: space-between; margin-bottom: 1.2rem; }
+  h3 { font: italic 500 clamp(2rem,4vw,3.6rem)/1 var(--neni-serif); margin: 0; }
+  #workshop-photos { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(.5rem,1vw,1rem); }
+  #workshop-photos :global(a) { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 2px 12%; }
+  #workshop-photos :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .visit { text-align: center; font-size: .9rem; padding-top: .8rem; }
+  @media (max-width: 800px) {
+    .inquiries { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    #workshop-photos { grid-template-columns: repeat(2,1fr); }
+  }
+</style>

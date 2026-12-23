@@ -437,3 +437,7 @@ export function formatCLP(
     }
   ).format(amount)
 }
+
+export function getInstagramPhotos() {
+  return medusaFetch<{ photos: { url: string; image: string }[] }>("/store/neni/instagram")
+}
