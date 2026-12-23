@@ -328,14 +328,21 @@ body.neni-v3 .story-block,
 body.neni-v3 .closing-note { position: relative; isolation: isolate; overflow: hidden; }
 body.neni-v3 .story-block > .wind-field { opacity: .55; }
 body.neni-v3 .story-block > :not(.wind-field),
-body.neni-v3 .closing-note > :not(.meadow) { position: relative; z-index: 1; }
-body.neni-v3 .closing-note { padding-bottom: max(9rem, 19vw); }
-/* One fixed bottom edge. No seam or cropped corner can rotate into view. */
-.closing-note > .meadow {
+body.neni-v3 .closing-note > :not(.meadow-bed) { position: relative; z-index: 1; }
+body.neni-v3 .closing-note { padding-bottom: max(9.75rem, 22.5vw); }
+/* Four separate sprigs behind the stationary, full-width meadow. */
+.meadow-bed {
   position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
-  width: max(100%, 590px); max-width: none; height: auto;
-  z-index: 0; opacity: .86; pointer-events: none;
+  width: max(100%, 590px); aspect-ratio: 1240 / 305;
+  z-index: 0; pointer-events: none;
 }
+.meadow-bed img { display: block; position: absolute; bottom: 0; max-width: none; height: auto; }
+.meadow { width: 100%; opacity: .9; }
+.meadow-stem { width: 13.8%; transform-origin: 50% 100%; opacity: .82; }
+.meadow-stem:nth-of-type(1) { left: 10.7%; width: 11.3%; }
+.meadow-stem:nth-of-type(2) { left: 27.4%; }
+.meadow-stem:nth-of-type(3) { left: 43%; width: 11.7%; scale: -1 1; }
+.meadow-stem:nth-of-type(4) { left: 61.4%; width: 13.1%; }
 .hero__illustration { aspect-ratio: 620 / 450; }
 .hero__illustration img {
   position: absolute; inset: 0; width: 100%; height: 100%;

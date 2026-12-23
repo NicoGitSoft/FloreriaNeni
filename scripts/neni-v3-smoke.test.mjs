@@ -85,7 +85,7 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   }
 })
 
-function bootWind(reduced, touch = false) {
+function bootWind(reduced, touch = false, meadow = false) {
   const calls = { animations: [], pixels: 0 }
   const stops = () => ({ addColorStop() {} })
   const ctx = {
@@ -108,7 +108,7 @@ function bootWind(reduced, touch = false) {
   }
   const host = {
     querySelector() { return field }, querySelectorAll() { return [{ dataset: { bend: "1.65" }, animate }] },
-    hasAttribute() { return true }, addEventListener() {},
+    hasAttribute(attr) { return attr === (meadow ? "data-foliage-only" : "data-botanical-wind") }, addEventListener() {},
   }
   const motion = { matches: reduced, addEventListener(name, cb) { calls.motion = cb } }
   const document = {
@@ -147,6 +147,18 @@ test("wind paints small petals once and only bends foliage slightly", () => {
     assert.equal(calls.animations.length, count + 1)
     assert.ok(calls.animations.every(anim => anim.state === "running"))
   }
+})
+
+test("the meadow flexes foliage without creating any more petals", () => {
+  const { calls, motion } = bootWind(false, true, true)
+  assert.equal(calls.pixels, 0)
+  assert.equal(calls.animations.length, 1)
+  for (const frame of calls.animations[0].frames) assert.match(frame.transform, /^skewX\(/)
+  calls.intersection([{ isIntersecting: false }])
+  assert.equal(calls.animations[0].state, "paused")
+  motion.matches = true
+  calls.motion()
+  assert.equal(calls.animations[0].state, "idle")
 })
 
 test("reduced motion avoids allocating canvases and releases existing animations", () => {
@@ -214,7 +226,9 @@ test("the meadow and quick view stay still while the foreground foliage moves", 
   assert.doesNotMatch(products, /data-floral-scene/)
   assert.match(home, /class="meadow" src="[^"]+pradera\.svg"/)
   assert.doesNotMatch(home, /pradera-|ramillete-flores\.svg" data-bend/)
-  assert.equal((home.match(/data-bend=/g) ?? []).length, 2)
+  assert.equal((home.match(/data-bend=/g) ?? []).length, 6)
+  assert.equal((home.match(/class="meadow-stem" data-bend="[^"]+" src="[^"]+\/(?:sauce|olivo)\.svg"/g) ?? []).length, 4)
+  assert.doesNotMatch(home, /<img class="meadow"[^>]*data-bend/)
   assert.match(products, /neni-quick-dialog__ornament/)
   assert.match(scenes, /pointerdown/)
   assert.match(scenes, /prefers-reduced-motion/)

@@ -95,10 +95,19 @@ export function createWind(field, layers, count) {
     })
     layers.forEach((el, i) => {
       const bend = Number(el.dataset.bend)
-      const poses = [0, .45, .24, .92, .32, -.48, -.25, -.66, 0]
+      // A sheared stem displaces its tip while every point of the base stays put.
+      // The same gust reaches successive stems slightly later.
+      const meadow = count === 0
+      const poses = meadow ? [0, .32, .19, .86, .63, -.21, -.55, -.32, -.46, 0]
+        : [0, .45, .24, .92, .32, -.48, -.25, -.66, 0]
+      const transform = meadow ? "skewX" : "rotate"
       animations.push(el.animate(poses.map(value => ({
-        transform: `rotate(${bend * value}deg)`, easing: "ease-in-out",
-      })), { duration: 15200, delay: -2300 + 780 * i, iterations: Infinity }))
+        transform: `${transform}(${bend * value}deg)`, easing: "ease-in-out",
+      })), {
+        duration: meadow ? 12800 : 15200,
+        delay: meadow ? -3750 + 650 * i : -2300 + 780 * i,
+        iterations: Infinity,
+      }))
     })
     if (!playing) animations.forEach(anim => anim.pause())
   }

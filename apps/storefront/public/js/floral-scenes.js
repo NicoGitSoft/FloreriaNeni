@@ -9,6 +9,7 @@ function scene(host) {
   const field = host.querySelector(".wind-field")
   if (!field || !field.animate) return () => {}
   const hero = host.hasAttribute("data-botanical-wind")
+  const foliageOnly = host.hasAttribute("data-foliage-only")
   const layers = host.querySelectorAll("[data-bend]")
   let visible = false, wind
 
@@ -20,7 +21,7 @@ function scene(host) {
     }
     if (active && !wind) {
       const count = coarse.matches ? (hero ? 5 : 3) : (hero ? 9 : 6)
-      wind = createWind(field, layers, count)
+      wind = createWind(field, layers, foliageOnly ? 0 : count)
     }
     wind?.setActive(active)
   }
