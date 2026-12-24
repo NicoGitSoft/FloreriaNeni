@@ -1050,8 +1050,9 @@ body.neni-v3 .navigation a:hover::after,body.neni-v3 .navigation a:focus-visible
 body.neni-v3 .hero {
   position: relative; isolation: isolate; display: grid; align-items: center;
   grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr);
-  max-width: 1600px; min-height: min(760px,89vh);
-  padding: 4.3rem clamp(1.5rem,7vw,8.5rem) 5.7rem;
+  max-width: none; min-height: min(760px,89vh);
+  /* Keep the two reading columns together while the wash reaches both edges. */
+  padding: 4.3rem max(7vw, calc(50% - 688px)) 5.7rem;
   gap: clamp(2rem,5vw,6rem); overflow: clip;
 }
 .hero__wind, .hero__wash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -1101,7 +1102,7 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
 .manifesto-strip span { font: italic clamp(1.35rem,2.6vw,2.3rem) var(--neni-serif); }
 .manifesto-strip i { font-style: normal; font-size: 1.1rem; color: #ac8d7a; }
 body.neni-v3 .catalog {
-  max-width: 1620px;
+  max-width: none;
   padding: clamp(5rem,10vw,10rem) var(--garden-margin, 6vw);
 }
 body.neni-v3 .section-heading { max-width: none; margin-bottom: 2.7rem; }
@@ -1117,7 +1118,15 @@ body.neni-v3 .section-heading h2 { margin: .7rem 0 0; max-width: 860px; }
 body.neni-v3 h2 em { font-weight: 400; color: var(--neni-wine); }
 body.neni-v3 .section-heading__inner > p { max-width: 270px; color: var(--neni-muted); line-height: 1.8; font-size: .88rem; }
 .watercolor-divider { margin-top: 3rem; width: 100%; height: 1px; background: linear-gradient(90deg,rgba(122,65,79,.45),rgba(191,158,143,.15),transparent); }
-body.neni-v3 .products-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(1rem,2.6vw,2.7rem); }
+body.neni-v3 .products-grid {
+  /* Four cards on laptops, then add a column when another full card fits.
+     auto-fill keeps filtered results the same size as the complete collection. */
+  --card-gap: clamp(1rem, 1.6vw, 1.75rem);
+  --card-min: max(10.25%, clamp(14.75rem, 17.8vw, 20rem));
+  display: grid;
+  gap: var(--card-gap);
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+}
 body.neni-v3 .product-card {
   min-width: 0; overflow: visible; border: 1px solid rgba(142,105,98,.11);
   border-radius: 2px 38px 2px 28px; background: rgba(255,252,248,.8);
@@ -1145,7 +1154,7 @@ body.neni-v3 .product-card:hover,body.neni-v3 .product-card:focus-within { trans
 }
 .product-card__edition { top: .9rem; font-size: .62rem; letter-spacing: .13em; padding: .5rem .72rem; }
 body.neni-v3 .product-card__content { padding: 1.3rem 1.4rem 1.6rem; }
-body.neni-v3 .product-card h3 { font: 400 clamp(1.95rem,2.5vw,2.55rem)/1 var(--neni-serif); letter-spacing: -.025em; }
+body.neni-v3 .product-card h3 { font: 400 clamp(1.85rem,2vw,2.15rem)/1 var(--neni-serif); letter-spacing: -.025em; }
 body.neni-v3 .product-card .composition { min-height: 0; margin: .65rem 0; color: #8a5964; font-size: .79rem; line-height: 1.5; }
 body.neni-v3 .product-card__description { color: var(--neni-muted); font-size: .78rem; line-height: 1.6; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.5em; }
 body.neni-v3 .product-card__footer { display: flex; justify-content: space-between; align-items: center; gap: .8rem; margin-top: 1.15rem; }
@@ -1237,6 +1246,9 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
     animation-range: entry 0% cover 32%;
   }
   @keyframes neni-reveal { from { opacity: .55; transform: translateY(19px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 1199px) {
+  body.neni-v3 .products-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
 @media (max-width: 1050px) {
   body.neni-v3 .hero { padding: 3.5rem clamp(1.5rem,5vw,4rem); gap: 2rem; }

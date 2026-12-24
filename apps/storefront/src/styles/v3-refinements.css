@@ -26,7 +26,7 @@ body.neni-v3 .catalog > img.catalog-spray {
 }
 /* Give the artwork its own space beside the grid, never beneath a card. */
 body.neni-v3 .catalog {
-  --garden-margin: min(10vw, 158px);
+  --garden-margin: min(7.75vw, 144px);
 }
 .products-grid { position: relative; }
 .botanic-rail {
@@ -68,7 +68,7 @@ body.neni-v3 .story-block__visual img.story-peony {
   position: absolute; width: 36%; height: auto; left: -19%; top: -12%;
   box-shadow: none; pointer-events: none; transform: rotate(-18deg);
 }
-@media (max-width: 1100px) {
+@media (max-width: 1199px) {
   body.neni-v3 .catalog { --garden-margin: 8.5vw; }
 }
 @media (max-width: 760px) {
@@ -118,6 +118,14 @@ body.neni-v3 .story-block__visual img.story-peony {
 }
 body.neni-v3 .catalog > :not(.wind-field) { position: relative; z-index: 1; }
 body.neni-v3 .products-grid { align-items: stretch; }
+body.neni-v3 .products-grid .product-card { display: flex; flex-direction: column; }
+body.neni-v3 .products-grid .product-card__content {
+  display: flex; flex-direction: column; flex: 1;
+  padding: 1.1rem clamp(.85rem, 1.2vw, 1.3rem) 1.3rem;
+}
+body.neni-v3 .products-grid .product-card__footer {
+  margin-top: auto; padding-top: 1rem; flex-wrap: wrap;
+}
 body.neni-v3 .product-card {
   --flower-wash: #f4e9e1;
   --flower-frame: #dbc8bc;
