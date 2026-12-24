@@ -770,30 +770,40 @@ plate("jazmin", "Jazmín de la mañana", 480, 380, () => place(24, 0, 0, 1, 1,
 
 // The two arcs share a tangent at the turn. Each leaf starts on one of them.
 function climber(file, title, palette, buds) {
-  plate(file, title, 240, 1120, () => {
-    function trail(at, side) {
+  plate(file, title, 240, 1120, layer => {
+    // Each moving leaf shares its point on the stem with a berry sprig.
+    // Keep the full drawing for the herbarium and export the three pieces for the grid.
+    const branches = []
+    function sprig(name, art) {
+      branches.push(layer(name, art))
+      return ""
+    }
+    function trail(at, side, name, index, joint) {
       return repeat(13, i => {
-        const t = (i + .8) / 14
+        const t = i === index ? joint : (i + .8) / 14
         const [x, y, angle] = at(t)
         const flip = i % 2 === 0 ? side : -side
         const length = between(48, 81)
         const color = palette[i % palette.length]
-        return leaf(x, y, angle + flip * between(32, 67), length, flip * length * between(.3, .54), color)
+        const blade = leaf(x, y, angle + flip * between(32, 67), length, flip * length * between(.3, .54), color)
+        return i === index ? sprig(name, blade) : blade
       })
     }
-    return stem([127, 1085], [-5, 839], [119, 567], 3.9, at =>
-      trail(at, 1) + berries(at(.36), [143, 835], [177, 786], "honey") +
+    const lower = .36, upper = .26
+    const still = stem([127, 1085], [-5, 839], [119, 567], 3.9, at =>
+      trail(at, 1, "baja", 4, lower) + sprig("baja", berries(at(lower), [143, 835], [177, 786], "honey")) +
       stem(at(.24), [166, 940], [162, 891], 2.5) +
       stem(at(.73), [157, 648], [160, 603], 2.4) +
       spray(at(.15), [159, 1009], [182, 958], 4, 56, silver, true),
     ) +
     stem([119, 567], [243, 295], [110, 75], 3.5, at =>
-      trail(at, -1) + berries(at(.26), [58, 452], [45, 391], "plum") +
+      trail(at, -1, "alta", 3, upper) + sprig("alta", berries(at(upper), [58, 452], [45, 391], "plum")) +
       stem(at(.45), [70, 333], [75, 266], 2.3) +
       stem(at(.76), [65, 179], [74, 139], 2.7) +
       leaf(...at(1), 68, 25, palette[0]),
     ) +
     flecks(113, 219, 80) + flecks(106, 704, 83) + buds()
+    return layer("fija", still) + branches.join("")
   })
 }
 

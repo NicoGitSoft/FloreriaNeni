@@ -76,7 +76,14 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   assert.deepEqual(thumbnails.sort(), files)
   const layers = "apps/storefront/public/images/botanical/brisa/"
   const sections = readdirSync(resolve(root, layers)).filter(name => name.endsWith(".svg"))
-  assert.equal(sections.length, 7)
+  assert.equal(sections.length, 13)
+  for (const vine of ["clematide", "enredadera"]) {
+    for (const part of ["alta", "baja", "fija"]) {
+      const layer = source(layers + vine + "-" + part + ".svg")
+      assert.match(layer, /viewBox="0 0 240 1120"/)
+      if (part !== "fija") assert.doesNotMatch(layer, /href="#(?:flower|bell|jasmine)/)
+    }
+  }
   for (const name of [...files.map(file => folder + file), ...sections.map(file => layers + file)]) {
     const svg = source(name)
     assert.match(svg, /<svg [^>]*viewBox="-?\d+ 0 \d+ \d+"/, name)
@@ -91,7 +98,7 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   }
 })
 
-function bootWind(reduced, touch = false, meadow = false) {
+function bootWind(reduced, touch = false, meadow = false, catalog = false) {
   const calls = { animations: [], pixels: 0 }
   const stops = () => ({ addColorStop() {} })
   const ctx = {
@@ -109,12 +116,15 @@ function bootWind(reduced, touch = false, meadow = false) {
   }
   const field = {
     clientHeight: 730, animate,
+    getBoundingClientRect: () => ({ left: 0, width: 1000 }),
     append(canvas) { calls.pixels += canvas.width * canvas.height },
     replaceChildren() { calls.pixels = 0 },
   }
   const host = {
     querySelector() { return field }, querySelectorAll() { return [{ dataset: { bend: "1.65" }, animate }] },
-    hasAttribute(attr) { return attr === (meadow ? "data-foliage-only" : "data-botanical-wind") }, addEventListener() {},
+    hasAttribute(attr) { return !catalog && attr === (meadow ? "data-foliage-only" : "data-botanical-wind") },
+    matches(selector) { return catalog && selector === ".catalog" },
+    addEventListener(name, cb) { (calls[name] ??= []).push(cb) },
   }
   const motion = { matches: reduced, addEventListener(name, cb) { calls.motion = cb } }
   const document = {
@@ -136,7 +146,7 @@ function bootWind(reduced, touch = false, meadow = false) {
     },
   }, { timeout: 2000 })
   calls.intersection([{ isIntersecting: true }])
-  return { calls, document, motion }
+  return { calls, document, motion, animate }
 }
 
 test("wind paints small petals once and only bends foliage slightly", () => {
@@ -153,6 +163,43 @@ test("wind paints small petals once and only bends foliage slightly", () => {
     assert.equal(calls.animations.length, count + 1)
     assert.ok(calls.animations.every(anim => anim.state === "running"))
   }
+})
+
+test("a mouse pass bends two catalog twigs once, never the flowers or a touch target", () => {
+  const { calls, animate, motion } = bootWind(false, false, false, true)
+  const twigs = []
+  const twig = {
+    animate(frames) {
+      const anim = animate(frames)
+      twigs.push(anim)
+      return anim
+    },
+    getAnimations: () => [],
+  }
+  const vine = {
+    animate, closest: () => null,
+    querySelectorAll(selector) {
+      assert.equal(selector, ".twig")
+      return [twig, twig]
+    },
+  }
+  const move = pointerType => calls.pointermove.forEach(cb =>
+    cb({ pointerType, target: { closest: () => vine }, movementX: 1, clientX: 42 }))
+  move("touch")
+  move("pen")
+  assert.equal(twigs.length, 0)
+  move("mouse")
+  move("mouse")
+  assert.equal(twigs.length, 2)
+  for (const anim of twigs) {
+    assert.equal(anim.frames.at(-1).transform, "skewX(0deg)")
+    for (const frame of anim.frames) assert.match(frame.transform, /^skewX\(/)
+  }
+  motion.matches = true
+  calls.motion()
+  assert.ok(twigs.every(anim => anim.state === "idle"))
+  move("mouse")
+  assert.equal(twigs.length, 2)
 })
 
 test("the meadow flexes foliage without creating any more petals", () => {

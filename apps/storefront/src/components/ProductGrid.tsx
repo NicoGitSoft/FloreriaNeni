@@ -31,15 +31,30 @@ function productPhotos(product: MedusaProduct) {
 const herbarium = "/images/botanical/acuarela/"
 const dividers = ["anemona", "guirnalda", "malvas", "cosmos"]
 
+function Climber({ name }: { name: string }) {
+  const root = "/images/botanical/brisa/" + name
+  return (
+    <div className="rail-plant">
+      <div className="rail-climber">
+        <img src={root + "-fija.svg"} alt="" loading="lazy" decoding="async" width="240" height="1120" />
+        <img src={root + "-alta.svg"} className="twig upper" alt="" loading="lazy" decoding="async" />
+        <img src={root + "-baja.svg"} className="twig lower" alt="" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  )
+}
+
 function CatalogMargins({ count }: { count: number }) {
   // Reserve the gutters for artwork. Short search results need fewer sprigs.
   const left = ["clematide", "anemona", "enredadera", "cosmos", "campanulas", "peonia"]
-  const right = ["malvas", "enredadera", "bruma", "clematide", "jazmin", "enredadera"]
+  const right = ["enredadera", "malvas", "bruma", "clematide", "jazmin", "enredadera"]
   const plants = Math.ceil(count / 3)
   return <>{[left, right].map((side, i) =>
     <div className={"botanic-rail " + (i ? "right" : "left")} key={i} aria-hidden="true">
       {side.slice(0, plants).map((name, j) =>
-        <img key={j} src={herbarium + name + ".svg"} alt="" loading="lazy" decoding="async" />)}
+        name === "clematide" || name === "enredadera"
+          ? <Climber key={j} name={name} />
+          : <img key={j} src={herbarium + name + ".svg"} alt="" loading="lazy" decoding="async" />)}
     </div>
   )}</>
 }

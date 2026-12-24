@@ -11,7 +11,8 @@ function scene(host) {
   const hero = host.hasAttribute("data-botanical-wind")
   const foliageOnly = host.hasAttribute("data-foliage-only")
   const layers = host.querySelectorAll("[data-bend]")
-  let visible = false, wind
+  let visible = false, wind, lastVine
+  let twigs = []
 
   function sync(blocked) {
     const active = visible && !blocked && !motion.matches
@@ -23,6 +24,11 @@ function scene(host) {
       const count = coarse.matches ? (hero ? 5 : 3) : (hero ? 9 : 6)
       wind = createWind(field, layers, foliageOnly ? 0 : count)
     }
+    if (!active) {
+      twigs.forEach(anim => anim.cancel())
+      twigs = []
+      lastVine = undefined
+    }
     wind?.setActive(active)
   }
 
@@ -33,6 +39,28 @@ function scene(host) {
   intersection.observe(field)
   const resize = new ResizeObserver(() => { if (visible) wind?.resize() })
   resize.observe(field)
+  // The catalog is hydrated after this module runs. Delegate one short pulse per
+  // mouse entry, keeping both the flowers and the main stem on the fixed plate.
+  const brush = event => {
+    if (event.pointerType !== "mouse" || !visible || paused || motion.matches || document.hidden) return
+    const vine = event.target.closest(".rail-climber")
+    if (lastVine === vine) return
+    lastVine = vine
+    if (!vine || !vine.animate || document.querySelector("dialog[open]")) return
+    twigs = twigs.filter(anim => anim.playState === "running")
+    const direction = event.movementX < 0 ? -1 : 1
+    const bend = vine.closest(".right") ? -direction : direction
+    vine.querySelectorAll(".twig").forEach((twig, i) => {
+      if (twig.getAnimations().length) return
+      twigs.push(twig.animate([0, .9, -.36, .12, 0].map(amount => ({
+        transform: `skewX(${amount * bend * (i ? 4.2 : 5)}deg)`, easing: "ease-in-out",
+      })), { duration: 1550, delay: i * 115 }))
+    })
+  }
+  if (host.matches?.(".catalog")) {
+    host.addEventListener("pointermove", brush, { passive: true })
+    host.addEventListener("pointerleave", () => { lastVine = undefined })
+  }
   const stir = event => wind?.stir(event)
   host.addEventListener("pointerdown", stir, { passive: true })
   host.addEventListener("pointermove", stir, { passive: true })
