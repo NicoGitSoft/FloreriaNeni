@@ -15,14 +15,18 @@ const wind = source("apps/storefront/public/js/botanical-wind.js").replace("expo
 test("every customer page offers the ranunculus SVG and a multi-size ICO", () => {
   for (const page of ["index", "checkout", "opinar"]) {
     const html = source("apps/storefront/src/pages/" + page + ".astro")
-    assert.match(html, /href="\/favicon\.svg\?v=ranunculo"/)
-    assert.match(html, /href="\/favicon\.ico\?v=ranunculo"/)
+    assert.match(html, /href="\/favicon\.svg\?v=corola2"/)
+    assert.match(html, /href="\/favicon\.ico\?v=corola2"/)
   }
   for (const name of ["favicon.svg", "images/Logos/Floreria-Neni.svg"]) {
     const svg = source("apps/storefront/public/" + name)
     assert.match(svg, /id="ranunculus"/)
     assert.doesNotMatch(svg, /<(image|script|foreignObject)\b|data:|href="(?!#)/i)
   }
+  const flower = source("apps/storefront/public/favicon.svg").trim().split("\n").slice(1, -1).join("\n")
+  const seal = source("apps/storefront/public/images/Logos/Floreria-Neni.svg")
+  assert.ok(seal.replace(/^    /gm, "").includes(flower))
+  assert.doesNotMatch(flower, /id="(?:initial|vine)"|<circle|<filter/)
   const ico = readFileSync(resolve(root, "apps/storefront/public/favicon.ico"))
   assert.equal(ico.readUInt32LE(0), 65536)
   const sizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + 16 * i] || 256)
