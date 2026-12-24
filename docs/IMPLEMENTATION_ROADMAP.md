@@ -31,7 +31,9 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 ## Tienda, atención y posventa
 
 - [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.
-- [x] Sello con caligrafía curva, ranúnculo y favicons SVG e ICO. [Herbario de 15 acuarelas](DISENO_BOTANICO_ACUARELA_INVESTIGACION.md) con enredaderas laterales y separadores entre ramos en móvil.
+- [x] El catálogo ocupa todo el ancho. En las pruebas a 1366 y 1920 px hubo cuatro columnas, a 2400 px seis y a 3500 px nueve. Las tarjetas mantienen su ancho al filtrar.
+- [x] Los pétalos de las enredaderas quedan fijos. Las dos ramitas por planta responden al mouse y respetan la pausa y el movimiento reducido. Verificado en Chromium y WebKit.
+- [x] Sello con caligrafía curva, ranúnculo inclinado y favicons SVG e ICO derivados de la misma flor. [Herbario de 15 acuarelas](DISENO_BOTANICO_ACUARELA_INVESTIGACION.md) con enredaderas laterales y separadores entre ramos en móvil.
 - [x] Contacto por WhatsApp y correo, solicitudes personalizadas, condolencias y dedicatoria en el carrito.
 - [x] Galería del taller con integración opcional de Instagram y enlace directo al perfil.
 - [x] Confirmación de pedido, invitación personal por producto y moderación de reseñas en Medusa, probadas con transporte simulado.
