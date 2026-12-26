@@ -1,79 +1,16 @@
-/* Generado por scripts/neni-watercolors.mjs. Pivotes en el lienzo original. */
-[data-plant="anemona"] {
-  --ratio: 440 / 540;
-  --still: url("anemona-fija.svg");
-  --leaves: url("anemona-rama.svg");
-  --joint: 47.72% 87.14%;
-}
-[data-plant="peonia"] {
-  --ratio: 460 / 520;
-  --still: url("peonia-fija.svg");
-  --leaves: url("peonia-rama.svg");
-  --joint: 46.76% 88.23%;
-}
-[data-plant="cosmos"] {
-  --ratio: 380 / 480;
-  --still: url("cosmos-fija.svg");
-  --leaves: url("cosmos-rama.svg");
-  --joint: 50.63% 85.28%;
-}
-[data-plant="malvas"] {
-  --ratio: 420 / 580;
-  --still: url("malvas-fija.svg");
-  --leaves: url("malvas-rama.svg");
-  --joint: 50.92% 89.82%;
-}
-[data-plant="bruma"] {
-  --ratio: 360 / 530;
-  --still: url("bruma-fija.svg");
-  --leaves: url("bruma-rama.svg");
-  --joint: 50.19% 89.6%;
-}
-[data-plant="campanulas"] {
-  --ratio: 340 / 620;
-  --still: url("campanulas-fija.svg");
-  --leaves: url("campanulas-rama.svg");
-  --joint: 24.24% 83.48%;
-}
-[data-plant="ramillete"] {
-  --ratio: 620 / 450;
-  --still: url("ramillete-flores.svg");
-  --leaves: url("ramillete-alto.svg");
-  --second: url("ramillete-bajo.svg");
-  --joint: 15% 78%;
-  --other-joint: 17% 78%;
-}
-[data-plant="esquina"] {
-  --ratio: 610 / 425;
-  --still: url("esquina-fija.svg");
-  --leaves: url("esquina-rama.svg");
-  --joint: 83.77% 16.71%;
-}
-[data-plant="jazmin"] {
-  --ratio: 480 / 380;
-  --still: url("jazmin-fija.svg");
-  --leaves: url("jazmin-rama.svg");
-  --joint: 47.81% 13.67%;
-}
-[data-plant="enredadera"] {
-  --ratio: 240 / 1120;
-  --still: url("enredadera-fija.svg");
-  --leaves: url("enredadera-alta.svg");
-  --second: url("enredadera-baja.svg");
-  --joint: 69.21% 38.31%;
-  --other-joint: 27.14% 80.76%;
-}
-[data-plant="clematide"] {
-  --ratio: 240 / 1120;
-  --still: url("clematide-fija.svg");
-  --leaves: url("clematide-alta.svg");
-  --second: url("clematide-baja.svg");
-  --joint: 69.21% 38.31%;
-  --other-joint: 27.14% 80.76%;
-}
-[data-plant="guirnalda"] {
-  --ratio: 850 / 228;
-  --still: url("guirnalda-fija.svg");
-  --leaves: url("guirnalda-rama.svg");
-  --joint: 53.06% 48.68%;
-}
+/* Generado por scripts/neni-watercolors.mjs. Láminas sin movimiento. */
+[data-plant="anemona"] { --ratio: 440 / 540; --print: url("../acuarela/anemona.svg"); }
+[data-plant="peonia"] { --ratio: 460 / 520; --print: url("../acuarela/peonia.svg"); }
+[data-plant="cosmos"] { --ratio: 380 / 480; --print: url("../acuarela/cosmos.svg"); }
+[data-plant="malvas"] { --ratio: 420 / 580; --print: url("../acuarela/malvas.svg"); }
+[data-plant="bruma"] { --ratio: 360 / 530; --print: url("../acuarela/bruma.svg"); }
+[data-plant="campanulas"] { --ratio: 340 / 620; --print: url("../acuarela/campanulas.svg"); }
+[data-plant="ramillete"] { --ratio: 620 / 450; --print: url("../acuarela/ramillete.svg"); }
+[data-plant="esquina"] { --ratio: 610 / 425; --print: url("../acuarela/esquina.svg"); }
+[data-plant="pradera"] { --ratio: 1240 / 305; --print: url("../acuarela/pradera.svg"); }
+[data-plant="sauce"] { --ratio: 180 / 310; --print: url("../acuarela/sauce.svg"); }
+[data-plant="olivo"] { --ratio: 180 / 310; --print: url("../acuarela/olivo.svg"); }
+[data-plant="jazmin"] { --ratio: 480 / 380; --print: url("../acuarela/jazmin.svg"); }
+[data-plant="enredadera"] { --ratio: 240 / 1120; --print: url("../acuarela/enredadera.svg"); }
+[data-plant="clematide"] { --ratio: 240 / 1120; --print: url("../acuarela/clematide.svg"); }
+[data-plant="guirnalda"] { --ratio: 850 / 228; --print: url("../acuarela/guirnalda.svg"); }

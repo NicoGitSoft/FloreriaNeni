@@ -47,32 +47,17 @@ function paintPetal([deep, tint, light], index) {
 const random = (min, max) => min + Math.random() * (max - min)
 const tau = Math.PI * 2
 
-// Only the stems behind the meadow loop. Everything else finishes at rest.
-export function createWind(field, layers, count) {
+// Petals are short, independent flights. The branches have their own solver.
+export function createWind(field, count) {
   let active = false
-  let stems = []
   let petals = []
   let flights = []
 
   function setActive(next) {
-    if (active === next) return
     active = next
     if (!active) {
       flights.forEach(anim => anim.cancel())
       flights = []
-      stems.forEach(anim => anim.pause())
-      return
-    }
-    if (!stems.length) {
-      stems = Array.from(layers, (el, i) => {
-        const bend = Number(el.dataset.bend)
-        const poses = [0, .32, .19, .86, .63, -.21, -.55, -.32, -.46, 0]
-        return el.animate(poses.map(value => ({
-          transform: `skewX(${bend * value}deg)`, easing: "ease-in-out",
-        })), { duration: 12800 + i * 350, delay: -3750 + 650 * i, iterations: Infinity })
-      })
-    } else {
-      stems.forEach(anim => anim.play())
     }
   }
 
@@ -114,8 +99,6 @@ export function createWind(field, layers, count) {
 
   function dispose() {
     setActive(false)
-    stems.forEach(anim => anim.cancel())
-    stems = []
     field.replaceChildren()
     petals = []
   }

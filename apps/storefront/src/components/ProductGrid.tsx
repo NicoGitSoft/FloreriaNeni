@@ -40,9 +40,7 @@ function CatalogMargins({ count }: { count: number }) {
     <div className={"botanic-rail " + (i ? "right" : "left")} key={i} aria-hidden="true">
       {side.slice(0, plants).map((name, j) =>
         <div className="rail-plant" key={name + j}>
-          <span data-plant={name}>
-            {(name === "clematide" || name === "enredadera") && <span className="sprig" />}
-          </span>
+          <span data-plant={name} />
         </div>)}
     </div>
   )}</>

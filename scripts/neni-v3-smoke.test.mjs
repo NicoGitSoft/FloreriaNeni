@@ -1,4 +1,6 @@
 import test from "node:test"
+import { setImmediate } from "node:timers/promises"
+import { createBranches } from "../apps/storefront/public/js/branch-motion.js"
 import { selectFloralTone } from "../apps/storefront/src/lib/floralPalette.ts"
 import assert from "node:assert/strict"
 import { readFileSync, readdirSync, existsSync } from "node:fs"
@@ -10,7 +12,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..")
 const source = file => readFileSync(resolve(root, file), "utf8")
 // Load both browser modules in the same isolated fake DOM.
 const wind = source("apps/storefront/public/js/botanical-wind.js").replace("export function", "function") +
-  "\n" + source("apps/storefront/public/js/floral-scenes.js").replace(/^import .*$/m, "")
+  "\n" + source("apps/storefront/public/js/floral-scenes.js").replace(/^import .*$/gm, "")
 
 test("every customer page offers the ranunculus SVG and a multi-size ICO", () => {
   for (const page of ["index", "checkout", "opinar"]) {
@@ -78,7 +80,7 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   assert.deepEqual(thumbnails.sort(), files)
   const layers = "apps/storefront/public/images/botanical/brisa/"
   const sections = readdirSync(resolve(root, layers)).filter(name => name.endsWith(".svg"))
-  assert.equal(sections.length, 31)
+  assert.equal(sections.length, 33)
   const styles = source(layers + "plantas.css") + source(layers + "brisa.css")
   for (const file of files) assert.ok(styles.includes('data-plant="' + file.slice(0, -4) + '"'), file)
   for (const [, path] of styles.matchAll(/url\("([^"]+\.svg)"\)/g)) {
@@ -109,9 +111,9 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
     assert.match(svg, /<(linear|radial)Gradient /, name)
     assert.doesNotMatch(svg, /<(image|script|foreignObject)\b|data:|href="(?!#)/i, name)
     assert.match(svg, /<!-- Dibujo\./, name)
-    if (/-(?:alta|baja|alto|bajo|rama)\.svg$/.test(name)) assert.doesNotMatch(svg, /<!-- Flor:/)
+    if (/-(?:alta|baja|alto|bajo|rama)\.svg$/.test(name)) assert.doesNotMatch(svg, /<!-- Flor: (?!bruma)/)
     for (const [, coords] of svg.matchAll(/<!-- Flor: .+? en \(([^)]+)\)\./g)) {
-      assert.ok(svg.includes(" " + coords + '" fill="none" stroke="url(#stemWash)"'), name + " " + coords)
+      if (name.startsWith(folder)) assert.ok(svg.includes(" " + coords + '" fill="none" stroke="url(#stemWash)"'), name + " " + coords)
       assert.ok(svg.includes("translate(" + coords + ")"), name + " " + coords)
     }
     const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
@@ -120,6 +122,65 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
     for (const [, id] of svg.matchAll(/(?:href="#|url\(#)([^")]+)/g)) {
       assert.ok(known.has(id), name + " missing #" + id)
     }
+  }
+})
+
+const { tiles, models } = JSON.parse(source("apps/storefront/public/images/botanical/brisa/ramas.json"))
+
+test("every stem flexes, each joint stays on its parent and the large flowers stay fixed", () => {
+  assert.equal(Object.keys(models).length, 15)
+  function at(curve, t, axis) {
+    return (1 - t) ** 2 * curve[axis] + 2 * t * (1 - t) * curve[axis + 2] + t ** 2 * curve[axis + 4]
+  }
+  for (const [name, model] of Object.entries(models)) {
+    const svg = source("apps/storefront/public/images/botanical/acuarela/" + name + ".svg")
+    const plant = createBranches(model, tiles)
+    assert.equal(plant.stems.length, svg.match(/stroke="url\(#stemWash\)"/g).length, name)
+    const moved = new Set()
+    const gust = [{ start: 0, direction: 1, strength: 1 }]
+    for (let frame = 0; frame <= 90; frame++) {
+      plant.pose(frame / 30, gust)
+      for (const stem of plant.stems) {
+        const { base, curve, parent, fixed } = stem
+        for (const axis of [0, 1]) {
+          if (fixed) assert.equal(curve[axis + 4], base[axis + 4], name)
+          if (!parent) assert.equal(curve[axis], base[axis], name)
+          else assert.ok(Math.abs(curve[axis] - at(plant.stems[parent[0]].curve, parent[1], axis)) < 1e-6)
+        }
+        if (curve.some((value, i) => Math.abs(value - base[i]) > .05)) moved.add(stem)
+      }
+      for (const piece of plant.pieces) {
+        assert.ok(Math.abs(piece.px - at(piece.stem.curve, piece.t, 0)) < 1e-6)
+        assert.ok(Math.abs(piece.py - at(piece.stem.curve, piece.t, 1)) < 1e-6)
+        assert.ok(Math.abs(piece.rotation - piece.angle) < .6, name)
+      }
+    }
+    assert.equal(moved.size, plant.stems.length, name)
+    for (const { curve, base } of plant.stems) {
+      assert.ok(curve.every((coord, i) => Math.abs(coord - base[i]) < .03), name)
+    }
+  }
+})
+
+test("the garland reuses the fine leaves, while the first branch to bend follows the wind", () => {
+  const plant = createBranches(models.guirnalda, tiles)
+  plant.pose(0, [])
+  const [left, right] = plant.stems
+  const leaves = side => plant.pieces.filter(part => part.stem === side)
+  assert.equal(leaves(left).length, 13)
+  for (const [i, a] of leaves(left).entries()) {
+    const b = leaves(right)[i]
+    assert.deepEqual([a.tile, a.sx, a.sy], [b.tile, b.sx, b.sy])
+    assert.ok(Math.abs(a.px + b.px - 850) < .02)
+    assert.ok(Math.abs(a.py + b.py - 228) < .02)
+  }
+  for (const direction of [-1, 1]) {
+    const [near, far] = direction > 0 ? [left, right] : [right, left]
+    const gust = [{ direction, strength: 1, start: 0 }]
+    plant.pose(.47, gust)
+    assert.ok(Math.abs(near.curve[5] - near.base[5]) > Math.abs(far.curve[5] - far.base[5]) + 1)
+    plant.pose(.89, gust)
+    for (const stem of [near, far]) assert.ok((stem.curve[5] - stem.base[5]) * direction < 0)
   }
 })
 
@@ -140,28 +201,20 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     return anim
   }
   const plant = {
-    classList: new Set(), closest: () => null,
-    style: { setProperty(key, value) { this[key] = value } },
+    closest: () => meadow ? {} : null,
     getBoundingClientRect: () => ({ left: 50, right: 120, top: 30, bottom: 100 }),
   }
-  plant.classList.contains = plant.classList.has
-  plant.classList.remove = plant.classList.delete
   const field = {
-    classList: { remove() {} },
     getBoundingClientRect: () => ({ left: 0, right: 1000, top: 0, bottom: 720 }),
     append(canvas) { calls.pixels += canvas.width * canvas.height },
     replaceChildren() { calls.pixels = 0 },
   }
-  const host = {
-    querySelector() { return field },
-    querySelectorAll() { return meadow ? [{ dataset: { bend: "3.5" }, animate }] : [] },
-    hasAttribute(attr) { return meadow && attr === "data-foliage-only" },
-  }
+  const host = { querySelector() { return field } }
   const motion = { matches: reduced, addEventListener(name, cb) { calls.motion = cb } }
   const document = {
     hidden: false,
     querySelector(selector) { return selector === "dialog[open]" && calls.dialog ? {} : null },
-    querySelectorAll(selector) { return selector === "[data-plant]" ? [plant] : [host] },
+    querySelectorAll(selector) { return selector === "[data-plant]" ? [plant] : meadow ? [] : [host] },
     createElement() { return { style: {}, getContext() { return ctx }, animate } },
     addEventListener(name, cb) { calls[name] = cb },
   }
@@ -178,14 +231,26 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
   }
   runInNewContext(wind, {
     document, window, ...window,
-    requestAnimationFrame(cb) { cb(); return 0 },
-    setTimeout(cb) { calls.settle = cb; return 1 },
-    clearTimeout() {},
+    requestAnimationFrame(cb) { calls.raf = cb; return 1 },
+    performance: { now: () => 50 },
+    async preparePlant() {
+      return {
+        mount() { calls.mounted = true }, dispose() { calls.mounted = false },
+        render() { calls.frames++; return meadow },
+        stir(now, direction) { calls.direction = direction },
+      }
+    },
   }, { timeout: 2000 })
+  calls.frames = 0
+  calls.tick = () => {
+    const fn = calls.raf
+    calls.raf = undefined
+    fn(100)
+  }
   return { calls, document, motion, field, plant }
 }
 
-const gesture = { clientX: 80, clientY: 60 }
+const gesture = { clientX: 80, clientY: 60, timeStamp: 40 }
 
 test("a gesture reuses at most two touch petals or three mouse petals", () => {
   for (const touch of [true, false]) {
@@ -193,57 +258,63 @@ test("a gesture reuses at most two touch petals or three mouse petals", () => {
     const count = touch ? 2 : 3
     assert.equal(calls.pixels, 0)
     calls.pointermove({ clientX: 400, clientY: 800 })
+    calls.tick()
     assert.equal(calls.pixels, 0)
     calls.pointerdown(gesture)
     calls.pointermove(gesture)
+    calls.tick()
     assert.equal(calls.pixels, 112 * 112 * count)
     assert.equal(calls.animations.length, count)
     calls.intersection([{ target: field, isIntersecting: false }])
     assert.ok(calls.animations.every(anim => anim.playState === "idle"))
     calls.intersection([{ target: field, isIntersecting: true }])
     calls.pointermove(gesture)
+    calls.tick()
     assert.equal(calls.animations.length, count * 2)
     assert.equal(calls.pixels, 112 * 112 * count)
   }
 })
 
-test("mouse and touch stir only nearby leaves, then settle without trapping scroll", () => {
-  const { calls, plant } = bootWind()
-  const bending = () => plant.classList.has("is-breezy")
-  calls.pointermove({ clientX: 612, clientY: 55 })
-  assert.ok(!bending())
+test("mouse and touch stir nearby leaves and the clock stops after settling", async () => {
+  const { calls } = bootWind()
+  await setImmediate()
+  calls.pointermove({ clientX: 612, clientY: 55, timeStamp: 10 })
+  calls.tick()
+  assert.equal(calls.frames, 0)
   calls.touchmove({ touches: [gesture, gesture] })
-  assert.ok(!bending())
-  calls.touchmove({ touches: [gesture] })
-  assert.ok(bending())
-  assert.equal(plant.style["--direction"], -1)
-  calls.settle()
-  assert.ok(!bending())
-  calls.pointermove(gesture)
-  assert.ok(bending())
+  assert.equal(calls.raf, undefined)
+  calls.touchmove({ touches: [gesture], timeStamp: 50 })
+  calls.tick()
+  assert.equal(calls.direction, -1)
+  assert.equal(calls.frames, 1)
+  assert.equal(calls.raf, undefined)
   calls.dialog = true
   calls.change()
   calls.pointerdown(gesture)
-  assert.ok(!bending())
+  assert.equal(calls.mounted, false)
+  assert.equal(calls.raf, undefined)
 })
 
-test("only visible foliage loops in the meadow, without petals", () => {
-  const { calls, field, document } = bootWind({ meadow: true })
-  calls.pointermove(gesture)
+test("the meadow moves by itself only when visible, without petals", async () => {
+  const { calls, plant, document } = bootWind({ meadow: true })
+  await setImmediate()
+  calls.tick()
+  assert.equal(calls.frames, 1)
   assert.equal(calls.pixels, 0)
-  assert.equal(calls.animations.length, 1)
-  const [stem] = calls.animations
-  for (const frame of stem.frames) assert.match(frame.transform, /^skewX\(/)
-  calls.intersection([{ target: field, isIntersecting: false }])
-  assert.equal(stem.playState, "paused")
-  calls.intersection([{ target: field, isIntersecting: true }])
-  assert.equal(stem.playState, "running")
+  calls.intersection([{ target: plant, isIntersecting: false }])
+  calls.tick()
+  assert.equal(calls.raf, undefined)
+  calls.intersection([{ target: plant, isIntersecting: true }])
+  await setImmediate()
+  calls.tick()
+  assert.equal(calls.frames, 2)
   document.hidden = true
   calls.visibilitychange()
-  assert.equal(stem.playState, "paused")
+  assert.equal(calls.mounted, false)
   document.hidden = false
   calls.visibilitychange()
-  assert.equal(stem.playState, "running")
+  await setImmediate()
+  assert.equal(calls.mounted, true)
 })
 
 test("low resource or data saver mode keeps the drawings static", () => {
@@ -254,18 +325,20 @@ test("low resource or data saver mode keeps the drawings static", () => {
   }
 })
 
-test("reduced motion avoids canvases and releases existing animations", () => {
-  const { calls, motion, plant } = bootWind({ reduced: true })
+test("reduced motion avoids canvases and releases existing animations", async () => {
+  const { calls, motion } = bootWind({ reduced: true })
   calls.pointerdown(gesture)
   assert.equal(calls.pixels, 0)
   motion.matches = false
   calls.motion()
+  await setImmediate()
   calls.pointermove(gesture)
+  calls.tick()
   assert.ok(calls.pixels > 0)
   motion.matches = true
   calls.motion()
   assert.equal(calls.pixels, 0)
-  assert.ok(!plant.classList.has("is-breezy"))
+  assert.equal(calls.mounted, false)
   assert.ok(calls.animations.every(anim => anim.playState === "idle"))
 })
 
@@ -313,12 +386,9 @@ test("the meadow and quick view stay still while the foreground foliage moves", 
   assert.match(home, /data-floral-scene/)
   assert.match(home, /floral-scenes\.js/)
   assert.doesNotMatch(products, /data-floral-scene/)
-  assert.match(home, /class="meadow" src="[^"]+pradera\.svg"/)
-  assert.doesNotMatch(home, /pradera-|ramillete-flores\.svg" data-bend/)
-  assert.equal((home.match(/data-bend=/g) ?? []).length, 4)
+  assert.match(home, /class="meadow" data-plant="pradera"/)
   assert.doesNotMatch(home, /Pausar brisa|Activar brisa|data-wind-toggle/)
-  assert.equal((home.match(/class="meadow-stem" data-bend="[^"]+" src="[^"]+\/(?:sauce|olivo)\.svg"/g) ?? []).length, 4)
-  assert.doesNotMatch(home, /<img class="meadow"[^>]*data-bend/)
+  assert.equal((home.match(/class="meadow-stem" data-plant="(?:sauce|olivo)"/g) ?? []).length, 4)
   assert.match(products, /neni-quick-dialog__ornament/)
   assert.match(scenes, /pointerdown/)
   assert.match(scenes, /prefers-reduced-motion/)

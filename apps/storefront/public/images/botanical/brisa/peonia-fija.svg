@@ -19,38 +19,6 @@
 <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .39 0 0 0 .74" result="grain"/>
 <feComposite in="SourceGraphic" in2="grain" operator="in"/>
 </filter>
-<radialGradient id="sage" cx=".48" cy=".98" r=".993">
-<stop stop-color="#364740"/><stop offset=".23" stop-color="#507266" stop-opacity=".87"/>
-<stop offset=".63" stop-color="#a7b597" stop-opacity=".47"/><stop offset=".95" stop-color="#ece6ba" stop-opacity=".22"/>
-<stop offset="1" stop-color="#a7b597" stop-opacity=".52"/></radialGradient>
-<linearGradient id="sage-fold" x1="0" y1=".68" x2=".96" y2=".3">
-<stop stop-color="#507266" stop-opacity=".57"/><stop offset=".33" stop-color="#a7b597" stop-opacity=".1"/>
-<stop offset=".6" stop-color="#ece6ba" stop-opacity=".76"/><stop offset="1" stop-color="#507266" stop-opacity=".55"/></linearGradient>
-<radialGradient id="sage-pool"><stop stop-color="#507266" stop-opacity=".65"/>
-<stop offset=".83" stop-color="#a7b597" stop-opacity=".24"/><stop offset="1" stop-color="#a7b597" stop-opacity="0"/></radialGradient>
-<g id="leaf-sage"><path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#sage)" opacity="0.95"/>
-<path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#sage-fold)" opacity="0.84"/>
-<path d="M0 0Q7-43-11-98Q45-57 8-24Z" fill="#507266" opacity="0.28"/>
-<circle cx="-5" cy="-55" r="24" fill="url(#sage-pool)" opacity="1"/><path d="M0 0C-1-27 6-35-10-91" fill="none" stroke="#364740" stroke-width="1.4" opacity="0.58"/>
-<path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#ece6ba" stroke-width="1.15" opacity="0.68"/>
-</g>
-
-<radialGradient id="teal" cx=".48" cy=".98" r=".993">
-<stop stop-color="#2c3555"/><stop offset=".23" stop-color="#46657a" stop-opacity=".87"/>
-<stop offset=".63" stop-color="#98b5b2" stop-opacity=".47"/><stop offset=".95" stop-color="#e9e7cc" stop-opacity=".22"/>
-<stop offset="1" stop-color="#98b5b2" stop-opacity=".52"/></radialGradient>
-<linearGradient id="teal-fold" x1="0" y1=".68" x2=".96" y2=".3">
-<stop stop-color="#46657a" stop-opacity=".57"/><stop offset=".33" stop-color="#98b5b2" stop-opacity=".1"/>
-<stop offset=".6" stop-color="#e9e7cc" stop-opacity=".76"/><stop offset="1" stop-color="#46657a" stop-opacity=".55"/></linearGradient>
-<radialGradient id="teal-pool"><stop stop-color="#46657a" stop-opacity=".65"/>
-<stop offset=".83" stop-color="#98b5b2" stop-opacity=".24"/><stop offset="1" stop-color="#98b5b2" stop-opacity="0"/></radialGradient>
-<g id="leaf-teal"><path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#teal)" opacity="0.95"/>
-<path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#teal-fold)" opacity="0.84"/>
-<path d="M0 0Q7-43-11-98Q45-57 8-24Z" fill="#46657a" opacity="0.28"/>
-<circle cx="-5" cy="-55" r="24" fill="url(#teal-pool)" opacity="1"/><path d="M0 0C-1-27 6-35-10-91" fill="none" stroke="#2c3555" stroke-width="1.4" opacity="0.58"/>
-<path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e9e7cc" stroke-width="1.15" opacity="0.68"/>
-</g>
-
 <radialGradient id="peach" cx=".48" cy=".98" r=".993">
 <stop stop-color="#903040"/><stop offset=".23" stop-color="#da6b6f" stop-opacity=".87"/>
 <stop offset=".63" stop-color="#f8b58f" stop-opacity=".47"/><stop offset=".95" stop-color="#fff1c6" stop-opacity=".22"/>
@@ -415,14 +383,6 @@
 </defs>
 <!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
-<path d="M193 503Q273 368 217 193" fill="none" stroke="url(#stemWash)" stroke-width="3.6" opacity="1"/>
-<path d="M222.61 438.78Q156 403 57 337" fill="none" stroke="url(#stemWash)" stroke-width="2.45" opacity="1"/>
-<g transform="translate(203.32 428.17) rotate(-93.23) scale(-1.05 0.88)"><use href="#leaf-sage"/></g>
-<g transform="translate(180.34 414.95) rotate(-7.83) scale(0.9 0.76)"><use href="#leaf-teal"/></g>
-<g transform="translate(155.78 400.26) rotate(-101.75) scale(-0.82 0.69)"><use href="#leaf-sage"/></g>
-<g transform="translate(129.64 384.1) rotate(-6.16) scale(0.72 0.61)"><use href="#leaf-sage"/></g>
-<g transform="translate(101.92 366.47) rotate(-117.15) scale(-0.54 0.45)"><use href="#leaf-teal"/></g>
-<g transform="translate(57 337) rotate(-56.31) scale(0.43 0.42)"><use href="#leaf-sage"/></g>
 <circle cx="318.57" cy="281.59" r="3.28" fill="#804369" opacity="0.34"/><circle cx="316.79" cy="372.93" r="2.49" fill="#bd792d" opacity="0.52"/><circle cx="329.4" cy="281.01" r="3.14" fill="#bd792d" opacity="0.72"/><circle cx="293.11" cy="257.18" r="2.33" fill="#bd792d" opacity="0.49"/><circle cx="340.75" cy="374.07" r="2.57" fill="#804369" opacity="0.39"/><circle cx="302.4" cy="266.23" r="1.43" fill="#bd792d" opacity="0.61"/><circle cx="354.58" cy="285.16" r="1.49" fill="#bd792d" opacity="0.67"/><circle cx="378.4" cy="360.82" r="0.99" fill="#bd792d" opacity="0.76"/><circle cx="382.64" cy="316.95" r="1.22" fill="#804369" opacity="0.57"/><circle cx="322.57" cy="382.24" r="2.85" fill="#bd792d" opacity="0.72"/><circle cx="340.69" cy="254.68" r="2.54" fill="#bd792d" opacity="0.47"/><circle cx="390.09" cy="291.11" r="2.17" fill="#bd792d" opacity="0.79"/><circle cx="336.44" cy="309.31" r="2.01" fill="#804369" opacity="0.62"/><circle cx="409.69" cy="344.77" r="1.63" fill="#bd792d" opacity="0.79"/><circle cx="371.18" cy="319.28" r="2.06" fill="#bd792d" opacity="0.3"/><circle cx="417.23" cy="373.55" r="3.11" fill="#bd792d" opacity="0.81"/>
 <!-- Flor: peonia. Unión con el tallo en (217 193). -->
 <g transform="translate(217 193) rotate(17) scale(1.88 1.88)"><use href="#peonia-large"/></g>

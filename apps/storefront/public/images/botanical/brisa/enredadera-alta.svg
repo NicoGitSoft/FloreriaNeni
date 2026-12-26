@@ -35,6 +35,22 @@
 <path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#ece6ba" stroke-width="1.15" opacity="0.68"/>
 </g>
 
+<radialGradient id="teal" cx=".48" cy=".98" r=".993">
+<stop stop-color="#2c3555"/><stop offset=".23" stop-color="#46657a" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#98b5b2" stop-opacity=".47"/><stop offset=".95" stop-color="#e9e7cc" stop-opacity=".22"/>
+<stop offset="1" stop-color="#98b5b2" stop-opacity=".52"/></radialGradient>
+<linearGradient id="teal-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#46657a" stop-opacity=".57"/><stop offset=".33" stop-color="#98b5b2" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#e9e7cc" stop-opacity=".76"/><stop offset="1" stop-color="#46657a" stop-opacity=".55"/></linearGradient>
+<radialGradient id="teal-pool"><stop stop-color="#46657a" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#98b5b2" stop-opacity=".24"/><stop offset="1" stop-color="#98b5b2" stop-opacity="0"/></radialGradient>
+<g id="leaf-teal"><path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#teal)" opacity="0.95"/>
+<path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#teal-fold)" opacity="0.84"/>
+<path d="M0 0Q7-43-11-98Q45-57 8-24Z" fill="#46657a" opacity="0.28"/>
+<circle cx="-5" cy="-55" r="24" fill="url(#teal-pool)" opacity="1"/><path d="M0 0C-1-27 6-35-10-91" fill="none" stroke="#2c3555" stroke-width="1.4" opacity="0.58"/>
+<path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e9e7cc" stroke-width="1.15" opacity="0.68"/>
+</g>
+
 <radialGradient id="porcelain" cx=".48" cy=".98" r=".993">
 <stop stop-color="#a75032"/><stop offset=".23" stop-color="#c87779" stop-opacity=".87"/>
 <stop offset=".63" stop-color="#ffcbb9" stop-opacity=".47"/><stop offset=".95" stop-color="#fffbec" stop-opacity=".22"/>
@@ -56,5 +72,22 @@
 <path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
 <path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
 </g>
+<path d="M119 567Q243 295 110 75" fill="none" stroke="url(#stemWash)" stroke-width="3.15" opacity="1"/>
+<g transform="translate(132.33 536.08) rotate(-20.58) scale(-0.56 0.57)"><use href="#leaf-sage"/></g>
+<g transform="translate(146.64 497.92) rotate(78.88) scale(0.47 0.7)"><use href="#leaf-teal"/></g>
+<g transform="translate(158.32 460.28) rotate(-40.65) scale(-0.67 0.78)"><use href="#leaf-sage"/></g>
+<g transform="translate(173.82 386.6) rotate(-52.93) scale(-0.83 0.79)"><use href="#leaf-teal"/></g>
+<g transform="translate(177.63 350.55) rotate(37.42) scale(0.6 0.61)"><use href="#leaf-sage"/></g>
+<g transform="translate(178.83 315.04) rotate(-58.21) scale(-0.47 0.61)"><use href="#leaf-sage"/></g>
+<g transform="translate(177.4 280.06) rotate(60.69) scale(0.54 0.67)"><use href="#leaf-teal"/></g>
+<g transform="translate(173.34 245.6) rotate(-58.55) scale(-0.59 0.62)"><use href="#leaf-sage"/></g>
+<g transform="translate(166.67 211.68) rotate(42.59) scale(0.62 0.77)"><use href="#leaf-sage"/></g>
+<g transform="translate(157.37 178.29) rotate(-71.05) scale(-0.7 0.79)"><use href="#leaf-teal"/></g>
+<g transform="translate(145.45 145.43) rotate(12.76) scale(0.71 0.65)"><use href="#leaf-sage"/></g>
+<g transform="translate(130.91 113.1) rotate(-90.8) scale(-0.86 0.77)"><use href="#leaf-sage"/></g>
+<path d="M178.56 332.73Q70 333 75 266" fill="none" stroke="url(#stemWash)" stroke-width="2.07" opacity="1"/>
+<path d="M159.04 183.6Q65 179 74 139" fill="none" stroke="url(#stemWash)" stroke-width="2.43" opacity="1"/>
+<path d="M177.28 278.67Q156 268 154 329" fill="none" stroke="url(#stemWash)" stroke-width="1.8" opacity="1"/>
+<g transform="translate(110 75) rotate(-31.15) scale(0.52 0.68)"><use href="#leaf-sage"/></g>
 
 </g></svg>

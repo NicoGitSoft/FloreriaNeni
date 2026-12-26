@@ -51,9 +51,51 @@
 <path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e9e7cc" stroke-width="1.15" opacity="0.68"/>
 </g>
 
+<radialGradient id="porcelain" cx=".48" cy=".98" r=".993">
+<stop stop-color="#a75032"/><stop offset=".23" stop-color="#c87779" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#ffcbb9" stop-opacity=".47"/><stop offset=".95" stop-color="#fffbec" stop-opacity=".22"/>
+<stop offset="1" stop-color="#ffcbb9" stop-opacity=".52"/></radialGradient>
+<linearGradient id="porcelain-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#c87779" stop-opacity=".57"/><stop offset=".33" stop-color="#ffcbb9" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#fffbec" stop-opacity=".76"/><stop offset="1" stop-color="#c87779" stop-opacity=".55"/></linearGradient>
+<radialGradient id="porcelain-pool"><stop stop-color="#c87779" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#ffcbb9" stop-opacity=".24"/><stop offset="1" stop-color="#ffcbb9" stop-opacity="0"/></radialGradient>
+<radialGradient id="indigo" cx=".48" cy=".98" r=".993">
+<stop stop-color="#160b3f"/><stop offset=".23" stop-color="#433783" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#889ad4" stop-opacity=".47"/><stop offset=".95" stop-color="#e6edff" stop-opacity=".22"/>
+<stop offset="1" stop-color="#889ad4" stop-opacity=".52"/></radialGradient>
+<linearGradient id="indigo-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#433783" stop-opacity=".57"/><stop offset=".33" stop-color="#889ad4" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#e6edff" stop-opacity=".76"/><stop offset="1" stop-color="#433783" stop-opacity=".55"/></linearGradient>
+<radialGradient id="indigo-pool"><stop stop-color="#433783" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#889ad4" stop-opacity=".24"/><stop offset="1" stop-color="#889ad4" stop-opacity="0"/></radialGradient>
+<g id="leaf-indigo"><path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#indigo)" opacity="0.95"/>
+<path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#indigo-fold)" opacity="0.84"/>
+<path d="M0 0Q7-43-11-98Q45-57 8-24Z" fill="#433783" opacity="0.28"/>
+<circle cx="-5" cy="-55" r="24" fill="url(#indigo-pool)" opacity="1"/><path d="M0 0C-1-27 6-35-10-91" fill="none" stroke="#160b3f" stroke-width="1.4" opacity="0.58"/>
+<path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e6edff" stroke-width="1.15" opacity="0.68"/>
+</g>
+
+<radialGradient id="plum" cx=".48" cy=".98" r=".993">
+<stop stop-color="#321736"/><stop offset=".23" stop-color="#784164" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#ae709e" stop-opacity=".47"/><stop offset=".95" stop-color="#f0ccdb" stop-opacity=".22"/>
+<stop offset="1" stop-color="#ae709e" stop-opacity=".52"/></radialGradient>
+<linearGradient id="plum-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#784164" stop-opacity=".57"/><stop offset=".33" stop-color="#ae709e" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#f0ccdb" stop-opacity=".76"/><stop offset="1" stop-color="#784164" stop-opacity=".55"/></linearGradient>
+<radialGradient id="plum-pool"><stop stop-color="#784164" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#ae709e" stop-opacity=".24"/><stop offset="1" stop-color="#ae709e" stop-opacity="0"/></radialGradient>
+<g id="leaf-plum"><path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#plum)" opacity="0.95"/>
+<path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#plum-fold)" opacity="0.84"/>
+<path d="M0 0Q7-43-11-98Q45-57 8-24Z" fill="#784164" opacity="0.28"/>
+<circle cx="-5" cy="-55" r="24" fill="url(#plum-pool)" opacity="1"/><path d="M0 0C-1-27 6-35-10-91" fill="none" stroke="#321736" stroke-width="1.4" opacity="0.58"/>
+<path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#f0ccdb" stroke-width="1.15" opacity="0.68"/>
+</g>
+
 </defs>
 <!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
+<path d="M42 24Q172 61 293 49" fill="none" stroke="url(#stemWash)" stroke-width="3.42" opacity="1"/>
 <path d="M229.47 51.93Q366 78 428 147" fill="none" stroke="url(#stemWash)" stroke-width="2.72" opacity="1"/>
 <g transform="translate(266.24 60.07) rotate(71.69) scale(-0.59 0.98)"><use href="#leaf-sage"/></g>
 <g transform="translate(290.12 66.73) rotate(158.72) scale(0.53 0.87)"><use href="#leaf-teal"/></g>
@@ -64,5 +106,43 @@
 <g transform="translate(388.26 112.3) rotate(76.09) scale(-0.37 0.62)"><use href="#leaf-sage"/></g>
 <g transform="translate(403.64 123.86) rotate(171.59) scale(0.36 0.6)"><use href="#leaf-teal"/></g>
 <g transform="translate(428 147) rotate(138.06) scale(0.26 0.46)"><use href="#leaf-sage"/></g>
+<path d="M80.8 34Q66 221 147 331" fill="none" stroke="url(#stemWash)" stroke-width="2.45" opacity="1"/>
+<g transform="translate(78.53 84.85) rotate(-228.71) scale(-0.93 0.79)"><use href="#leaf-sage"/></g>
+<g transform="translate(78.9 111.87) rotate(237.16) scale(0.93 0.78)"><use href="#leaf-teal"/></g>
+<g transform="translate(80.43 137.96) rotate(123.41) scale(-0.83 0.7)"><use href="#leaf-sage"/></g>
+<g transform="translate(83.13 163.1) rotate(209.34) scale(0.75 0.63)"><use href="#leaf-sage"/></g>
+<g transform="translate(86.99 187.32) rotate(135.06) scale(-0.89 0.75)"><use href="#leaf-teal"/></g>
+<g transform="translate(92.02 210.59) rotate(225.27) scale(0.67 0.57)"><use href="#leaf-sage"/></g>
+<g transform="translate(98.22 232.93) rotate(117.92) scale(-0.74 0.62)"><use href="#leaf-sage"/></g>
+<g transform="translate(105.58 254.33) rotate(195.99) scale(0.62 0.52)"><use href="#leaf-teal"/></g>
+<g transform="translate(114.1 274.79) rotate(98.31) scale(-0.7 0.59)"><use href="#leaf-sage"/></g>
+<g transform="translate(123.8 294.32) rotate(182.65) scale(0.5 0.42)"><use href="#leaf-sage"/></g>
+<g transform="translate(147 331) rotate(143.63) scale(0.43 0.42)"><use href="#leaf-sage"/></g>
+<path d="M152.14 46.76Q185 67 175 112" fill="none" stroke="url(#stemWash)" stroke-width="2.79" opacity="1"/>
+<path d="M139.5 45.04Q106 167 192 232" fill="none" stroke="url(#stemWash)" stroke-width="2.88" opacity="1"/>
+<path d="M177.27 49.46Q232 56 306 147" fill="none" stroke="url(#stemWash)" stroke-width="2.25" opacity="1"/>
+<path d="M129.36 43.5Q252 174 218 266" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
+
+<!-- Capullo en (218 266). -->
+<g transform="translate(218 266) rotate(182) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain)" opacity="1"/>
+<path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain-fold)" opacity="0.76"/>
+<path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
+<path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
+</g>
+<path d="M249.15 51.73Q366 100 375 203" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
+
+<!-- Capullo en (375 203). -->
+<g transform="translate(375 203) rotate(158) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain)" opacity="1"/>
+<path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain-fold)" opacity="0.76"/>
+<path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
+<path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
+</g>
+<path d="M91.08 36.29Q125 64 82 142" fill="none" stroke="url(#stemWash)" stroke-width="1.68" opacity="1"/>
+<g transform="translate(99.07 45.04) rotate(103.29) scale(-0.34 0.56)"><use href="#leaf-indigo"/></g>
+<g transform="translate(105.17 60.5) rotate(229) scale(0.28 0.47)"><use href="#leaf-teal"/></g>
+<g transform="translate(105.43 79.79) rotate(-210.42) scale(-0.27 0.45)"><use href="#leaf-plum"/></g>
+<g transform="translate(99.83 102.9) rotate(-128.01) scale(0.2 0.33)"><use href="#leaf-indigo"/></g>
+<g transform="translate(82 142) rotate(-151.13) scale(0.16 0.29)"><use href="#leaf-indigo"/></g>
+<g transform="translate(293 49) rotate(84.34) scale(0.96 1.06)"><use href="#leaf-sage"/></g>
 
 </g></svg>

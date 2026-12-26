@@ -1,28 +1,60 @@
 import { createWind } from "./botanical-wind.js"
+import { preparePlant } from "./plant-canvas.js"
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
 const mobile = window.matchMedia("(pointer: coarse)")
 const device = window.navigator
 const limited = device.connection?.saveData || device.deviceMemory <= 2 || device.hardwareConcurrency <= 2
 
-// Decorations never capture a tap. Test the visible bounds at most once per
-// frame, including for touchmove while the browser is scrolling the page.
 function mount() {
   const visible = new Set()
   const scenes = new Map()
-  const settling = new Map()
+  const plants = new Map()
+  const moving = new Set()
   let blocked = true
-  let previousX
   let frame = 0
+  let pointer
+  let previous
 
-  function stop(plant) {
-    clearTimeout(settling.get(plant))
-    settling.delete(plant)
-    plant.classList.remove("is-breezy")
+  function stop(el) {
+    moving.delete(el)
+    plants.get(el)?.drawing?.dispose()
+    plants.delete(el)
   }
+
+  function requestFrame() {
+    if (!frame) frame = requestAnimationFrame(tick)
+  }
+
+  async function start(el) {
+    const state = {}
+    plants.set(el, state)
+    try {
+      const drawing = await preparePlant(el)
+      if (plants.get(el) !== state) return
+      state.drawing = drawing
+      drawing.mount()
+      if (state.gust) drawing.stir(performance.now() / 1000, ...state.gust)
+      if (state.gust || el.closest(".meadow-bed")) {
+        moving.add(el)
+        requestFrame()
+      }
+    } catch {
+      // The stand-alone SVG is already visible if drawing isn't supported.
+      if (plants.get(el) === state) stop(el)
+    }
+  }
+
   function sync() {
     blocked = motion.matches || document.hidden || Boolean(document.querySelector("dialog[open]"))
-    if (blocked) visible.forEach(stop)
+    if (blocked) {
+      pointer = previous = undefined
+      plants.forEach((_, el) => stop(el))
+    } else {
+      for (const el of visible) {
+        if (!scenes.has(el) && !plants.has(el)) start(el)
+      }
+    }
     for (const [field, wind] of scenes) {
       if (motion.matches) wind.dispose()
       else wind.setActive(!blocked && visible.has(field))
@@ -40,12 +72,11 @@ function mount() {
   })
   for (const host of document.querySelectorAll("[data-floral-scene]")) {
     const field = host.querySelector(".wind-field")
-    const count = host.hasAttribute("data-foliage-only") ? 0 : mobile.matches ? 2 : 3
-    scenes.set(field, createWind(field, host.querySelectorAll("[data-bend]"), count))
+    scenes.set(field, createWind(field, mobile.matches ? 2 : 3))
     observer.observe(field)
   }
-  const plants = "[data-plant]"
-  document.querySelectorAll(plants).forEach(el => observer.observe(el))
+  const selector = "[data-plant]"
+  document.querySelectorAll(selector).forEach(el => observer.observe(el))
   // React can add or remove catalog margins as the customer filters products.
   const grid = document.querySelector(".catalog")
   if (grid) {
@@ -53,7 +84,7 @@ function mount() {
       for (const record of records) {
         for (const node of [...record.removedNodes, ...record.addedNodes]) {
           if (node.nodeType !== 1) continue
-          const items = node.matches(plants) ? [node] : node.querySelectorAll(plants)
+          const items = node.matches(selector) ? [node] : node.querySelectorAll(selector)
           for (const item of items) {
             if (item.isConnected) observer.observe(item)
             else {
@@ -68,33 +99,52 @@ function mount() {
     changed.observe(grid, { childList: true, subtree: true })
   }
 
+  function stir({ x, y, time }, now) {
+    const dt = previous ? time - previous.time : Infinity
+    const dx = dt < 220 ? x - previous.x : 0
+    const direction = Math.abs(dx) > 1 ? Math.sign(dx) : previous?.direction ?? 1
+    previous = { x, time, direction }
+    const strength = .88 + Math.min(.4, Math.abs(dx) / Math.max(dt, 8) * .32)
+    for (const wind of scenes.values()) wind.stir(x, y, direction)
+    for (const [el, state] of plants) {
+      const r = el.getBoundingClientRect()
+      if (x < r.left - 12 || x > r.right + 12 || y < r.top - 12 || y > r.bottom + 12) continue
+      if (state.drawing) {
+        state.drawing.stir(now, direction, strength)
+        moving.add(el)
+      } else state.gust = [direction, strength]
+    }
+  }
+
+  // One clock for the whole page. A stationary, visible plant costs no frames.
+  function tick(ms) {
+    frame = 0
+    if (blocked) return
+    const now = ms / 1000
+    if (pointer) stir(pointer, now)
+    pointer = undefined
+    for (const el of moving) {
+      if (!plants.get(el).drawing.render(now)) moving.delete(el)
+    }
+    if (moving.size) requestFrame()
+  }
   function breeze(event) {
-    if (blocked || frame || event.touches?.length > 1) return
+    if (blocked || event.touches?.length > 1 || event.isPrimary === false) return
     const { clientX: x, clientY: y } = event.touches?.[0] ?? event
-    frame = requestAnimationFrame(() => {
-      frame = 0
-      if (blocked) return
-      const direction = x < previousX ? -1 : 1
-      previousX = x
-      for (const plant of visible) {
-        const wind = scenes.get(plant)
-        if (wind) {
-          wind.stir(x, y, direction)
-          continue
-        }
-        if (plant.classList.contains("is-breezy")) continue
-        const rect = plant.getBoundingClientRect()
-        if (x < rect.left - 10 || x > rect.right + 10 || y < rect.top - 10 || y > rect.bottom + 10) continue
-        plant.style.setProperty("--direction", plant.closest(".right") ? -direction : direction)
-        plant.classList.add("is-breezy")
-        // Both stems have returned to rest by 1.77s, including the delayed sprig.
-        settling.set(plant, setTimeout(() => stop(plant), 1800))
-      }
-    })
+    pointer = { x, y, time: event.timeStamp }
+    requestFrame()
   }
   for (const type of ["pointerdown", "pointermove", "touchmove"]) {
     document.addEventListener(type, breeze, { passive: true })
   }
+  window.addEventListener("resize", () => {
+    for (const [el, state] of plants) {
+      if (!state.drawing) continue
+      state.drawing.resize()
+      moving.add(el)
+    }
+    if (moving.size) requestFrame()
+  })
   new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] })
   document.addEventListener("visibilitychange", sync)
   motion.addEventListener("change", sync)
@@ -103,5 +153,4 @@ function mount() {
 }
 
 if (!limited && window.IntersectionObserver && window.MutationObserver &&
-    window.Element?.prototype.animate &&
-    window.Path2D && motion.addEventListener) mount()
+    window.Element?.prototype.animate && window.Path2D && motion.addEventListener) mount()

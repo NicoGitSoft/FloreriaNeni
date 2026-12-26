@@ -51,9 +51,22 @@
 <path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e9e7cc" stroke-width="1.15" opacity="0.68"/>
 </g>
 
+<radialGradient id="iris" cx=".48" cy=".98" r=".993">
+<stop stop-color="#301045"/><stop offset=".23" stop-color="#71379e" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#c5a7e0" stop-opacity=".47"/><stop offset=".95" stop-color="#f5def1" stop-opacity=".22"/>
+<stop offset="1" stop-color="#c5a7e0" stop-opacity=".52"/></radialGradient>
+<linearGradient id="iris-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#71379e" stop-opacity=".57"/><stop offset=".33" stop-color="#c5a7e0" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#f5def1" stop-opacity=".76"/><stop offset="1" stop-color="#71379e" stop-opacity=".55"/></linearGradient>
+<radialGradient id="iris-pool"><stop stop-color="#71379e" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#c5a7e0" stop-opacity=".24"/><stop offset="1" stop-color="#c5a7e0" stop-opacity="0"/></radialGradient>
 </defs>
 <!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
+<path d="M97 601Q-4 58 141 52" fill="none" stroke="url(#stemWash)" stroke-width="3.6" opacity="1"/>
+<path d="M141 52Q166 52 170 80" fill="none" stroke="url(#stemWash)" stroke-width="2.7" opacity="1"/>
+<path d="M55.55 239.61Q248 145 262 229" fill="none" stroke="url(#stemWash)" stroke-width="2.7" opacity="1"/>
+<path d="M56.76 293.84Q132 196 149 295" fill="none" stroke="url(#stemWash)" stroke-width="2.25" opacity="1"/>
 <path d="M82.41 517.56Q179 418 269 377" fill="none" stroke="url(#stemWash)" stroke-width="2.69" opacity="1"/>
 <g transform="translate(109.33 490.83) rotate(13.74) scale(-0.59 0.97)"><use href="#leaf-sage"/></g>
 <g transform="translate(134.09 468.06) rotate(100.3) scale(0.51 0.85)"><use href="#leaf-teal"/></g>
@@ -62,5 +75,15 @@
 <g transform="translate(207.04 411.65) rotate(-3.39) scale(-0.33 0.54)"><use href="#leaf-teal"/></g>
 <g transform="translate(230.91 396.8) rotate(115.19) scale(0.32 0.52)"><use href="#leaf-sage"/></g>
 <g transform="translate(269 377) rotate(65.51) scale(0.26 0.46)"><use href="#leaf-sage"/></g>
+<g transform="translate(66.44 405.28) rotate(-21) scale(-0.71 1.38)"><use href="#leaf-teal"/></g>
+<g transform="translate(55.94 272.7) rotate(-18) scale(-0.56 1.1)"><use href="#leaf-sage"/></g>
+<path d="M86.63 542.89Q190 517 217 468" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
+
+<!-- Capullo en (217 468). -->
+<g transform="translate(217 468) rotate(33) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#iris)" opacity="1"/>
+<path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#iris-fold)" opacity="0.76"/>
+<path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
+<path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
+</g>
 
 </g></svg>

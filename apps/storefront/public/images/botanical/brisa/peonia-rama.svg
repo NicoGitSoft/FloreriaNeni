@@ -54,6 +54,14 @@
 </defs>
 <!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
+<path d="M193 503Q273 368 217 193" fill="none" stroke="url(#stemWash)" stroke-width="3.6" opacity="1"/>
+<path d="M222.61 438.78Q156 403 57 337" fill="none" stroke="url(#stemWash)" stroke-width="2.45" opacity="1"/>
+<g transform="translate(203.32 428.17) rotate(-93.23) scale(-1.05 0.88)"><use href="#leaf-sage"/></g>
+<g transform="translate(180.34 414.95) rotate(-7.83) scale(0.9 0.76)"><use href="#leaf-teal"/></g>
+<g transform="translate(155.78 400.26) rotate(-101.75) scale(-0.82 0.69)"><use href="#leaf-sage"/></g>
+<g transform="translate(129.64 384.1) rotate(-6.16) scale(0.72 0.61)"><use href="#leaf-sage"/></g>
+<g transform="translate(101.92 366.47) rotate(-117.15) scale(-0.54 0.45)"><use href="#leaf-teal"/></g>
+<g transform="translate(57 337) rotate(-56.31) scale(0.43 0.42)"><use href="#leaf-sage"/></g>
 <path d="M215.12 458.78Q287 329 386 331" fill="none" stroke="url(#stemWash)" stroke-width="2.33" opacity="1"/>
 <g transform="translate(235.78 425.02) rotate(-21.24) scale(-0.42 0.7)"><use href="#leaf-sage"/></g>
 <g transform="translate(255.91 398.3) rotate(88.7) scale(0.43 0.72)"><use href="#leaf-teal"/></g>

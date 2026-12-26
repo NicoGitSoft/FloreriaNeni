@@ -19,15 +19,6 @@
 <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .39 0 0 0 .74" result="grain"/>
 <feComposite in="SourceGraphic" in2="grain" operator="in"/>
 </filter>
-<radialGradient id="plum" cx=".48" cy=".98" r=".993">
-<stop stop-color="#321736"/><stop offset=".23" stop-color="#784164" stop-opacity=".87"/>
-<stop offset=".63" stop-color="#ae709e" stop-opacity=".47"/><stop offset=".95" stop-color="#f0ccdb" stop-opacity=".22"/>
-<stop offset="1" stop-color="#ae709e" stop-opacity=".52"/></radialGradient>
-<linearGradient id="plum-fold" x1="0" y1=".68" x2=".96" y2=".3">
-<stop stop-color="#784164" stop-opacity=".57"/><stop offset=".33" stop-color="#ae709e" stop-opacity=".1"/>
-<stop offset=".6" stop-color="#f0ccdb" stop-opacity=".76"/><stop offset="1" stop-color="#784164" stop-opacity=".55"/></linearGradient>
-<radialGradient id="plum-pool"><stop stop-color="#784164" stop-opacity=".65"/>
-<stop offset=".83" stop-color="#ae709e" stop-opacity=".24"/><stop offset="1" stop-color="#ae709e" stop-opacity="0"/></radialGradient>
 <radialGradient id="rose" cx=".48" cy=".98" r=".993">
 <stop stop-color="#671637"/><stop offset=".23" stop-color="#ae3e69" stop-opacity=".87"/>
 <stop offset=".63" stop-color="#e894ab" stop-opacity=".47"/><stop offset=".95" stop-color="#ffe5da" stop-opacity=".22"/>
@@ -400,17 +391,7 @@
 </defs>
 <!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
-<path d="M230 465Q123 338 182 159" fill="none" stroke="url(#stemWash)" stroke-width="2.7" opacity="1"/>
-
-<!-- Vara de bayas desde (230 465). -->
-<path d="M230 465Q148 310 75 277" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
-<path d="M191.16 397.63Q175.06 388.88 150.91 385.64" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="150.91" cy="385.64" r="6.05" fill="url(#plum)" opacity="1"/><circle cx="150.91" cy="385.64" r="6.05" fill="url(#plum-fold)" opacity="1"/><circle cx="149.91" cy="383.64" r="1.93" fill="#fff7dc" opacity="0.66"/><path d="M172.91 370.33Q175.24 342.91 178.72 332.77" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="178.72" cy="332.77" r="6.37" fill="url(#plum)" opacity="1"/><circle cx="178.72" cy="332.77" r="6.37" fill="url(#plum-fold)" opacity="1"/><circle cx="177.72" cy="330.77" r="2.04" fill="#fff7dc" opacity="0.66"/><path d="M154.91 346.25Q141.53 341.74 121.47 340.07" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="121.47" cy="340.07" r="6.54" fill="url(#plum)" opacity="1"/><circle cx="121.47" cy="340.07" r="6.54" fill="url(#plum-fold)" opacity="1"/><circle cx="120.47" cy="338.07" r="2.09" fill="#fff7dc" opacity="0.66"/><path d="M137.14 325.4Q137.45 303.51 137.91 295.41" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="137.91" cy="295.41" r="7.55" fill="url(#plum)" opacity="1"/><circle cx="137.91" cy="295.41" r="7.55" fill="url(#plum-fold)" opacity="1"/><circle cx="136.91" cy="293.41" r="2.42" fill="#fff7dc" opacity="0.66"/><path d="M119.61 307.78Q109.21 307.25 93.62 307.06" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="93.62" cy="307.06" r="5.66" fill="url(#plum)" opacity="1"/><circle cx="93.62" cy="307.06" r="5.66" fill="url(#plum-fold)" opacity="1"/><circle cx="92.62" cy="305.06" r="1.81" fill="#fff7dc" opacity="0.66"/><path d="M102.32 293.39Q100.89 277.54 98.75 271.68" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="98.75" cy="271.68" r="6.69" fill="url(#plum)" opacity="1"/><circle cx="98.75" cy="271.68" r="6.69" fill="url(#plum-fold)" opacity="1"/><circle cx="97.75" cy="269.68" r="2.14" fill="#fff7dc" opacity="0.66"/><circle cx="75" cy="277" r="4.93" fill="url(#plum)" opacity="1"/><circle cx="75" cy="277" r="4.93" fill="url(#plum-fold)" opacity="1"/><circle cx="74" cy="275" r="1.58" fill="#fff7dc" opacity="0.66"/><circle cx="99.33" cy="368.13" r="1.11" fill="#804369" opacity="0.38"/><circle cx="181.54" cy="329.81" r="1.91" fill="#bd792d" opacity="0.43"/><circle cx="98.81" cy="361.19" r="2.86" fill="#bd792d" opacity="0.28"/><circle cx="77.36" cy="321.87" r="1.77" fill="#bd792d" opacity="0.47"/><circle cx="182.56" cy="333.74" r="1.36" fill="#804369" opacity="0.32"/><circle cx="85.51" cy="278.37" r="2.32" fill="#bd792d" opacity="0.53"/><circle cx="102.54" cy="281.5" r="2.61" fill="#bd792d" opacity="0.63"/><circle cx="170.64" cy="256.92" r="3.04" fill="#bd792d" opacity="0.64"/><circle cx="131.15" cy="268.16" r="2.17" fill="#804369" opacity="0.4"/><circle cx="189.92" cy="347.28" r="2.86" fill="#bd792d" opacity="0.47"/><circle cx="75.11" cy="332.09" r="1.7" fill="#bd792d" opacity="0.67"/><circle cx="107.9" cy="314.27" r="3.17" fill="#bd792d" opacity="0.46"/><circle cx="124.28" cy="306.47" r="2.38" fill="#804369" opacity="0.75"/><circle cx="156.19" cy="288.1" r="3.17" fill="#bd792d" opacity="0.6"/><circle cx="133.25" cy="308.75" r="0.91" fill="#bd792d" opacity="0.78"/><circle cx="182.1" cy="359.99" r="3.26" fill="#bd792d" opacity="0.29"/>
+<circle cx="99.33" cy="368.13" r="1.11" fill="#804369" opacity="0.38"/><circle cx="181.54" cy="329.81" r="1.91" fill="#bd792d" opacity="0.43"/><circle cx="98.81" cy="361.19" r="2.86" fill="#bd792d" opacity="0.28"/><circle cx="77.36" cy="321.87" r="1.77" fill="#bd792d" opacity="0.47"/><circle cx="182.56" cy="333.74" r="1.36" fill="#804369" opacity="0.32"/><circle cx="85.51" cy="278.37" r="2.32" fill="#bd792d" opacity="0.53"/><circle cx="102.54" cy="281.5" r="2.61" fill="#bd792d" opacity="0.63"/><circle cx="170.64" cy="256.92" r="3.04" fill="#bd792d" opacity="0.64"/><circle cx="131.15" cy="268.16" r="2.17" fill="#804369" opacity="0.4"/><circle cx="189.92" cy="347.28" r="2.86" fill="#bd792d" opacity="0.47"/><circle cx="75.11" cy="332.09" r="1.7" fill="#bd792d" opacity="0.67"/><circle cx="107.9" cy="314.27" r="3.17" fill="#bd792d" opacity="0.46"/><circle cx="124.28" cy="306.47" r="2.38" fill="#804369" opacity="0.75"/><circle cx="156.19" cy="288.1" r="3.17" fill="#bd792d" opacity="0.6"/><circle cx="133.25" cy="308.75" r="0.91" fill="#bd792d" opacity="0.78"/><circle cx="182.1" cy="359.99" r="3.26" fill="#bd792d" opacity="0.29"/>
 <!-- Flor: cosmos. Unión con el tallo en (182 159). -->
 <g transform="translate(182 159) rotate(8) scale(1.55 1.55)"><use href="#cosmos-large"/></g>
 

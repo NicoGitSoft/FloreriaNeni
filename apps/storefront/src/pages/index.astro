@@ -72,7 +72,7 @@ import "../styles/v3-refinements.css"
             <img class="hero__photo" src="/images/products/ophelia-1.jpeg" alt="Ramo Ophelia en tonos durazno y rosa, envuelto a mano en papel kraft" width="960" height="1280" fetchpriority="high" />
           </div>
           <span class="hero__photo-note">OPHELIA <span aria-hidden="true">—</span> TALLER NENI</span>
-          <div class="hero__illustration" data-plant="ramillete" aria-hidden="true"><span class="sprig"></span></div>
+          <div class="hero__illustration" data-plant="ramillete" aria-hidden="true"></div>
         </div>
         <div class="hero__bottom-note" aria-hidden="true">DESLIZA PARA DESCUBRIR <span>↓</span></div>
       </section>
@@ -112,13 +112,12 @@ import "../styles/v3-refinements.css"
       <Contact />
 
       <section class="closing-note" aria-labelledby="closing-title">
-        <div class="meadow-bed" data-floral-scene data-foliage-only aria-hidden="true">
-          <div class="wind-field"></div>
-          <img class="meadow-stem" data-bend="3.5" src="/images/botanical/acuarela/sauce.svg" loading="lazy" alt="" />
-          <img class="meadow-stem" data-bend="3.1" src="/images/botanical/acuarela/olivo.svg" loading="lazy" alt="" />
-          <img class="meadow-stem" data-bend="4.1" src="/images/botanical/acuarela/sauce.svg" loading="lazy" alt="" />
-          <img class="meadow-stem" data-bend="3.6" src="/images/botanical/acuarela/olivo.svg" loading="lazy" alt="" />
-          <img class="meadow" src="/images/botanical/acuarela/pradera.svg" alt="" loading="lazy" width="1240" height="305" />
+        <div class="meadow-bed" aria-hidden="true">
+          <span class="meadow-stem" data-plant="sauce"></span>
+          <span class="meadow-stem" data-plant="olivo"></span>
+          <span class="meadow-stem" data-plant="sauce" data-mirror></span>
+          <span class="meadow-stem" data-plant="olivo"></span>
+          <span class="meadow" data-plant="pradera"></span>
         </div>
         <span class="section-kicker">04 / ESE DETALLE ESPECIAL</span>
         <h2 id="closing-title">Para los <em>te quiero,</em> los <em>gracias</em> y los <em>porque sí.</em></h2>
