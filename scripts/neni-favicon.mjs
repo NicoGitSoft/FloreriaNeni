@@ -10,7 +10,8 @@ const seal = readFileSync(join(folder, "images/Logos/Floreria-Neni.svg"), "utf8"
 const flower = seal.match(/^    <g id="ranunculus"[^]*?^    <\/g>/m)?.[0]
 if (!flower) throw new Error("No se encontró el ranúnculo del sello")
 const svg = join(folder, "favicon.svg")
-writeFileSync(svg, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-27 -17 1000 1000" role="img" aria-label="Ranúnculo de Florería Neni">
+writeFileSync(svg, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-115 -100 1170 1170" role="img" aria-label="Ranúnculo de Florería Neni">
+<circle cx="470" cy="485" r="584" fill="#203f32"/>
 ${flower.replace(/^    /gm, "")}
 </svg>
 `)
