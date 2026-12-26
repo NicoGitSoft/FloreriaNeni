@@ -34,20 +34,43 @@ async function readPrint(name) {
 
 const degrees = 180 / Math.PI
 
+// Keep the whole corolla (including the paint beyond a cropped edge) in
+// its own SVG viewport. WebKit can then move it without recomputing every
+// turbulence filter on each bend. All viewports share the print's <defs>.
+function bloomLayer(svg, node, stem) {
+  const { width, height } = svg.viewBox.baseVal
+  const [, , , , x, y] = stem.base
+  // The generator paints around a 100-unit radius with a little overspill.
+  const size = 270 * node.transform.baseVal.getItem(2).matrix.a
+  const left = x - size / 2, top = y - size / 2
+  const layer = svg.cloneNode(false)
+  layer.setAttribute("viewBox", `${left} ${top} ${size} ${size}`)
+  layer.setAttribute("overflow", "visible")
+  Object.assign(layer.style, {
+    position: "absolute", opacity: ".94", willChange: "transform",
+    left: left / width * 100 + "%", top: top / height * 100 + "%",
+    width: size / width * 100 + "%", height: size / height * 100 + "%",
+  })
+  layer.append(node)
+  svg.parentNode.append(layer)
+  return () => {
+    const dx = (stem.curve[4] - x) / size * 100
+    const dy = (stem.curve[5] - y) / size * 100
+    layer.style.transform = `translate3d(${dx}%, ${dy}%, 0)`
+  }
+}
+
 function bind(svg, plant) {
   const stems = [...svg.querySelectorAll("[data-stem]")].map(path => ({
     path, stem: plant.stems[path.dataset.stem],
   }))
   const pieces = [...svg.querySelectorAll("[data-piece]")].map(node => ({
-    node, piece: plant.pieces[node.dataset.piece],
+    position: node.transform.baseVal.getItem(0),
+    rotation: node.transform.baseVal.getItem(1),
+    piece: plant.pieces[node.dataset.piece],
   }))
-  const flowers = [...svg.querySelectorAll("[data-bloom]")].map(node => {
-    // Let the browser reuse each complex petal wash between translations.
-    // The flower stays a complete SVG, clipped only by the meadow viewport.
-    node.style.willChange = "transform"
-    const shape = node.getAttribute("transform").replace(/^translate\([^)]+\) /, "")
-    return { node, stem: plant.stems[node.dataset.bloom], shape }
-  })
+  const flowers = [...svg.querySelectorAll("[data-bloom]")].map(node =>
+    bloomLayer(svg, node, plant.stems[node.dataset.bloom]))
   if (stems.length !== plant.stems.length || pieces.length !== plant.pieces.length ||
       flowers.length !== plant.stems.filter(stem => stem.bloom).length) throw new Error("SVG desactualizado")
 
@@ -56,14 +79,11 @@ function bind(svg, plant) {
       const [x, y, cx, cy, ex, ey] = stem.curve
       path.setAttribute("d", `M${x} ${y}Q${cx} ${cy} ${ex} ${ey}`)
     }
-    for (const { node, piece } of pieces) {
-      const { px, py, rotation, sx, sy } = piece
-      node.setAttribute("transform", `translate(${px} ${py}) rotate(${rotation * degrees}) scale(${sx} ${sy})`)
+    for (const { position, rotation, piece } of pieces) {
+      position.setTranslate(piece.px, piece.py)
+      rotation.setRotate(piece.rotation * degrees, 0, 0)
     }
-    for (const { node, stem, shape } of flowers) {
-      const [, , , , x, y] = stem.curve
-      node.setAttribute("transform", `translate(${x} ${y}) ${shape}`)
-    }
+    for (const move of flowers) move()
   }
 }
 
@@ -75,10 +95,10 @@ export async function preparePlant(el) {
   if (!prints.has(name)) prints.set(name, readPrint(name))
   const svg = document.importNode(await prints.get(name), true)
   const plant = createBranches(models[name], tiles)
-  const draw = bind(svg, plant)
   const host = document.createElement("span")
   host.className = "wind-branches"
   host.attachShadow({ mode: "open" }).append(svg)
+  const draw = bind(svg, plant)
   const mirrored = el.closest(".right") || el.hasAttribute("data-mirror")
   const meadow = el.closest(".meadow-bed")
   const gusts = []

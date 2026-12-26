@@ -16,6 +16,8 @@
   inset: 0;
   display: block;
 }
+/* Clip the full blossoms at the stationary frame, never at their moving edge. */
+[data-plant="pradera"] .wind-branches { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   [data-plant].wind-live { background-image: var(--print); }
   .wind-branches { display: none; }
