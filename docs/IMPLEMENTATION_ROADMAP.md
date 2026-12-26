@@ -83,7 +83,8 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 
 - [x] Galería automática por ramo, con navegación por mitades de la foto, flechas del teclado y miniaturas. El color sigue a la foto activa.
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
-- [x] Brisa en las 18 acuarelas al entrar por arriba y por abajo. Hojas, pétalos y destellos desde la portada hasta el pie. En la pradera se suma al movimiento ambiental y cada corola acompaña al tallo.
+- [x] Papel continuo de acuarela y nomeolvides en el catálogo. Polen dorado y plateado con pulsos independientes y hojas detrás de los contenidos. Ver [auditoría del herbario](AUDITORIA_ACUARELAS.md).
+- [x] Brisa en las 19 acuarelas al entrar por arriba y por abajo. Hojas, pétalos y destellos desde la portada hasta el pie. En la pradera se suma al movimiento ambiental y cada corola acompaña al tallo.
 - [x] Corolas más redondas con centros de manchas translúcidas.
 - [x] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
