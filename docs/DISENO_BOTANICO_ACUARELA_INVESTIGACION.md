@@ -26,16 +26,26 @@ Actualizar el identificador de caché en las páginas Astro y en el herbario.
 El [herbario](../apps/storefront/public/images/botanical/acuarela/coleccion.html)
 reúne 15 láminas. Para cambiar una flor, editar `scripts/neni-watercolors.mjs`
 y ejecutar `node scripts/neni-watercolors.mjs`. El generador también actualiza
-las capas de follaje y sus puntos de giro en `brisa/plantas.css`. En la
+las láminas estáticas y sus proporciones en `brisa/plantas.css`, las curvas y
+uniones en `brisa/ramas.json` y las muestras de acuarela en `brisa/pigmentos.svg`.
+La tienda dibuja los tallos sobre un lienzo transparente detrás de las corolas.
+La ilustración completa se conserva si el dispositivo no puede animarla. En la
 [auditoría de las acuarelas](AUDITORIA_ACUARELAS.md) están las líneas de XML
 que cambiaron y la campánula lista para reutilizar.
 
 En pantallas de hasta 760 px las ramas laterales dejan paso a ilustraciones
-entre grupos de cuatro ramos. En el cierre se mueven únicamente las puntas del
-follaje mediante inclinaciones desde la base. Comprobar la respuesta al ratón y al tacto, el movimiento
+entre grupos de cuatro ramos. Al final de la página, la brisa recorre las ramas
+de toda la pradera y los cuatro tallos posteriores sin levantar las corolas
+recortadas. Comprobar la respuesta al ratón y al tacto, el movimiento
 reducido y las ilustraciones al buscar y ordenar. Ejecutar
 `pnpm neni:test:frontend-v3` para revisar los vínculos, las miniaturas, las
 referencias internas del SVG y los tamaños del ICO.
+
+## Movimiento de las ramas
+
+Se tomaron dos ideas de *GPU Gems 3*. El [capítulo 6](https://developer.nvidia.com/gpugems/gpugems3/part-i-geometry/chapter-6-gpu-generated-procedural-wind-animations-trees) relaciona la respuesta de las ramas con su estructura y rigidez. El [capítulo 16](https://developer.nvidia.com/gpugems/gpugems3/part-iii-rendering/chapter-16-vegetation-procedural-animation-and-shading-crysis) separa la flexión de la planta del movimiento de detalle de las hojas.
+
+La [implementación para Neni](../apps/storefront/public/js/branch-motion.js) es una aproximación bidimensional. Una onda atraviesa la ilustración en la dirección del gesto. La longitud, el ancho y la orientación de cada tramo modulan su respuesta. Un breve retroceso amortiguado evita que el follaje se detenga de golpe. Las ramas secundarias siguen la curva de su rama madre. El cierre comparte un reloj y una posición horizontal común, incluso cuando una planta aparece reflejada.
 
 ## Dirección recomendada para Neni
 

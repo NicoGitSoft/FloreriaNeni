@@ -35,17 +35,26 @@ Los tallos de las líneas 280 y 301 terminaban en `160 603` y `74 139`. Ambas ca
 | Campánulas | Tres cálices llegan a sus respectivos tallos curvos. Un capullo sustituye a la rama de bayas. |
 | Malvas | Tres flores de cinco pétalos y un capullo del mismo tono. |
 | Anémona, cosmos y bruma | Las bayas parten de la base como varas independientes. En Bruma se comprueba la unión de las 34 florecillas. |
-| Peonía | El follaje lateral gira desde su unión. La corola permanece anclada. |
+| Peonía | Los dos brazos tienen hojas finas y se flexionan desde su unión. La corola permanece anclada. |
 | Sauce y olivo | Las hojas nacen de puntos de la curva. La base de ambas ramas está en `90 308`. |
-| Ramillete, esquina y guirnalda | Arreglos mixtos de tallos individuales. Las flores se dibujan delante del follaje móvil. |
-| Pradera | Once flores fijas. Cuatro tallos independientes se mueven detrás del borde en la portada. |
+| Ramillete y esquina | Arreglos mixtos de tallos individuales. Las flores se dibujan delante del follaje móvil. |
+| Guirnalda de durazno y jazmín | Los dos brazos tienen las mismas 13 hojas finas. La simetría de media vuelta respecto a `425 114` mantiene la curva en S. Las ramas de bayas conservan sus colores. |
+| Pradera | Once flores fijas. El gesto recorre los 99 tramos de la lámina y los cuatro tallos adicionales del cierre, incluso si comienza en un extremo. |
+
+### Cómo se revisó cada planta
+
+En la peonía, las malvas, la bruma, el jazmín, la enredadera y la clemátide se mezclaban hojas muy anchas y muy finas en una misma planta. Se unificó la proporción dentro de cada familia de ramas con pequeñas variaciones entre hojas. Los arreglos conservan la diversidad entre plantas independientes.
+
+Las [pruebas de la tienda](../scripts/neni-v3-smoke.test.mjs) recorren cada rama hasta la raíz. Comprueban el tipo de flor indicado en los comentarios XML y la dispersión de la proporción de las hojas por raíz. Para contrastar el dibujo con el movimiento cuentan los trazos de tallo en los SVG y simulan 91 instantes de una ráfaga. En las 15 láminas se comprueban la flexión de 266 tramos y las uniones de 547 hojas, capullos, bayas y florecillas.
+
+En el cierre se compara el movimiento ambiental con el mismo instante al añadir una ráfaga, hacia la derecha y hacia la izquierda. Así se detecta si una rama se mueve sola pero ignora al visitante. Las corolas grandes quedan fijas incluso en el límite inferior. La curva del tallo se flexiona entre el nacimiento y la flor. Las hojas siguen la tangente y ceden un poco más al pasar el aire.
 
 ## Edición y comprobaciones
 
 1. Editar [neni-watercolors.mjs](../scripts/neni-watercolors.mjs). `stem` dibuja una curva cuadrática y registra su extremo. `at(t)` da la posición y la tangente sobre la curva. `blossom` comprueba la unión y la documenta en XML. Las motas de pigmento son salpicaduras intencionadas.
-2. Ejecutar `node scripts/neni-watercolors.mjs` y `pnpm neni:test:frontend-v3`. El generador vuelve a escribir los SVG y `plantas.css`. Conservar cualquier cambio manual en el generador.
+2. Ejecutar `node scripts/neni-watercolors.mjs` y `pnpm neni:test:frontend-v3`. El generador vuelve a escribir los SVG completos, sus capas, `plantas.css`, `pigmentos.svg` y `ramas.json`. Conservar cualquier cambio manual en el generador.
 3. Abrir `/images/botanical/acuarela/coleccion.html` en la tienda. Probar las 15 miniaturas. El enlace abre el SVG completo estático. La interacción vive en la página y el SVG puede reutilizarse sin JavaScript.
-4. Probar el desplazamiento vertical con un dedo y el zoom con dos. La brisa usa eventos pasivos. El gesto mueve las ramas cercanas durante menos de dos segundos. Los pétalos se pintan al primer gesto y se reutilizan, hasta dos por sección con puntero grueso y tres con puntero fino. La pradera se detiene fuera de vista. Abrir una ficha o cambiar de pestaña suspende la animación ambiental.
+4. Probar el desplazamiento vertical con un dedo y el zoom con dos. La brisa usa eventos pasivos. El gesto recorre la composición durante unos tres segundos. Para ver el cambio de dirección, esperar a que la primera onda se disipe y volver a pasar el dedo en sentido contrario. Los pétalos se pintan al primer gesto y se reutilizan, hasta dos por sección con puntero grueso y tres con puntero fino. La pradera conserva una brisa suave cuando está visible y se detiene fuera de vista. Abrir una ficha o cambiar de pestaña suspende la animación ambiental.
 5. Comprobar la versión estática con movimiento reducido. También se usa cuando faltan las API necesarias, cuando el navegador informa ahorro de datos o cuando informa como máximo dos núcleos lógicos o 2 GB de memoria. Estas señales son orientativas. La animación se ejecuta en el navegador y no genera peticiones periódicas a Medusa.
 
 Para cambiar el disco verde del favicon, editar [neni-favicon.mjs](../scripts/neni-favicon.mjs) y ejecutar `node scripts/neni-favicon.mjs` con Inkscape e ImageMagick. El ranúnculo procede del sello y el ICO incluye siete tamaños de 16 a 256 px.

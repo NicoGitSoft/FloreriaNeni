@@ -83,24 +83,38 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 
 - [x] Galería automática por ramo, con navegación por mitades de la foto, flechas del teclado y miniaturas. El color sigue a la foto activa.
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
-- [x] Brisa en dos ramas de portada, pétalos y cuatro tallos de sauce y olivo detrás de la pradera. Las flores de ambas composiciones quedan ancladas.
+- [x] Brisa en todas las ramas de las 15 acuarelas y pétalos al pasar el cursor o el dedo. En la pradera se suma al movimiento ambiental y mantiene ancladas las corolas.
 - [x] Corolas más redondas con centros de manchas translúcidas.
 - [x] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
 
 #### Cómo revisar la tienda en Cloud
 
-1. Pasar el cursor o el dedo sobre el ramillete. Las dos ramas se mecen y se detienen solas. Repetir en el catálogo. Al abrir una ficha debe detenerse la brisa.
+1. Pasar el cursor o el dedo sobre el ramillete. Las ramas ceden por turnos al viento y vuelven al reposo. Repetir en el catálogo. Al abrir una ficha debe detenerse la brisa.
 2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. Tocar la mitad izquierda para retroceder o la derecha para avanzar. Elegir una miniatura detiene el carrusel. Volver a tocar la miniatura activa lo reanuda.
 3. Con movimiento reducido, comprobar que la galería empieza en pausa y la portada se ve sin pétalos en movimiento.
 4. Al final del catálogo, abrir «El herbario de Neni» y volver a los ramos. En móvil, comprobar que hay una ilustración cada cuatro ramos.
-5. En el cierre, mirar las puntas de las ramas y verificar que la base de las flores permanece fija. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
+5. En el cierre, recorrer el borde en ambos sentidos. Comprobar que el gesto llega a todas las plantas, que las flores se mantienen ancladas y que luego vuelve la brisa suave. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
 
 La prueba de la ficha se hizo en WebKit y Chromium con pantallas emuladas de 320 × 568, 393 × 750, 740 × 360 y 390 × 844. La altura se mantuvo estable al alternar fotos y Medusa respondió HTTP 200 al agregar al carrito de desarrollo. Sin pago.
 
 #### Auditoría del movimiento
 
-Con las cuatro ramas nuevas se verificó en WebKit a 390 y 1366 px que la pradera permanece fija mientras el follaje se mueve. La pradera usa un SVG de 116 334 bytes y las ramas reutilizan dos SVG que suman 12 282 bytes, antes de compresión. La escena del cierre no crea lienzos para pétalos.
+En la [auditoría de las 15 láminas](AUDITORIA_ACUARELAS.md) se comprobó la respuesta al ratón en Chromium y a eventos táctiles simulados en WebKit. Se verificaron las cinco capas de follaje en el cierre y la pausa al abrir la ficha. Falta comprobar dispositivos físicos.
+
+Muestra del commit `427eae1` con Chromium en Cloud a 1366 × 832. Se midieron ventanas de 2,6 segundos con la vista estabilizada. La segunda columna cuenta redibujos por lienzo de ramas, la tercera mide la variación de `Performance.getMetrics().TaskDuration` por segundo para la página completa. No se observaron solicitudes de red en esas ventanas.
+
+| Vista | Redibujos/s por lienzo | Hilo principal (ms/s) |
+| --- | ---: | ---: |
+| Portada en reposo | 0 | 9 |
+| Portada con gesto | 60 | 163 |
+| Pradera con brisa ambiental | 20 | 175 |
+| Pradera con gesto | 30 | 246 |
+| Movimiento reducido | 0 | 11 |
+
+La cadencia observada depende del dispositivo. Las cifras no incluyen el trabajo de la GPU ni miden consumo de batería.
+
+#### Referencia histórica
 
 Las mediciones de la tabla corresponden a la versión anterior con la pradera fija sin tallos móviles. En esa revisión se probó la portada y el cierre con WebKit y Chromium en 390 × 844, 820 × 1180 y 1366 × 768. En cada ancho se verificaron los 17 productos, la pausa, el movimiento reducido, la ausencia de desplazamiento horizontal y el borde inferior fijo.
 
