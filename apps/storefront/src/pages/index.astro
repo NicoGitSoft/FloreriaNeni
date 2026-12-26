@@ -52,16 +52,18 @@ import "../styles/v3-refinements.css"
       <div class="header-cart-slot" id="cart-header-slot" aria-live="polite"></div>
     </header>
 
+    <div class="wind-field" data-floral-scene aria-hidden="true"></div>
     <main id="contenido">
-      <section class="hero" aria-labelledby="hero-title" data-floral-scene>
-        <div class="hero__wind wind-field" aria-hidden="true"></div>
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero__wash" aria-hidden="true"></div>
         <span class="hero-jasmine" data-plant="jazmin" aria-hidden="true"></span>
+        <span class="hero-wisteria" data-plant="glicina" aria-hidden="true"></span>
         <div class="hero__copy">
           <div class="hero__eyebrow"><span class="eyebrow-rule"></span> UN PEQUEÑO TALLER, MUCHOS MOTIVOS PARA FLORECER</div>
           <h1 id="hero-title">Hay flores que <em>dicen todo.</em></h1>
           <p>Ramos que abrazan, colores que recuerdan y pequeños gestos que se quedan. Flores pensadas para cada historia, hechas a mano y con mucho amor.</p>
           <div class="hero__actions">
+            <span class="hero-poppies" data-plant="amapolas" aria-hidden="true"></span>
             <a class="hero__action" href="#flores">Explorar la colección <span aria-hidden="true" class="link-arrow"></span></a>
             <a class="hero__secondary" href="#neni">Conoce nuestro taller <span aria-hidden="true" class="link-arrow"></span></a>
           </div>
@@ -77,29 +79,33 @@ import "../styles/v3-refinements.css"
         <div class="hero__bottom-note" aria-hidden="true">DESLIZA PARA DESCUBRIR <span>↓</span></div>
       </section>
 
-      <div class="manifesto-strip" aria-label="Nuestra filosofía"><span>Flor a flor</span><i aria-hidden="true">✳</i><span>sin prisa</span><i aria-hidden="true">✳</i><span>con intención</span></div>
+      <div class="manifesto-strip" aria-label="Nuestra filosofía">
+        <span data-plant="azahar" aria-hidden="true"></span>
+        <span>Flor a flor</span><i aria-hidden="true"></i><span>sin prisa</span><i aria-hidden="true"></i><span>con intención</span>
+        <span data-plant="azahar" data-mirror aria-hidden="true"></span>
+      </div>
 
-      <section class="catalog" id="flores" aria-labelledby="catalog-title" data-floral-scene>
-        <div class="wind-field" aria-hidden="true"></div>
+      <section class="catalog" id="flores" aria-labelledby="catalog-title">
         <span class="catalog-spray" data-plant="esquina" aria-hidden="true"></span>
         <header class="section-heading">
           <div class="section-heading__inner">
             <div><span class="section-kicker">01 / NUESTRA COLECCIÓN</span><h2 id="catalog-title">Pequeñas <em>maravillas</em> de temporada.</h2></div>
             <p>Flores elegidas una a una, con su propia personalidad. Elige la que hable por ti.</p>
           </div>
-          <div class="watercolor-divider" aria-hidden="true"></div>
+          <div class="watercolor-divider" aria-hidden="true"><span data-plant="azahar"></span></div>
         </header>
         <Storefront client:load />
       </section>
 
-      <section class="story-block" id="neni" aria-labelledby="story-title" data-floral-scene>
-        <div class="wind-field" aria-hidden="true"></div>
+      <section class="story-block" id="neni" aria-labelledby="story-title">
         <div class="story-block__visual">
           <span class="story-peony" data-plant="peonia" aria-hidden="true"></span>
           <img src="/images/products/rosas-rosadas-eucalipto-5u.jpeg" loading="lazy" width="720" height="920" alt="Composición de rosas y eucalipto del taller Neni" />
+          <span class="story-branch" data-plant="bruma" aria-hidden="true"></span>
           <span class="story-block__image-caption">DE NUESTRO TALLER, CON AMOR</span>
         </div>
         <div class="story-block__text">
+          <span class="story-garland" data-plant="azahar" aria-hidden="true"></span>
           <span class="section-kicker">02 / DETRÁS DE CADA RAMO</span>
           <h2 id="story-title">No son solo flores. <em>Es lo que quieres decir.</em></h2>
           <p>En Neni creemos en la belleza de los detalles. Cada tallo, cada textura y cada color tiene un lugar en la historia que quieres contar.</p>
@@ -112,6 +118,10 @@ import "../styles/v3-refinements.css"
       <Contact />
 
       <section class="closing-note" aria-labelledby="closing-title">
+        <div class="closing-garden" aria-hidden="true">
+          <span data-plant="glicina" data-mirror></span>
+          <span data-plant="jazmin" data-mirror></span>
+        </div>
         <div class="meadow-bed" aria-hidden="true">
           <span class="meadow-stem" data-plant="sauce"></span>
           <span class="meadow-stem" data-plant="olivo"></span>
@@ -126,6 +136,10 @@ import "../styles/v3-refinements.css"
     </main>
 
     <footer class="footer">
+      <div class="footer-garden" aria-hidden="true">
+        <span data-plant="enredadera"></span>
+        <span data-plant="clematide" data-mirror></span>
+      </div>
       <div class="footer__inner">
         <a class="footer__seal" href="#inicio" aria-label="Florería Neni, volver al inicio">
           <img src="/images/Logos/Floreria-Neni.svg?v=corola2" alt="Florería Neni" width="182" height="182" loading="lazy" />

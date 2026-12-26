@@ -29,13 +29,13 @@ function productPhotos(product: MedusaProduct) {
 }
 
 const herbarium = "/images/botanical/acuarela/"
-const dividers = ["anemona", "guirnalda", "malvas", "cosmos"]
+const dividers = ["azahar", "malvas", "guirnalda", "amapolas", "jazmin", "cosmos", "glicina", "ramillete"]
 
 function CatalogMargins({ count }: { count: number }) {
   // Reserve the gutters for artwork. Short search results need fewer sprigs.
-  const left = ["clematide", "anemona", "enredadera", "cosmos", "campanulas", "peonia"]
-  const right = ["enredadera", "malvas", "bruma", "clematide", "jazmin", "enredadera"]
-  const plants = Math.ceil(count / 3)
+  const left = ["clematide", "amapolas", "enredadera", "cosmos", "campanulas", "bruma", "clematide", "peonia", "sauce"]
+  const right = ["enredadera", "malvas", "bruma", "clematide", "jazmin", "enredadera", "olivo", "amapolas", "campanulas"]
+  const plants = Math.ceil(count / 2)
   return <>{[left, right].map((side, i) =>
     <div className={"botanic-rail " + (i ? "right" : "left")} key={i} aria-hidden="true">
       {side.slice(0, plants).map((name, j) =>
@@ -207,9 +207,9 @@ export default function ProductGrid() {
                   </div>
                 </div>
               </article>
-              {(index + 1) % 4 === 0 && index + 1 < visible.length && (
+              {(index + 1) % 2 === 0 && index + 1 < visible.length && (
                 <div className="petal-break" aria-hidden="true">
-                  <span data-plant={dividers[Math.floor(index / 4) % dividers.length]} />
+                  <span data-plant={dividers[Math.floor(index / 2) % dividers.length]} />
                 </div>
               )}
             </Fragment>
@@ -217,7 +217,11 @@ export default function ProductGrid() {
         })}
         {!query && (
           <a href={herbarium + "coleccion.html"} className="herbarium-link">
-            <span data-plant="anemona" aria-hidden="true" />
+            <span className="herbarium-bouquet" aria-hidden="true">
+              <span data-plant="malvas" />
+              <span data-plant="anemona" />
+              <span data-plant="amapolas" />
+            </span>
             <span>El herbario de Neni</span>
             <small>Explorar las acuarelas <span className="link-arrow" aria-hidden="true" /></small>
           </a>

@@ -14,6 +14,7 @@ const topics = [
 ---
 <section class="workshop" id="contacto" aria-labelledby="contact-title">
   <div class="inquiries">
+    <span class="contact-blossom" data-plant="ramillete" aria-hidden="true"></span>
     <div>
       <span class="section-kicker">03 / CONTÁCTANOS</span>
       <h2 id="contact-title">¿Qué te gustaría <em>decir con flores?</em></h2>
@@ -44,6 +45,7 @@ const topics = [
     <a href={"mailto:" + workshopEmail + "?subject=Colaboración%20de%20ornamentación"}>{workshopEmail}</a>.
   </aside>
   <div class="journal">
+    <span data-plant="azahar" aria-hidden="true"></span>
     <h3 id="photos-title">Del taller</h3>
     <a href={instagram} target="_blank" rel="noreferrer">
       <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -107,13 +109,26 @@ const topics = [
 </script>
 
 <style>
+  .inquiries, .journal { position: relative; }
+  .contact-blossom {
+    position: absolute; right: -5.6vw; top: clamp(-95px,-6.6vw,-45px);
+    width: clamp(122px, 15vw, 232px); transform: rotate(180deg);
+  }
+  .journal [data-plant] {
+    position: absolute; width: min(17vw, 205px); left: 50%; top: 50%;
+    transform: translate(-50%,-50%);
+  }
+  @media (max-width: 760px) {
+    .contact-blossom { top: -50px; width: min(32vw, 119px); }
+    .journal [data-plant] { display: none; }
+  }
   .workshop { color: var(--neni-green); padding: clamp(3rem,7vw,7rem) 6vw 2rem; max-width: var(--page-width); margin: auto; }
   .inquiries { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 8%; align-items: center; }
   h2 { margin: 1rem 0; font: 500 clamp(3rem,5vw,5.6rem)/.97 var(--neni-serif); letter-spacing: -.045em; }
   em { color: var(--neni-wine); display: block; }
   p { max-width: 43ch; line-height: 1.7; color: var(--neni-muted); }
   a:not(.hero__action) { display: inline-flex; gap: .5rem; align-items: center; color: var(--neni-wine); min-height: 44px; text-decoration: underline; text-underline-offset: .32em; text-decoration-color: #85473d66; }
-  .inquiries > div:first-child a { display: flex; width: fit-content; }
+  .inquiries > div:first-of-type a { display: flex; width: fit-content; }
   .letter { background: #fffbf3b0; padding: clamp(1.3rem,3.5vw,3rem); border-radius: 4px 52px; }
   label { font: 600 .86rem var(--neni-sans); }
   select, textarea { display: block; width: 100%; min-height: 48px; padding: .6rem .1rem; margin: .3rem 0 1.25rem; border: 0; border-bottom: 1px solid #85473d55; border-radius: 0; background: transparent; font: 400 1rem/1.6 var(--neni-sans); resize: vertical; color: inherit; }

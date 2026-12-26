@@ -249,7 +249,7 @@ test("a gesture reaches every meadow stem in addition to the ambient wind", () =
 })
 
 function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, saveData = false } = {}) {
-  const calls = { animations: [], pixels: 0 }
+  const calls = { animations: [], pixels: 0, motes: 0, gusts: [] }
   const stops = () => ({ addColorStop() {} })
   const ctx = {
     translate() {}, clip() {}, fill() {}, stroke() {}, fillRect() {},
@@ -270,15 +270,20 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
   }
   const field = {
     getBoundingClientRect: () => ({ left: 0, right: 1000, top: 0, bottom: 720 }),
-    append(canvas) { calls.pixels += canvas.width * canvas.height },
-    replaceChildren() { calls.pixels = 0 },
+    append(node) {
+      if (node.className) calls.motes++
+      else calls.pixels += node.width * node.height
+    },
+    replaceChildren() { calls.pixels = calls.motes = 0 },
   }
-  const host = { querySelector() { return field } }
   const motion = { matches: reduced, addEventListener(name, cb) { calls.motion = cb } }
   const document = {
     hidden: false,
-    querySelector(selector) { return selector === "dialog[open]" && calls.dialog ? {} : null },
-    querySelectorAll(selector) { return selector === "[data-plant]" ? [plant] : meadow ? [] : [host] },
+    querySelector(selector) {
+      if (selector === "[data-floral-scene]" && !meadow) return field
+      return selector === "dialog[open]" && calls.dialog ? {} : null
+    },
+    querySelectorAll(selector) { return selector === "[data-plant]" ? [plant] : [] },
     createElement() { return { style: {}, getContext() { return ctx }, animate } },
     addEventListener(name, cb) { calls[name] = cb },
   }
@@ -291,7 +296,8 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
       constructor(cb) { calls.intersection = cb }
       observe(target) { calls.intersection([{ target, isIntersecting: true }]) }
     },
-    addEventListener() {},
+    scrollY: 0, innerHeight: 720, innerWidth: 1000,
+    addEventListener(name, cb) { calls[name] = cb },
   }
   runInNewContext(wind, {
     document, window, ...window,
@@ -301,7 +307,7 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
       return {
         mount() { calls.mounted = true }, dispose() { calls.mounted = false },
         render() { calls.frames++; return meadow },
-        stir(now, direction) { calls.direction = direction },
+        stir(now, direction) { calls.direction = direction; calls.gusts.push(direction) },
       }
     },
   }, { timeout: 2000 })
@@ -311,14 +317,16 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     calls.raf = undefined
     fn(100)
   }
-  return { calls, document, motion, field, plant }
+  return { calls, document, motion, window, plant }
 }
 
 const gesture = { clientX: 80, clientY: 60, timeStamp: 40 }
 
 test("a gesture reuses at most two touch petals or three mouse petals", () => {
   for (const touch of [true, false]) {
-    const { calls, field } = bootWind({ touch })
+    const { calls, document } = bootWind({ touch })
+    const ambient = touch ? 14 : 25
+    assert.equal(calls.motes, ambient)
     const count = touch ? 2 : 3
     assert.equal(calls.pixels, 0)
     calls.pointermove({ clientX: 400, clientY: 800 })
@@ -328,20 +336,58 @@ test("a gesture reuses at most two touch petals or three mouse petals", () => {
     calls.pointermove(gesture)
     calls.tick()
     assert.equal(calls.pixels, 112 * 112 * count)
-    assert.equal(calls.animations.length, count)
-    calls.intersection([{ target: field, isIntersecting: false }])
+    assert.equal(calls.animations.length, ambient + count)
+    document.hidden = true
+    calls.visibilitychange()
     assert.ok(calls.animations.every(anim => anim.playState === "idle"))
-    calls.intersection([{ target: field, isIntersecting: true }])
+    document.hidden = false
+    calls.visibilitychange()
     calls.pointermove(gesture)
     calls.tick()
-    assert.equal(calls.animations.length, count * 2)
+    assert.equal(calls.animations.length, (count + ambient) * 2)
+    assert.equal(calls.motes, ambient)
     assert.equal(calls.pixels, 112 * 112 * count)
   }
+})
+
+test("entering from either edge stirs once and scrolling reuses the same ornaments", async () => {
+  const { calls, window, plant } = bootWind()
+  const enter = async () => {
+    calls.intersection([{ target: plant, isIntersecting: true }])
+    await setImmediate()
+  }
+  const scroll = y => { window.scrollY = y; calls.scroll() }
+  await setImmediate()
+  assert.deepEqual(calls.gusts, [1])
+  calls.tick()
+  scroll(360)
+  await enter()
+  assert.equal(calls.raf, undefined)
+  assert.deepEqual(calls.gusts, [1])
+  assert.equal(calls.animations.length, 25)
+  calls.intersection([{ target: plant, isIntersecting: false }])
+  calls.animations[3].playState = "finished"
+  scroll(700)
+  await enter()
+  assert.equal(calls.motes, 25)
+  assert.equal(calls.animations.length, 26)
+  calls.intersection([{ target: plant, isIntersecting: false }])
+  scroll(10)
+  await enter()
+  assert.deepEqual(calls.gusts, [1, 1, -1])
+  calls.dialog = true
+  calls.change()
+  calls.dialog = false
+  calls.change()
+  await setImmediate()
+  assert.deepEqual(calls.gusts, [1, 1, -1])
 })
 
 test("mouse and touch stir nearby leaves and the clock stops after settling", async () => {
   const { calls } = bootWind()
   await setImmediate()
+  calls.tick() // Let the entry gust settle before testing a new gesture.
+  calls.frames = 0
   calls.pointermove({ clientX: 612, clientY: 55, timeStamp: 10 })
   calls.tick()
   assert.equal(calls.frames, 0)
@@ -368,7 +414,8 @@ test("the meadow moves by itself only when visible, without petals", async () =>
   // Input is well outside this sprig but inside the shared bed.
   calls.pointermove({ clientX: 710, clientY: 64, timeStamp: 30 })
   calls.tick()
-  assert.equal(calls.direction, 1)
+  // On the right, the first move blows towards the left.
+  assert.deepEqual(calls.gusts, [1, -1])
   calls.intersection([{ target: plant, isIntersecting: false }])
   calls.tick()
   assert.equal(calls.raf, undefined)
@@ -395,6 +442,7 @@ test("low resource or data saver mode keeps the drawings static", () => {
 
 test("reduced motion avoids canvases and releases existing animations", async () => {
   const { calls, motion } = bootWind({ reduced: true })
+  assert.equal(calls.motes, 0)
   calls.pointerdown(gesture)
   assert.equal(calls.pixels, 0)
   motion.matches = false
@@ -405,6 +453,7 @@ test("reduced motion avoids canvases and releases existing animations", async ()
   assert.ok(calls.pixels > 0)
   motion.matches = true
   calls.motion()
+  assert.equal(calls.motes, 0)
   assert.equal(calls.pixels, 0)
   assert.equal(calls.mounted, false)
   assert.ok(calls.animations.every(anim => anim.playState === "idle"))

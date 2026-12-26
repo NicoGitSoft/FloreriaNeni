@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 100">
+  <title>Polen dorado y reflejos de luz</title>
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fffaf1"/>
+      <stop offset=".33" stop-color="#ffe8a1" stop-opacity=".53"/>
+      <stop offset="1" stop-color="#f7b04d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2=".9">
+      <stop stop-color="#c48335"/>
+      <stop offset=".42" stop-color="#edb25c"/>
+      <stop offset=".5" stop-color="#fffbe2"/>
+      <stop offset=".72" stop-color="#cc842f"/>
+      <stop offset="1" stop-color="#ffeaab"/>
+    </linearGradient>
+    <g id="luz">
+      <circle r="30" fill="url(#halo)"/>
+      <path fill="url(#oro)" d="M0-24Q1-2 16 0Q1 1 0 24Q-1 2-16 0Q-1-1 0-24"/>
+      <circle r="2.2" fill="#fffdf0"/>
+    </g>
+  </defs>
+  <use href="#luz" transform="translate(57 48) rotate(9)"/>
+  <use href="#luz" transform="translate(23 74) scale(.49)"/>
+  <use href="#luz" transform="translate(96 19) scale(.56)"/>
+  <g fill="url(#oro)">
+    <circle cx="21" cy="43" r="2.5"/><circle cx="44" cy="22" r="1.7"/>
+    <circle cx="80" cy="65" r="2.7"/><circle cx="93" cy="48" r="1.8"/>
+    <circle cx="106" cy="36" r="1.6"/><circle cx="48" cy="86" r="1.6"/>
+  </g>
+</svg>

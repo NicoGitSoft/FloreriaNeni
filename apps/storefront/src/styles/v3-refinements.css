@@ -60,8 +60,17 @@ body.neni-v3 .catalog {
   padding: 1.6rem .3rem;
   gap: 1rem;
 }
-.herbarium-link [data-plant] { width: min(72%, 250px); height: auto; }
-.herbarium-link > span:not([data-plant]) { font: italic 500 clamp(2.1rem, 3.1vw, 3.4rem)/1 var(--neni-serif); }
+.herbarium-bouquet {
+  width: min(96%, 430px);
+  display: flex;
+  justify-content: center;
+  align-items: end;
+}
+.herbarium-bouquet [data-plant] { width: 42%; flex-shrink: 0; }
+.herbarium-bouquet [data-plant]:first-child { width: 36%; margin-right: -11%; rotate: -24deg; }
+.herbarium-bouquet [data-plant]:last-child { width: 34%; margin-left: -10%; rotate: 25deg; }
+.herbarium-bouquet [data-plant]:nth-child(2) { z-index: 1; }
+.herbarium-link > span:not(.herbarium-bouquet) { font: italic 500 clamp(2.1rem, 3.1vw, 3.4rem)/1 var(--neni-serif); }
 .herbarium-link small { display: inline-flex; align-items: center; gap: .7rem; border-bottom: 1px solid #6d304066; padding-bottom: .45rem; }
 .herbarium-link:hover small { border-color: currentColor; }
 .hero-jasmine {
@@ -97,31 +106,52 @@ body.neni-v3 .story-block__visual .story-peony {
   body.neni-v3 .story-block__visual .story-peony { left: -6%; width: 32%; top: -9%; }
 }
 @media (max-width: 560px) {
-  .herbarium-link [data-plant] { width: min(54%, 185px); }
+  .herbarium-bouquet { width: min(95%, 320px); }
 }
-.wind-field canvas { position: absolute; top: 0; left: 0; }
+/* One sheet of loose petals in front of the page, below navigation and dialogs. */
 .wind-field {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
   contain: strict;
   overflow: hidden;
-  pointer-events: none;
-  display: block;
+}
+.wind-field > * { position: absolute; top: 0; left: 0; }
+.drifting {
+  opacity: 0;
+  aspect-ratio: 1 / .75;
+  border-radius: 82% 22% 63% 20% / 76% 34% 71% 28%;
+  background:
+    radial-gradient(ellipse at 25% 22%, #ffe8cebf, transparent 52%),
+    linear-gradient(32deg, #9b3453cc, #d6658380 49%, #f2aaaab8 84%, #b6395e82);
+}
+.drifting.lilac {
+  background: linear-gradient(35deg, #733e86ce, #b085bd94 42%, #ffede1ad 78%, #9854aa87);
+  border-radius: 100% 40% 86% 5%;
+}
+.drifting.leaf, .drifting.sage {
+  aspect-ratio: 1 / .48;
+  border-radius: 100% 2% 100% 1%;
+  background: linear-gradient(153deg, #364d47bd, #739779b3 47%, #f7e6b990 50%, #7e9a86a8 54%, #284c58ba);
+}
+.drifting.sage {
+  border-radius: 80% 5% 82% 12%;
+  background: linear-gradient(155deg, #b08b45bf, #adc29194 45%, #faf0b3b8 48%, #96a56599 53%, #7a834cc7);
+}
+.drifting.gleam {
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #fffac9 3%, #f7c46866 32%, transparent 70%);
+}
+.drifting.gleam::before, .drifting.gleam::after {
+  content: "";
   position: absolute;
-  z-index: 0;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  background: radial-gradient(circle, #ffffed 10%, #deb05b 36%, #b06a29 86%);
+  clip-path: polygon(50% 0, 58% 39%, 92% 50%, 58% 59%, 50% 100%, 42% 59%, 8% 50%, 42% 39%);
 }
-.catalog > .wind-field {
-  position: sticky;
-  top: 82px;
-  height: min(88vh, 850px);
-  height: min(88svh, 850px);
-  margin-bottom: calc(-1 * min(88vh, 850px));
-  margin-bottom: calc(-1 * min(88svh, 850px));
-  opacity: .82;
-  z-index: 0;
-}
-body.neni-v3 .catalog > :not(.wind-field, .catalog-spray) { position: relative; z-index: 1; }
+.drifting.gleam::after { inset: -5% -23% 70% 84%; }
+body.neni-v3 .catalog > :not(.catalog-spray) { position: relative; z-index: 1; }
 body.neni-v3 .products-grid { align-items: stretch; }
 body.neni-v3 .products-grid .product-card { display: flex; flex-direction: column; }
 body.neni-v3 .products-grid .product-card__content {
@@ -396,11 +426,10 @@ body.neni-v3 .neni-quick-dialog__thumbnails button:hover { transform: translateY
 /* Ambient atmosphere continues across the whole editorial page. */
 body.neni-v3 .story-block,
 body.neni-v3 .closing-note { position: relative; isolation: isolate; overflow: hidden; }
-body.neni-v3 .story-block > .wind-field { opacity: .55; }
-body.neni-v3 .story-block > :not(.wind-field),
+body.neni-v3 .story-block > *,
 body.neni-v3 .closing-note > :not(.meadow-bed) { position: relative; z-index: 1; }
 body.neni-v3 .closing-note { padding-bottom: max(9.75rem, 22.5vw); }
-/* Four separate sprigs behind the stationary, full-width meadow. */
+/* The frame clips moving plants at the lower edge. */
 .meadow-bed {
   position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
   width: max(100%, 590px); aspect-ratio: 1240 / 305;
@@ -414,3 +443,93 @@ body.neni-v3 .closing-note { padding-bottom: max(9.75rem, 22.5vw); }
 .meadow-stem[data-mirror] { left: 43%; width: 11.7%; scale: -1 1; }
 .meadow-stem:nth-of-type(4) { left: 61.4%; width: 13.1%; }
 body.neni-v3 .product-card .product-card__media:hover { opacity: 1; }
+
+/* The corners frame the letterpress and the photograph independently. */
+.hero-wisteria { position: absolute; z-index: 3; top: -1%; right: -.5%; width: clamp(135px, 21vw, 340px); }
+.hero-poppies { position: absolute; right: -6%; bottom: -6%; width: min(19%, 145px); }
+.manifesto-strip { position: relative; overflow: hidden; }
+.manifesto-strip [data-plant] { position: absolute; width: min(21vw, 260px); left: 1%; }
+.manifesto-strip [data-mirror] { left: auto; right: 1%; scale: -1 1; }
+.watercolor-divider { position: relative; }
+.watercolor-divider [data-plant] {
+  position: absolute; right: 3%; top: 50%;
+  transform: translateY(-50%); width: clamp(128px, 15vw, 220px);
+}
+.story-branch { position: absolute; width: 33%; bottom: -8%; right: -10%; }
+.story-garland { position: absolute; width: min(50%, 270px); right: -5%; top: -12%; }
+body.neni-v3 .closing-note > .closing-garden, .footer-garden {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+}
+.closing-garden > span { position: absolute; top: 0; width: min(19vw, 290px); scale: -1 1; }
+.closing-garden > span:first-child { left: 0; }
+.closing-garden > span:last-child { right: 0; }
+body.neni-v3 .footer { position: relative; overflow: clip; }
+.footer__inner, .footer__bottom { position: relative; }
+.footer-garden > span { position: absolute; top: 4%; width: min(6.4vw, 78px); opacity: .94; }
+.footer-garden > span:first-child { left: 0; }
+.footer-garden > span:last-child { right: 0; scale: -1 1; }
+
+@media (min-width: 1200px) and (max-width: 1999px) {
+  /* The eighteenth tile finishes the four-column collection. */
+  .product-card[data-product-handle]:nth-of-type(17) ~ .herbarium-link { grid-column: 2 / -1; }
+}
+@media (min-width: 761px) and (max-width: 1150px) {
+  .hero-poppies { display: none; }
+  .hero-wisteria { width: 16vw; }
+  .story-garland { top: -6%; }
+}
+@media (max-width: 760px) {
+  .hero-wisteria { width: min(36vw, 198px); top: 0; }
+  .hero-jasmine { width: min(32vw, 158px); }
+  .hero__actions { position: relative; }
+  .hero-poppies { width: min(15vw, 102px); bottom: -1.75rem; right: -1%; }
+  .manifesto-strip { padding-block: 3.7rem; }
+  .manifesto-strip [data-plant] { width: min(35vw, 146px); top: 1%; }
+  .manifesto-strip [data-mirror] { bottom: 1%; top: auto; }
+  .story-branch { right: -4%; width: 30%; }
+  .story-garland { right: 1%; top: -2.5rem; width: min(44%, 166px); }
+  .closing-garden > span { width: min(26vw, 118px); }
+  .footer-garden > span { width: min(16vw, 63px); top: 0; }
+}
+@media (max-width: 560px) {
+  .hero-poppies { bottom: -.9rem; width: min(20vw, 83px); right: -3%; }
+  body.neni-v3 .manifesto-strip { gap: 2.5vw; }
+  body.neni-v3 .manifesto-strip span { font-size: min(5vw, 1.3rem); }
+  .watercolor-divider [data-plant] { width: 38vw; }
+  .hero__signature { max-width: 78%; }
+}
+@media (max-width: 355px) {
+  .hero-poppies { bottom: -1.45rem; width: 18vw; }
+  .footer-garden > span { width: 14vw; }
+}
+
+/* A glint belongs to its flower. The SVG stays in the document's coordinate
+   system, while the loose glints travel in the viewport. */
+:is(.hero__illustration, .hero-wisteria, .herbarium-bouquet > :last-child,
+    .story-branch, .floral-rule > span, .petal-break > span,
+    .meadow-stem, .rail-plant > span, .footer-garden > span)::after {
+  content: "";
+  position: absolute;
+  width: clamp(44px, 49%, 112px);
+  aspect-ratio: 1.24;
+  background: url("/images/botanical/luceros.svg") center / contain no-repeat;
+  right: -4%;
+  top: 9%;
+  opacity: .74;
+  pointer-events: none;
+}
+.hero-wisteria::after { left: 5%; top: 43%; }
+.rail-plant:nth-child(odd) > span::after { right: 4%; top: 54%; }
+.rail-plant:nth-child(even) > span::after { left: 2%; top: -6%; }
+.meadow-stem:nth-child(odd)::after { left: -28%; top: 21%; }
+.footer-garden > span::after { top: 33%; }
+@media (prefers-reduced-motion: no-preference) {
+  .wind-live::after { animation: neni-glimmer 3.8s ease-in-out; }
+  .meadow-stem:nth-child(2n)::after { animation-delay: .63s; }
+}
+@keyframes neni-glimmer {
+  0% { transform: translateY(5px) scale(.65); opacity: 0; }
+  24%, 68% { opacity: 1; transform: translateY(-3px) scale(1.16); }
+  45% { opacity: .35; transform: scale(.84); }
+  100% { opacity: .74; transform: none; }
+}

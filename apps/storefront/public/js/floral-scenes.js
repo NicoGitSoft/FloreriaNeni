@@ -8,7 +8,12 @@ const limited = device.connection?.saveData || device.deviceMemory <= 2 || devic
 
 function mount() {
   const visible = new Set()
-  const scenes = new Map()
+  const field = document.querySelector("[data-floral-scene]")
+  const wind = field && createWind(field, mobile.matches)
+  const header = document.querySelector(".site-header")
+  let lastY = window.scrollY
+  let lastDrift = lastY
+  let scrollDirection = 1
   const plants = new Map()
   const moving = new Set()
   let blocked = true
@@ -26,9 +31,9 @@ function mount() {
     if (!frame) frame = requestAnimationFrame(tick)
   }
 
-  async function start(el) {
+  async function start(el, entry) {
     // The entire meadow shares a hit area, including the four stems behind it.
-    const state = { bed: el.closest(".meadow-bed") }
+    const state = { bed: el.closest(".meadow-bed"), gust: entry }
     plants.set(el, state)
     try {
       const drawing = await preparePlant(el)
@@ -46,36 +51,46 @@ function mount() {
     }
   }
 
-  function sync() {
+  function sync(entering) {
     blocked = motion.matches || document.hidden || Boolean(document.querySelector("dialog[open]"))
     if (blocked) {
       pointer = previous = undefined
       plants.forEach((_, el) => stop(el))
     } else {
       for (const el of visible) {
-        if (!scenes.has(el) && !plants.has(el)) start(el)
+        if (!plants.has(el)) start(el, entering?.has(el) ? [scrollDirection, .96] : undefined)
       }
     }
-    for (const [field, wind] of scenes) {
-      if (motion.matches) wind.dispose()
-      else wind.setActive(!blocked && visible.has(field))
-    }
+    if (motion.matches) wind?.dispose()
+    else wind?.setActive(!blocked)
   }
+
+  // Observe the exposed page below the sticky header in either direction.
+  // Re-arm only after the plant has actually left, never on every scroll event.
   const observer = new IntersectionObserver(entries => {
+    const entering = new Set()
     for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) visible.add(target)
-      else {
+      if (isIntersecting) {
+        if (!visible.has(target)) entering.add(target)
+        visible.add(target)
+      } else {
         visible.delete(target)
         stop(target)
       }
     }
-    sync()
-  })
-  for (const host of document.querySelectorAll("[data-floral-scene]")) {
-    const field = host.querySelector(".wind-field")
-    scenes.set(field, createWind(field, mobile.matches ? 2 : 3))
-    observer.observe(field)
-  }
+    sync(entering)
+  }, { rootMargin: `-${header?.offsetHeight ?? 0}px 0px 0px` })
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY
+    if (y === lastY) return
+    scrollDirection = y > lastY ? 1 : -1
+    lastY = y
+    if (!blocked && Math.abs(y - lastDrift) >= window.innerHeight * .3) {
+      wind?.drift(scrollDirection)
+      lastDrift = y
+    }
+  }, { passive: true })
+
   const selector = "[data-plant]"
   document.querySelectorAll(selector).forEach(el => observer.observe(el))
   // React can add or remove catalog margins as the customer filters products.
@@ -107,7 +122,7 @@ function mount() {
       dt < 220 ? previous.direction : x > window.innerWidth / 2 ? -1 : 1
     previous = { x, time, direction }
     const strength = .88 + Math.min(.4, Math.abs(dx) / Math.max(dt, 8) * .32)
-    for (const wind of scenes.values()) wind.stir(x, y, direction)
+    wind?.stir(x, y, direction)
     let bedRect
     for (const [el, state] of plants) {
       const r = state.bed ? bedRect ??= state.bed.getBoundingClientRect() : el.getBoundingClientRect()
@@ -148,10 +163,10 @@ function mount() {
     }
     if (moving.size) requestFrame()
   })
-  new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] })
-  document.addEventListener("visibilitychange", sync)
-  motion.addEventListener("change", sync)
-  window.addEventListener("pageshow", sync)
+  new MutationObserver(() => sync()).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] })
+  document.addEventListener("visibilitychange", () => sync())
+  motion.addEventListener("change", () => sync())
+  window.addEventListener("pageshow", () => sync())
   sync()
 }
 

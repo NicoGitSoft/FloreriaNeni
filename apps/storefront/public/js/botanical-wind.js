@@ -48,14 +48,69 @@ const random = (min, max) => min + Math.random() * (max - min)
 const tau = Math.PI * 2
 
 // Petals are short, independent flights. The branches have their own solver.
-export function createWind(field, count) {
+export function createWind(field, touch) {
   let active = false
   let petals = []
   let flights = []
+  const sky = []
+  const count = touch ? 2 : 3
+  const leaves = touch ? 8 : 14
+  const lights = touch ? 6 : 11
+
+  // A single bounded pool for the whole page. Refill only finished flights
+  // when the visitor has travelled further. No timers or perpetual particle loop.
+  function drift(direction) {
+    if (!active) return
+    if (!sky.length) {
+      for (let i = 0; i < leaves + lights; i++) {
+        const node = document.createElement("span")
+        const spark = i >= leaves
+        node.className = "drifting " + (spark ? "gleam" : ["petal", "leaf", "lilac", "sage"][i % 4])
+        const size = spark ? random(11, 26) : random(17, touch ? 29 : 37)
+        node.style.width = size + "px"
+        field.append(node)
+        sky.push({ node, spark })
+      }
+    }
+    sky.forEach((item, i) => {
+      if (item.flight?.playState === "running") return
+      const { node, spark } = item
+      const side = (i + Math.floor(i / 4)) % 2 ? 1 : -1
+      const inside = i % 5 === 4
+      const edge = inside ? random(18, 46) : random(1.2, touch ? 5 : 11)
+      const x = side === 1 ? 100 - edge : edge
+      const phase = random(0, tau)
+      const y = ((i * 37) % 80) + random(2, 12)
+      const sway = spark ? 1.2 : inside ? 7 : touch ? 2.8 : 4
+      const fall = spark ? random(4, 10) : random(21, 45)
+      const tilt = random(-85, 85)
+      const opacity = inside ? (spark ? .72 : .27) : spark ? .96 : .69
+      const frames = Array.from({ length: 25 }, (_, step) => {
+        const t = step / 24
+        const wave = phase + tau * t
+        const dx = x + sway * (.64 * Math.sin(wave) + direction * (t - .5))
+        const dy = y + (spark ? -1 : 1) * fall * (t - .38) + 1.2 * Math.cos(wave)
+        const angle = spark ? 24 * (t - .5) : tilt + direction * (135 * t + 22 * Math.cos(wave))
+        const pulse = spark ? Math.sin(2 * Math.PI * t) ** 4 : Math.sin(Math.PI * t)
+        const fold = spark ? .55 + pulse * .63 : .68 + .32 * Math.sin(wave)
+        return {
+          transform: `translate3d(${dx}vw,${dy}vh,0) translate(-50%,-50%) rotate(${angle}deg) scale(${spark ? fold : 1},${fold})`,
+          opacity: opacity * pulse,
+        }
+      })
+      item.flight = node.animate(frames, {
+        duration: spark ? random(4300, 7300) : random(6200, 9600),
+        delay: item.flight ? 0 : random(-2400, 1800),
+      })
+    })
+  }
 
   function setActive(next) {
+    if (next === active) return
     active = next
-    if (!active) {
+    if (active) drift(1)
+    else {
+      sky.forEach(item => item.flight.cancel())
       flights.forEach(anim => anim.cancel())
       flights = []
     }
@@ -101,6 +156,7 @@ export function createWind(field, count) {
     setActive(false)
     field.replaceChildren()
     petals = []
+    sky.length = 0
   }
-  return { setActive, stir, dispose }
+  return { setActive, stir, drift, dispose }
 }

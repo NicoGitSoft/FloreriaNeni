@@ -1055,8 +1055,7 @@ body.neni-v3 .hero {
   padding: 4.3rem max(7vw, calc(50% - 688px)) 5.7rem;
   gap: clamp(2rem,5vw,6rem); overflow: clip;
 }
-.hero__wind, .hero__wash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero__wind { z-index: 1; opacity: .8; }
+.hero__wash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero__wash {
   z-index: 0;
   background: radial-gradient(ellipse 45% 65% at 25% 25%, rgba(220,187,181,.31), transparent 75%),
@@ -1099,7 +1098,11 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
 .hero__bottom-note span { font-size: 1.2rem; vertical-align: middle; margin-left: .7rem; }
 .manifesto-strip { min-height: 104px; display: flex; gap: clamp(1.2rem,4vw,4.5rem); justify-content: center; align-items: center; background: #ece1d7; color: #704955; border-top: 1px solid #e6d6cd; border-bottom: 1px solid #e6d6cd; }
 .manifesto-strip span { font: italic clamp(1.35rem,2.6vw,2.3rem) var(--neni-serif); }
-.manifesto-strip i { font-style: normal; font-size: 1.1rem; color: #ac8d7a; }
+.manifesto-strip i {
+  flex: 0 0 clamp(24px, 3vw, 42px);
+  aspect-ratio: 1;
+  background: url("/images/botanical/luceros.svg") center / contain no-repeat;
+}
 body.neni-v3 .catalog {
   max-width: none;
   padding: clamp(5rem,10vw,10rem) var(--garden-margin, 6vw);
@@ -1262,7 +1265,7 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   .header-cart-slot { min-width: 0; }
   .cart-trigger { font-size: 0; gap: 0; padding: .6rem; }
   .cart-trigger__count { font-size: .7rem; }
-  body.neni-v3 .hero { min-height: 0; padding: clamp(5.35rem, 20vw, 7.6rem) 1.4rem 5rem; grid-template-columns: 1fr; gap: 3rem; }
+  body.neni-v3 .hero { min-height: 0; padding: clamp(104px, 29vw, 159px) 1.4rem 5rem; grid-template-columns: 1fr; gap: 3rem; }
   body.neni-v3 .hero h1 { max-width: 580px; font-size: clamp(4.2rem,15vw,7rem); }
   body.neni-v3 .hero__copy > p { margin: 1.5rem 0; }
   .hero__photo-wrap { max-width: min(80%, 390px); }
@@ -1298,7 +1301,6 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   body.neni-v3 *,body.neni-v3 *::before,body.neni-v3 *::after {
     animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
-  .hero__wind { display: none !important; }
 }
 
 /* Native mobile disclosure keeps navigation usable without a JS menu bundle. */
