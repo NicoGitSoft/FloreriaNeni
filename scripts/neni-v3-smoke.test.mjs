@@ -74,13 +74,13 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   const gallery = source(folder + "coleccion.html")
   const files = readdirSync(resolve(root, folder)).filter(name => name.endsWith(".svg"))
   const links = [...gallery.matchAll(/href="([^"]+\.svg)"/g)].map(match => match[1])
-  assert.ok(files.length >= 18)
+  assert.ok(files.length >= 19)
   assert.deepEqual(links.sort(), files.sort())
   const thumbnails = [...gallery.matchAll(/data-plant="([a-z]+)"/g)].map(match => match[1] + ".svg")
   assert.deepEqual(thumbnails.sort(), files)
   const layers = "apps/storefront/public/images/botanical/brisa/"
   const sections = readdirSync(resolve(root, layers)).filter(name => name.endsWith(".svg"))
-  assert.equal(sections.length, 39)
+  assert.equal(sections.length, 41)
   const styles = source(layers + "plantas.css") + source(layers + "brisa.css")
   for (const file of files) assert.ok(styles.includes('data-plant="' + file.slice(0, -4) + '"'), file)
   for (const [, path] of styles.matchAll(/url\("([^"]+\.svg)"\)/g)) {
@@ -168,7 +168,7 @@ test("every SVG has exactly one vector element per stem, piece and flower tip", 
 })
 
 test("every stem flexes, joints stay connected and flowers travel with their tips", () => {
-  assert.equal(Object.keys(models).length, 18)
+  assert.equal(Object.keys(models).length, 19)
   function at(curve, t, axis) {
     return (1 - t) ** 2 * curve[axis] + 2 * t * (1 - t) * curve[axis + 2] + t ** 2 * curve[axis + 4]
   }
@@ -296,8 +296,12 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     Element: { prototype: { animate } }, Path2D: class {},
     MutationObserver: class { constructor(cb) { calls.change = cb } observe() {} },
     IntersectionObserver: class {
-      constructor(cb) { calls.intersection = cb }
-      observe(target) { calls.intersection([{ target, isIntersecting: true }]) }
+      constructor(cb, options) {
+        this.cb = cb
+        if (options.threshold) calls.intersection = cb
+      }
+      observe(target) { this.cb([{ target, isIntersecting: true, intersectionRatio: 1 }]) }
+      unobserve() {}
     },
     scrollY: 0, innerHeight: 720, innerWidth: 1000,
     addEventListener(name, cb) { calls[name] = cb },
@@ -306,6 +310,7 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     document, window, ...window,
     requestAnimationFrame(cb) { calls.raf = cb; return 1 },
     performance: { now: () => 50 },
+    async loadPrint() { calls.loaded = true },
     async preparePlant() {
       return {
         mount() { calls.mounted = true }, dispose() { calls.mounted = false },
@@ -395,6 +400,9 @@ test("entering from either edge stirs once and scrolling reuses the same ornamen
   calls.intersection([{ target: plant, isIntersecting: false }])
   calls.animations[3].playState = "finished"
   scroll(700)
+  calls.intersection([{ target: plant, isIntersecting: true, intersectionRatio: .04 }])
+  await setImmediate()
+  assert.deepEqual(calls.gusts, [1])
   await enter()
   assert.equal(calls.motes, 19)
   assert.equal(calls.animations.length, 20)
@@ -470,6 +478,7 @@ test("low resource or data saver mode keeps the drawings static", () => {
 test("reduced motion avoids canvases and releases existing animations", async () => {
   const { calls, motion } = bootWind({ reduced: true })
   assert.equal(calls.motes, 0)
+  assert.equal(calls.loaded, undefined)
   calls.pointerdown(gesture)
   assert.equal(calls.pixels, 0)
   motion.matches = false

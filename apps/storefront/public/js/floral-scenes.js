@@ -1,5 +1,5 @@
 import { createWind } from "./botanical-wind.js"
-import { preparePlant } from "./plant-svg.js"
+import { loadPrint, preparePlant } from "./plant-svg.js"
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
 const mobile = window.matchMedia("(pointer: coarse)")
@@ -66,12 +66,27 @@ function mount() {
     }
   }
 
+  // Give the next row time to parse its SVG, especially on quick reversals.
+  const approaching = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || motion.matches || document.hidden) continue
+      approaching.unobserve(target)
+      loadPrint(target).catch(() => {}) // The visible drawing can retry.
+    }
+  }, { rootMargin: "500px 0px" })
+  function observePlant(el) {
+    approaching.observe(el)
+    observer.observe(el)
+  }
+
   // Observe the exposed page below the sticky header in either direction.
   // Re-arm only after the plant has actually left, never on every scroll event.
   const observer = new IntersectionObserver(entries => {
     const entering = new Set()
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      if (isIntersecting && intersectionRatio !== 0) {
+        // Let the first petals clear the edge before starting the wave.
+        if (!fields.has(target) && intersectionRatio < .12) continue
         if (!visible.has(target)) entering.add(target)
         visible.add(target)
       } else {
@@ -80,7 +95,7 @@ function mount() {
       }
     }
     sync(entering)
-  }, { rootMargin: `-${header?.offsetHeight ?? 0}px 0px 0px` })
+  }, { threshold: [0, .12], rootMargin: `-${header?.offsetHeight ?? 0}px 0px 0px` })
 
   // Each section owns its backdrop. On long catalogs only the visible bands
   // allocate petals. Resizing/filtering changes the count, not the scroll offset.
@@ -132,7 +147,7 @@ function mount() {
   }, { passive: true })
 
   const selector = "[data-plant]"
-  document.querySelectorAll(selector).forEach(el => observer.observe(el))
+  document.querySelectorAll(selector).forEach(observePlant)
   // React can add or remove catalog margins as the customer filters products.
   const grid = document.querySelector(".catalog")
   if (grid) {
@@ -142,11 +157,12 @@ function mount() {
           if (node.nodeType !== 1) continue
           const items = node.matches(selector) ? [node] : node.querySelectorAll(selector)
           for (const item of items) {
-            if (item.isConnected) observer.observe(item)
+            if (item.isConnected) observePlant(item)
             else {
               stop(item)
               visible.delete(item)
               observer.unobserve(item)
+              approaching.unobserve(item)
             }
           }
         }

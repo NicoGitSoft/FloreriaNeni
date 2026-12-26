@@ -29,12 +29,12 @@ function productPhotos(product: MedusaProduct) {
 }
 
 const herbarium = "/images/botanical/acuarela/"
-const dividers = ["azahar", "malvas", "guirnalda", "amapolas", "jazmin", "cosmos", "glicina", "ramillete"]
+const dividers = ["azahar", "malvas", "guirnalda", "amapolas", "jazmin", "nomeolvides", "glicina", "ramillete"]
 
 function CatalogMargins({ count }: { count: number }) {
   // Reserve the gutters for artwork. Short search results need fewer sprigs.
   const left = ["clematide", "amapolas", "enredadera", "cosmos", "campanulas", "bruma", "clematide", "peonia", "sauce"]
-  const right = ["enredadera", "malvas", "bruma", "clematide", "jazmin", "enredadera", "olivo", "amapolas", "campanulas"]
+  const right = ["enredadera", "malvas", "bruma", "clematide", "jazmin", "nomeolvides", "olivo", "amapolas", "campanulas"]
   const plants = Math.ceil(count / 2)
   return <>{[left, right].map((side, i) =>
     <div className={"botanic-rail " + (i ? "right" : "left")} key={i} aria-hidden="true">

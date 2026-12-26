@@ -212,5 +212,10 @@
 <g transform="translate(64 448) rotate(0) scale(1 1)"><use href="#raceme-iris"/></g>
 <g transform="translate(192 448) rotate(0) scale(1 1)"><use href="#raceme-lilac"/></g>
 <g transform="translate(320 448) rotate(0) scale(1 1)"><use href="#raceme-indigo"/></g>
+<g transform="translate(448 494) rotate(0) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#lilac)" opacity="1"/>
+<path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#lilac-fold)" opacity="0.76"/>
+<path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
+<path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
+</g>
 </g>
 </svg>

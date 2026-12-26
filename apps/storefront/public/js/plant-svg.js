@@ -87,14 +87,29 @@ function bind(svg, plant) {
   }
 }
 
-export async function preparePlant(el) {
+// Cache only the source. An approaching print does not allocate a second
+// drawing, a shadow tree or a frame loop until it enters the viewport.
+export async function loadPrint(el) {
   const name = el.dataset.plant
-  resources ??= fetch(folder + "brisa/ramas.json").then(response => response.json())
+  resources ??= fetch(folder + "brisa/ramas.json").then(response => response.json()).catch(error => {
+    resources = undefined
+    throw error
+  })
   const { tiles, models } = await resources
   if (!Object.hasOwn(models, name)) throw new Error(name)
-  if (!prints.has(name)) prints.set(name, readPrint(name))
-  const svg = document.importNode(await prints.get(name), true)
-  const plant = createBranches(models[name], tiles)
+  if (!prints.has(name)) {
+    prints.set(name, readPrint(name).catch(error => {
+      prints.delete(name)
+      throw error
+    }))
+  }
+  return { source: await prints.get(name), model: models[name], tiles }
+}
+
+export async function preparePlant(el) {
+  const { source, model, tiles } = await loadPrint(el)
+  const svg = document.importNode(source, true)
+  const plant = createBranches(model, tiles)
   const host = document.createElement("span")
   host.className = "wind-branches"
   host.attachShadow({ mode: "open" }).append(svg)

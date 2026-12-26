@@ -30,6 +30,7 @@ const pigments = {
   ivory: ["#b47028", "#e8b97e", "#f9eadd", "#fffcf2"],
   lilac: ["#462458", "#9063b0", "#d79cd3", "#fff0f5"],
   porcelain: ["#a75032", "#c87779", "#ffcbb9", "#fffbec"],
+  cielo: ["#233c76", "#3967ae", "#7fb8e3", "#e5f7ff"],
   indigo: ["#160b3f", "#433783", "#889ad4", "#e6edff"],
   iris: ["#301045", "#71379e", "#c5a7e0", "#f5def1"],
   rose: ["#671637", "#ae3e69", "#e894ab", "#ffe5da"],
@@ -270,6 +271,8 @@ function flower(x, y, radius, angle, kind, detail = true) {
       ring(3, .79, -22, ["coral", "rose", "coral"], 1.32, 2)
     } else if (kind === "azahar") {
       ring(5, 1, -8, ["ivory", "porcelain", "ivory"], .82, 0)
+    } else if (kind === "nomeolvides") {
+      ring(5, .99, 0, ["cielo", "indigo", "cielo"], 1.07, 1)
     } else if (kind === "cosmos") {
       ring(8, 0.98, 24, ["rose", "peach", "rose"], 0.57, 3)
     } else if (kind === "peonia") {
@@ -287,7 +290,13 @@ function flower(x, y, radius, angle, kind, detail = true) {
     const spread = kind === "anemona" ? 0.87 : 0.945
     body = group(`transform="scale(${spread})" filter="url(#petals)"`, body)
     const scale = kind === "cosmos" ? 0.76 : 1
-    body +=
+    if (kind === "nomeolvides") {
+      const throat = pool("garganta", "#ffe895", "#f4ba4c", "#fffcdf")
+      body += dot(0, 0, 33, throat)
+      body += repeat(5, i => place(0, 0, 36 + i * 72, 1, 1,
+        paint("M0-6C-14-9-8-23 0-21Q15-15 0-6", "#ffd358", .91)))
+      body += dot(0, 0, 7.5, "#996139", .87)
+    } else body +=
       kind === "peonia"
         ? group(`filter="url(#petals)"`, peonyHeart())
         : place(0, 0, 0, scale, scale, heart(!["anemona", "clematide", "azahar"].includes(kind), !detail))
@@ -1000,6 +1009,31 @@ plate("glicina", "Glicina al atardecer", 576, 456, () =>
     raceme(at(.4), [321, 153], [356, 241], 13, 1.39) +
     raceme(at(.24), [488, 217], [412, 411], 23, 1.84),
   ) + flecks(313, 300, 92) + flecks(201, 136, 92),
+)
+
+// A curling forget-me-not spray, younger flowers and buds towards its tip.
+plate("nomeolvides", "Nomeolvides de cielo y miel", 516, 278, () =>
+  stem([11, 223], [163, 216], [303, 92], 3.4, at =>
+    leaf(...at(.13).slice(0, 2), 43, 112, -35, "teal") +
+    leaf(...at(.24).slice(0, 2), 115, 97, 29, "sage") +
+    leaf(...at(.35).slice(0, 2), -14, 100, -32, "sage") +
+    stem(at(.43), [174, 156], [189, 96], 2.2) +
+    stem(at(.51), [212, 159], [251, 183], 2.1) +
+    stem(at(.69), [339, 157], [384, 132], 2.5, tip =>
+      leaf(...tip(.43).slice(0, 2), 143, 107, 34, "teal") +
+      leaf(...tip(.78).slice(0, 2), 120, 81, 26, "sage"),
+    ) +
+    stem(at(.84), [335, 33], [393, 53], 2.2, tip =>
+      bud(tip(.76), [426, 35], [445, 59], 114, "iris") +
+      bud(tip(.92), [438, 49], [435, 88], 140, "lilac"),
+    ),
+  ) +
+  flecks(296, 139, 88) +
+  flower(393, 53, 34, 15, "nomeolvides", false) +
+  flower(384, 132, 45, -11, "nomeolvides", false) +
+  flower(189, 96, 61, -13, "nomeolvides") +
+  flower(251, 183, 64, 25, "nomeolvides") +
+  flower(303, 92, 70, 7, "nomeolvides"),
 )
 
 writeFileSync(new URL("plantas.css", layers), styles.join("\n") + "\n")
