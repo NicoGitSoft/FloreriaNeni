@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 450" stroke-linecap="round">
 <title>Ramillete de durazno · esquina inferior izquierda</title>
+<!-- ramillete · capa bajo. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -91,6 +93,7 @@
 </g>
 
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 <path d="M104 353Q288 409 528 315" fill="none" stroke="url(#stemWash)" stroke-width="2.75" opacity="1"/>
 <g transform="translate(156.62 365.74) rotate(48.47) scale(-1.02 0.86)"><use href="#leaf-sage"/></g>

@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 305" stroke-linecap="round">
 <title>Pradera de flores · borde inferior</title>
+<!-- pradera · composición completa. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -812,6 +814,7 @@
 </g>
 
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 <path d="M69 319Q24 214 41 182" fill="none" stroke="url(#stemWash)" stroke-width="2.7" opacity="1"/>
 <path d="M69 319Q139 229 158.68 128.52" fill="none" stroke="url(#stemWash)" stroke-width="2.33" opacity="1"/>
@@ -1000,16 +1003,38 @@
 <circle cx="1142.28" cy="290.21" r="7.51" fill="url(#honey)" opacity="1"/><circle cx="1142.28" cy="290.21" r="7.51" fill="url(#honey-fold)" opacity="1"/><circle cx="1141.28" cy="288.21" r="2.4" fill="#fff7dc" opacity="0.66"/><path d="M1167.22 280.61Q1170.31 259.45 1174.94 251.62" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="1174.94" cy="251.62" r="7.24" fill="url(#honey)" opacity="1"/><circle cx="1174.94" cy="251.62" r="7.24" fill="url(#honey-fold)" opacity="1"/><circle cx="1173.94" cy="249.62" r="2.32" fill="#fff7dc" opacity="0.66"/><path d="M1161.98 266.78Q1153.59 255.55 1141.02 251.4" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="1141.02" cy="251.4" r="4.88" fill="url(#honey)" opacity="1"/><circle cx="1141.02" cy="251.4" r="4.88" fill="url(#honey-fold)" opacity="1"/><circle cx="1140.02" cy="249.4" r="1.56" fill="#fff7dc" opacity="0.66"/><path d="M1160.5 250.89Q1166.76 239.6 1176.15 235.43" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="1176.15" cy="235.43" r="6.41" fill="url(#honey)" opacity="1"/><circle cx="1176.15" cy="235.43" r="6.41" fill="url(#honey-fold)" opacity="1"/><circle cx="1175.15" cy="233.43" r="2.05" fill="#fff7dc" opacity="0.66"/><circle cx="1166" cy="221" r="6.05" fill="url(#honey)" opacity="1"/><circle cx="1166" cy="221" r="6.05" fill="url(#honey-fold)" opacity="1"/><circle cx="1165" cy="219" r="1.94" fill="#fff7dc" opacity="0.66"/><g transform="translate(41 182) rotate(-26) scale(0.83 0.83)"><use href="#cosmos"/></g>
+<circle cx="1176.15" cy="235.43" r="6.41" fill="url(#honey)" opacity="1"/><circle cx="1176.15" cy="235.43" r="6.41" fill="url(#honey-fold)" opacity="1"/><circle cx="1175.15" cy="233.43" r="2.05" fill="#fff7dc" opacity="0.66"/><circle cx="1166" cy="221" r="6.05" fill="url(#honey)" opacity="1"/><circle cx="1166" cy="221" r="6.05" fill="url(#honey-fold)" opacity="1"/><circle cx="1165" cy="219" r="1.94" fill="#fff7dc" opacity="0.66"/>
+<!-- Flor: cosmos. Unión con el tallo en (41 182). -->
+<g transform="translate(41 182) rotate(-26) scale(0.83 0.83)"><use href="#cosmos"/></g>
+
+<!-- Flor: anemona. Unión con el tallo en (172 281). -->
 <g transform="translate(172 281) rotate(18) scale(1.08 1.08)"><use href="#anemona"/></g>
+
+<!-- Flor: malva. Unión con el tallo en (272 174). -->
 <g transform="translate(272 174) rotate(4) scale(0.56 0.56)"><use href="#malva"/></g>
+
+<!-- Flor: peonia. Unión con el tallo en (394 238). -->
 <g transform="translate(394 238) rotate(9) scale(1.03 1.03)"><use href="#peonia"/></g>
+
+<!-- Flor: cosmos. Unión con el tallo en (534 256). -->
 <g transform="translate(534 256) rotate(13) scale(0.58 0.58)"><use href="#cosmos"/></g>
+
+<!-- Flor: malva. Unión con el tallo en (652 300). -->
 <g transform="translate(652 300) rotate(-21) scale(0.79 0.79)"><use href="#malva"/></g>
+
+<!-- Flor: cosmos. Unión con el tallo en (793 224). -->
 <g transform="translate(793 224) rotate(33) scale(0.93 0.93)"><use href="#cosmos"/></g>
+
+<!-- Flor: peonia. Unión con el tallo en (936 291). -->
 <g transform="translate(936 291) rotate(9) scale(0.84 0.84)"><use href="#peonia"/></g>
+
+<!-- Flor: anemona. Unión con el tallo en (1036 168). -->
 <g transform="translate(1036 168) rotate(-15) scale(1.03 1.03)"><use href="#anemona"/></g>
+
+<!-- Flor: malva. Unión con el tallo en (1142 242). -->
 <g transform="translate(1142 242) rotate(-17) scale(0.6 0.6)"><use href="#malva"/></g>
+
+<!-- Flor: cosmos. Unión con el tallo en (1224 282). -->
 <g transform="translate(1224 282) rotate(20) scale(0.78 0.78)"><use href="#cosmos"/></g>
 
 </g></svg>

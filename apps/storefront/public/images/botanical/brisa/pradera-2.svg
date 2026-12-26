@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="155 0 620 305" stroke-linecap="round">
 <title>Pradera de flores · borde inferior</title>
+<!-- pradera · capa 2. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -461,6 +463,7 @@
 </g>
 
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 <path d="M422 319Q377 270 394 238" fill="none" stroke="url(#stemWash)" stroke-width="2.7" opacity="1"/>
 <path d="M422 319Q492 285 476.62 141.12" fill="none" stroke="url(#stemWash)" stroke-width="2.33" opacity="1"/>
@@ -479,7 +482,9 @@
 <circle cx="313.36" cy="251.95" r="7.63" fill="url(#honey)" opacity="1"/><circle cx="313.36" cy="251.95" r="7.63" fill="url(#honey-fold)" opacity="1"/><circle cx="312.36" cy="249.95" r="2.44" fill="#fff7dc" opacity="0.66"/><path d="M337.22 244.18Q341.57 223.78 348.11 216.23" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="348.11" cy="216.23" r="5.86" fill="url(#honey)" opacity="1"/><circle cx="348.11" cy="216.23" r="5.86" fill="url(#honey-fold)" opacity="1"/><circle cx="347.11" cy="214.23" r="1.87" fill="#fff7dc" opacity="0.66"/><path d="M331.98 226.74Q323.83 214.96 311.6 210.6" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="311.6" cy="210.6" r="5.76" fill="url(#honey)" opacity="1"/><circle cx="311.6" cy="210.6" r="5.76" fill="url(#honey-fold)" opacity="1"/><circle cx="310.6" cy="208.6" r="1.84" fill="#fff7dc" opacity="0.66"/><path d="M330.5 208.4Q336.75 197.08 346.11 192.9" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="346.11" cy="192.9" r="7.16" fill="url(#honey)" opacity="1"/><circle cx="346.11" cy="192.9" r="7.16" fill="url(#honey-fold)" opacity="1"/><circle cx="345.11" cy="190.9" r="2.29" fill="#fff7dc" opacity="0.66"/><circle cx="336" cy="177" r="4.34" fill="url(#honey)" opacity="1"/><circle cx="336" cy="177" r="4.34" fill="url(#honey-fold)" opacity="1"/><circle cx="335" cy="175" r="1.39" fill="#fff7dc" opacity="0.66"/><g transform="translate(394 238) rotate(9) scale(1.03 1.03)"><use href="#peonia"/></g>
+<circle cx="346.11" cy="192.9" r="7.16" fill="url(#honey)" opacity="1"/><circle cx="346.11" cy="192.9" r="7.16" fill="url(#honey-fold)" opacity="1"/><circle cx="345.11" cy="190.9" r="2.29" fill="#fff7dc" opacity="0.66"/><circle cx="336" cy="177" r="4.34" fill="url(#honey)" opacity="1"/><circle cx="336" cy="177" r="4.34" fill="url(#honey-fold)" opacity="1"/><circle cx="335" cy="175" r="1.39" fill="#fff7dc" opacity="0.66"/>
+<!-- Flor: peonia. Unión con el tallo en (394 238). -->
+<g transform="translate(394 238) rotate(9) scale(1.03 1.03)"><use href="#peonia"/></g>
 <path d="M562 319Q517 288 534 256" fill="none" stroke="url(#stemWash)" stroke-width="2.7" opacity="1"/>
 <path d="M562 319Q632 303 599.4 182.72" fill="none" stroke="url(#stemWash)" stroke-width="2.33" opacity="1"/>
 <g transform="translate(579.59 312.48) rotate(20.87) scale(-0.49 0.82)"><use href="#leaf-sage"/></g>
@@ -497,6 +502,8 @@
 <circle cx="452.83" cy="267.2" r="5.32" fill="url(#honey)" opacity="1"/><circle cx="452.83" cy="267.2" r="5.32" fill="url(#honey-fold)" opacity="1"/><circle cx="451.83" cy="265.2" r="1.7" fill="#fff7dc" opacity="0.66"/><path d="M477.22 259.08Q481.13 238.38 487 230.72" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="487" cy="230.72" r="4.17" fill="url(#honey)" opacity="1"/><circle cx="487" cy="230.72" r="4.17" fill="url(#honey-fold)" opacity="1"/><circle cx="486" cy="228.72" r="1.34" fill="#fff7dc" opacity="0.66"/><path d="M471.98 243.12Q463.74 231.54 451.38 227.26" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="451.38" cy="227.26" r="7.07" fill="url(#honey)" opacity="1"/><circle cx="451.38" cy="227.26" r="7.07" fill="url(#honey-fold)" opacity="1"/><circle cx="450.38" cy="225.26" r="2.26" fill="#fff7dc" opacity="0.66"/><path d="M470.5 225.78Q476.75 214.48 486.13 210.3" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="486.13" cy="210.3" r="7.14" fill="url(#honey)" opacity="1"/><circle cx="486.13" cy="210.3" r="7.14" fill="url(#honey-fold)" opacity="1"/><circle cx="485.13" cy="208.3" r="2.28" fill="#fff7dc" opacity="0.66"/><circle cx="476" cy="195" r="6.89" fill="url(#honey)" opacity="1"/><circle cx="476" cy="195" r="6.89" fill="url(#honey-fold)" opacity="1"/><circle cx="475" cy="193" r="2.2" fill="#fff7dc" opacity="0.66"/><g transform="translate(534 256) rotate(13) scale(0.58 0.58)"><use href="#cosmos"/></g>
+<circle cx="486.13" cy="210.3" r="7.14" fill="url(#honey)" opacity="1"/><circle cx="486.13" cy="210.3" r="7.14" fill="url(#honey-fold)" opacity="1"/><circle cx="485.13" cy="208.3" r="2.28" fill="#fff7dc" opacity="0.66"/><circle cx="476" cy="195" r="6.89" fill="url(#honey)" opacity="1"/><circle cx="476" cy="195" r="6.89" fill="url(#honey-fold)" opacity="1"/><circle cx="475" cy="193" r="2.2" fill="#fff7dc" opacity="0.66"/>
+<!-- Flor: cosmos. Unión con el tallo en (534 256). -->
+<g transform="translate(534 256) rotate(13) scale(0.58 0.58)"><use href="#cosmos"/></g>
 
 </g></svg>

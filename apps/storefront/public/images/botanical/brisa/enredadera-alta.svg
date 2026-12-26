@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 1120" stroke-linecap="round">
 <title>Enredadera de jazmines</title>
+<!-- enredadera · capa alta. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -33,24 +35,26 @@
 <path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#ece6ba" stroke-width="1.15" opacity="0.68"/>
 </g>
 
-<radialGradient id="plum" cx=".48" cy=".98" r=".993">
-<stop stop-color="#321736"/><stop offset=".23" stop-color="#784164" stop-opacity=".87"/>
-<stop offset=".63" stop-color="#ae709e" stop-opacity=".47"/><stop offset=".95" stop-color="#f0ccdb" stop-opacity=".22"/>
-<stop offset="1" stop-color="#ae709e" stop-opacity=".52"/></radialGradient>
-<linearGradient id="plum-fold" x1="0" y1=".68" x2=".96" y2=".3">
-<stop stop-color="#784164" stop-opacity=".57"/><stop offset=".33" stop-color="#ae709e" stop-opacity=".1"/>
-<stop offset=".6" stop-color="#f0ccdb" stop-opacity=".76"/><stop offset="1" stop-color="#784164" stop-opacity=".55"/></linearGradient>
-<radialGradient id="plum-pool"><stop stop-color="#784164" stop-opacity=".65"/>
-<stop offset=".83" stop-color="#ae709e" stop-opacity=".24"/><stop offset="1" stop-color="#ae709e" stop-opacity="0"/></radialGradient>
+<radialGradient id="porcelain" cx=".48" cy=".98" r=".993">
+<stop stop-color="#a75032"/><stop offset=".23" stop-color="#c87779" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#ffcbb9" stop-opacity=".47"/><stop offset=".95" stop-color="#fffbec" stop-opacity=".22"/>
+<stop offset="1" stop-color="#ffcbb9" stop-opacity=".52"/></radialGradient>
+<linearGradient id="porcelain-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#c87779" stop-opacity=".57"/><stop offset=".33" stop-color="#ffcbb9" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#fffbec" stop-opacity=".76"/><stop offset="1" stop-color="#c87779" stop-opacity=".55"/></linearGradient>
+<radialGradient id="porcelain-pool"><stop stop-color="#c87779" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#ffcbb9" stop-opacity=".24"/><stop offset="1" stop-color="#ffcbb9" stop-opacity="0"/></radialGradient>
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
-<g transform="translate(166.11 429.08) rotate(69.22) scale(0.4 0.49)"><use href="#leaf-sage"/></g>
-<path d="M166.11 429.08Q58 452 45 391" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
-<path d="M119.69 435.25Q107.38 456.1 88.91 463.82" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="88.91" cy="463.82" r="7.94" fill="url(#plum)" opacity="1"/><circle cx="88.91" cy="463.82" r="7.94" fill="url(#plum-fold)" opacity="1"/><circle cx="87.91" cy="461.82" r="2.54" fill="#fff7dc" opacity="0.66"/><path d="M101.34 434.78Q91.42 413.75 76.55 405.98" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="76.55" cy="405.98" r="4.32" fill="url(#plum)" opacity="1"/><circle cx="76.55" cy="405.98" r="4.32" fill="url(#plum-fold)" opacity="1"/><circle cx="75.55" cy="403.98" r="1.38" fill="#fff7dc" opacity="0.66"/><path d="M85.5 432.09Q73.31 443.12 55.04 447.2" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="55.04" cy="447.2" r="6" fill="url(#plum)" opacity="1"/><circle cx="55.04" cy="447.2" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="54.04" cy="445.2" r="1.92" fill="#fff7dc" opacity="0.66"/><path d="M72.17 427.18Q68.17 406.53 62.16 398.9" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="62.16" cy="398.9" r="6.91" fill="url(#plum)" opacity="1"/><circle cx="62.16" cy="398.9" r="6.91" fill="url(#plum-fold)" opacity="1"/><circle cx="61.16" cy="396.9" r="2.21" fill="#fff7dc" opacity="0.66"/><path d="M61.36 420.05Q50.96 420.12 35.36 420.15" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="35.36" cy="420.15" r="5.6" fill="url(#plum)" opacity="1"/><circle cx="35.36" cy="420.15" r="5.6" fill="url(#plum-fold)" opacity="1"/><circle cx="34.36" cy="418.15" r="1.79" fill="#fff7dc" opacity="0.66"/><path d="M53.07 410.7Q54.6 394.88 56.91 389.04" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="56.91" cy="389.04" r="4.19" fill="url(#plum)" opacity="1"/><circle cx="56.91" cy="389.04" r="4.19" fill="url(#plum-fold)" opacity="1"/><circle cx="55.91" cy="387.04" r="1.34" fill="#fff7dc" opacity="0.66"/><circle cx="45" cy="391" r="6.35" fill="url(#plum)" opacity="1"/><circle cx="45" cy="391" r="6.35" fill="url(#plum-fold)" opacity="1"/><circle cx="44" cy="389" r="2.03" fill="#fff7dc" opacity="0.66"/>
+<g transform="translate(166.11 429.08) rotate(64.21) scale(0.41 0.55)"><use href="#leaf-sage"/></g>
+<path d="M166.11 429.08Q69 444 58 395" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
+
+<!-- Capullo en (58 395). -->
+<g transform="translate(58 395) rotate(-25) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain)" opacity="1"/>
+<path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain-fold)" opacity="0.76"/>
+<path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
+<path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
+</g>
+
 </g></svg>

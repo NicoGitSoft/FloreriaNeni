@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 1120" stroke-linecap="round">
 <title>Enredadera de jazmines</title>
+<!-- enredadera · capa baja. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -17,6 +19,15 @@
 <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .39 0 0 0 .74" result="grain"/>
 <feComposite in="SourceGraphic" in2="grain" operator="in"/>
 </filter>
+<radialGradient id="sage" cx=".48" cy=".98" r=".993">
+<stop stop-color="#364740"/><stop offset=".23" stop-color="#507266" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#a7b597" stop-opacity=".47"/><stop offset=".95" stop-color="#ece6ba" stop-opacity=".22"/>
+<stop offset="1" stop-color="#a7b597" stop-opacity=".52"/></radialGradient>
+<linearGradient id="sage-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#507266" stop-opacity=".57"/><stop offset=".33" stop-color="#a7b597" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#ece6ba" stop-opacity=".76"/><stop offset="1" stop-color="#507266" stop-opacity=".55"/></linearGradient>
+<radialGradient id="sage-pool"><stop stop-color="#507266" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#a7b597" stop-opacity=".24"/><stop offset="1" stop-color="#a7b597" stop-opacity="0"/></radialGradient>
 <radialGradient id="teal" cx=".48" cy=".98" r=".993">
 <stop stop-color="#2c3555"/><stop offset=".23" stop-color="#46657a" stop-opacity=".87"/>
 <stop offset=".63" stop-color="#98b5b2" stop-opacity=".47"/><stop offset=".95" stop-color="#e9e7cc" stop-opacity=".22"/>
@@ -33,24 +44,26 @@
 <path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e9e7cc" stroke-width="1.15" opacity="0.68"/>
 </g>
 
-<radialGradient id="honey" cx=".48" cy=".98" r=".993">
-<stop stop-color="#763623"/><stop offset=".23" stop-color="#b9712e" stop-opacity=".87"/>
-<stop offset=".63" stop-color="#f9c65c" stop-opacity=".47"/><stop offset=".95" stop-color="#fff6c5" stop-opacity=".22"/>
-<stop offset="1" stop-color="#f9c65c" stop-opacity=".52"/></radialGradient>
-<linearGradient id="honey-fold" x1="0" y1=".68" x2=".96" y2=".3">
-<stop stop-color="#b9712e" stop-opacity=".57"/><stop offset=".33" stop-color="#f9c65c" stop-opacity=".1"/>
-<stop offset=".6" stop-color="#fff6c5" stop-opacity=".76"/><stop offset="1" stop-color="#b9712e" stop-opacity=".55"/></linearGradient>
-<radialGradient id="honey-pool"><stop stop-color="#b9712e" stop-opacity=".65"/>
-<stop offset=".83" stop-color="#f9c65c" stop-opacity=".24"/><stop offset="1" stop-color="#f9c65c" stop-opacity="0"/></radialGradient>
+<radialGradient id="porcelain" cx=".48" cy=".98" r=".993">
+<stop stop-color="#a75032"/><stop offset=".23" stop-color="#c87779" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#ffcbb9" stop-opacity=".47"/><stop offset=".95" stop-color="#fffbec" stop-opacity=".22"/>
+<stop offset="1" stop-color="#ffcbb9" stop-opacity=".52"/></radialGradient>
+<linearGradient id="porcelain-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#c87779" stop-opacity=".57"/><stop offset=".33" stop-color="#ffcbb9" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#fffbec" stop-opacity=".76"/><stop offset="1" stop-color="#c87779" stop-opacity=".55"/></linearGradient>
+<radialGradient id="porcelain-pool"><stop stop-color="#c87779" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#ffcbb9" stop-opacity=".24"/><stop offset="1" stop-color="#ffcbb9" stop-opacity="0"/></radialGradient>
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 <g transform="translate(65.14 904.51) rotate(43.35) scale(0.69 0.68)"><use href="#leaf-teal"/></g>
-<path d="M65.14 904.51Q143 835 177 786" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
-<path d="M99.99 872.33Q101.51 841.79 103.79 830.5" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="103.79" cy="830.5" r="7.57" fill="url(#honey)" opacity="1"/><circle cx="103.79" cy="830.5" r="7.57" fill="url(#honey-fold)" opacity="1"/><circle cx="102.79" cy="828.5" r="2.42" fill="#fff7dc" opacity="0.66"/><path d="M114.89 857.74Q130.09 857.27 152.89 857.1" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="152.89" cy="857.1" r="6.88" fill="url(#honey)" opacity="1"/><circle cx="152.89" cy="857.1" r="6.88" fill="url(#honey-fold)" opacity="1"/><circle cx="151.89" cy="855.1" r="2.2" fill="#fff7dc" opacity="0.66"/><path d="M128.64 843.7Q129.28 818.91 130.25 809.74" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="130.25" cy="809.74" r="5.01" fill="url(#honey)" opacity="1"/><circle cx="130.25" cy="809.74" r="5.01" fill="url(#honey-fold)" opacity="1"/><circle cx="129.25" cy="807.74" r="1.6" fill="#fff7dc" opacity="0.66"/><path d="M141.23 830.2Q153.2 828.76 171.16 828.23" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="171.16" cy="828.23" r="4.47" fill="url(#honey)" opacity="1"/><circle cx="171.16" cy="828.23" r="4.47" fill="url(#honey-fold)" opacity="1"/><circle cx="170.16" cy="826.23" r="1.43" fill="#fff7dc" opacity="0.66"/><path d="M152.65 817.25Q152.57 798.27 152.44 791.25" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="152.44" cy="791.25" r="4.49" fill="url(#honey)" opacity="1"/><circle cx="152.44" cy="791.25" r="4.49" fill="url(#honey-fold)" opacity="1"/><circle cx="151.44" cy="789.25" r="1.44" fill="#fff7dc" opacity="0.66"/><path d="M162.92 804.83Q171.65 802.76 184.73 801.99" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="184.73" cy="801.99" r="5.12" fill="url(#honey)" opacity="1"/><circle cx="184.73" cy="801.99" r="5.12" fill="url(#honey-fold)" opacity="1"/><circle cx="183.73" cy="799.99" r="1.64" fill="#fff7dc" opacity="0.66"/><circle cx="177" cy="786" r="6.49" fill="url(#honey)" opacity="1"/><circle cx="177" cy="786" r="6.49" fill="url(#honey-fold)" opacity="1"/><circle cx="176" cy="784" r="2.08" fill="#fff7dc" opacity="0.66"/>
+<path d="M65.14 904.51Q160 840 159 773" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
+
+<!-- Capullo en (159 773). -->
+<g transform="translate(159 773) rotate(8) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain)" opacity="1"/>
+<path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#porcelain-fold)" opacity="0.76"/>
+<path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
+<path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
+</g>
+
 </g></svg>

@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 310" stroke-linecap="round">
 <title>Olivo azul</title>
+<!-- olivo · composición completa. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -66,6 +68,7 @@
 </g>
 
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 <path d="M90 308Q140 138 67 48" fill="none" stroke="url(#stemWash)" stroke-width="2.23" opacity="1"/>
 <g transform="translate(101.59 261.97) rotate(-20.92) scale(-0.96 0.8)"><use href="#leaf-teal"/></g>

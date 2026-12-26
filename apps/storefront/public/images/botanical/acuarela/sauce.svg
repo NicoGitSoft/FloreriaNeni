@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 310" stroke-linecap="round">
 <title>Sauce de plata</title>
+<!-- sauce · composición completa. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -50,6 +52,7 @@
 </g>
 
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 <path d="M90 308Q21 173 111 40" fill="none" stroke="url(#stemWash)" stroke-width="2.6" opacity="1"/>
 <g transform="translate(73.8 270.24) rotate(-51.72) scale(-0.57 0.94)"><use href="#leaf-sage"/></g>

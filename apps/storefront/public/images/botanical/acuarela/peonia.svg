@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 520" stroke-linecap="round">
 <title>Peonía de jardín y salvia</title>
+<!-- peonia · composición completa. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 <linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
 <stop stop-color="#916632" stop-opacity=".73"/>
@@ -411,6 +413,7 @@
 </g>
 
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 <path d="M193 503Q273 368 217 193" fill="none" stroke="url(#stemWash)" stroke-width="3.6" opacity="1"/>
 <path d="M222.61 438.78Q156 403 57 337" fill="none" stroke="url(#stemWash)" stroke-width="2.45" opacity="1"/>
@@ -428,6 +431,8 @@
 <g transform="translate(321.81 344.87) rotate(5.3) scale(-0.34 0.56)"><use href="#leaf-teal"/></g>
 <g transform="translate(345.62 335.97) rotate(126.49) scale(0.28 0.47)"><use href="#leaf-sage"/></g>
 <g transform="translate(386 331) rotate(91.16) scale(0.22 0.4)"><use href="#leaf-sage"/></g>
-<circle cx="318.57" cy="281.59" r="3.28" fill="#804369" opacity="0.34"/><circle cx="316.79" cy="372.93" r="2.49" fill="#bd792d" opacity="0.52"/><circle cx="329.4" cy="281.01" r="3.14" fill="#bd792d" opacity="0.72"/><circle cx="293.11" cy="257.18" r="2.33" fill="#bd792d" opacity="0.49"/><circle cx="340.75" cy="374.07" r="2.57" fill="#804369" opacity="0.39"/><circle cx="302.4" cy="266.23" r="1.43" fill="#bd792d" opacity="0.61"/><circle cx="354.58" cy="285.16" r="1.49" fill="#bd792d" opacity="0.67"/><circle cx="378.4" cy="360.82" r="0.99" fill="#bd792d" opacity="0.76"/><circle cx="382.64" cy="316.95" r="1.22" fill="#804369" opacity="0.57"/><circle cx="322.57" cy="382.24" r="2.85" fill="#bd792d" opacity="0.72"/><circle cx="340.69" cy="254.68" r="2.54" fill="#bd792d" opacity="0.47"/><circle cx="390.09" cy="291.11" r="2.17" fill="#bd792d" opacity="0.79"/><circle cx="336.44" cy="309.31" r="2.01" fill="#804369" opacity="0.62"/><circle cx="409.69" cy="344.77" r="1.63" fill="#bd792d" opacity="0.79"/><circle cx="371.18" cy="319.28" r="2.06" fill="#bd792d" opacity="0.3"/><circle cx="417.23" cy="373.55" r="3.11" fill="#bd792d" opacity="0.81"/><g transform="translate(217 193) rotate(17) scale(1.88 1.88)"><use href="#peonia-large"/></g>
+<circle cx="318.57" cy="281.59" r="3.28" fill="#804369" opacity="0.34"/><circle cx="316.79" cy="372.93" r="2.49" fill="#bd792d" opacity="0.52"/><circle cx="329.4" cy="281.01" r="3.14" fill="#bd792d" opacity="0.72"/><circle cx="293.11" cy="257.18" r="2.33" fill="#bd792d" opacity="0.49"/><circle cx="340.75" cy="374.07" r="2.57" fill="#804369" opacity="0.39"/><circle cx="302.4" cy="266.23" r="1.43" fill="#bd792d" opacity="0.61"/><circle cx="354.58" cy="285.16" r="1.49" fill="#bd792d" opacity="0.67"/><circle cx="378.4" cy="360.82" r="0.99" fill="#bd792d" opacity="0.76"/><circle cx="382.64" cy="316.95" r="1.22" fill="#804369" opacity="0.57"/><circle cx="322.57" cy="382.24" r="2.85" fill="#bd792d" opacity="0.72"/><circle cx="340.69" cy="254.68" r="2.54" fill="#bd792d" opacity="0.47"/><circle cx="390.09" cy="291.11" r="2.17" fill="#bd792d" opacity="0.79"/><circle cx="336.44" cy="309.31" r="2.01" fill="#804369" opacity="0.62"/><circle cx="409.69" cy="344.77" r="1.63" fill="#bd792d" opacity="0.79"/><circle cx="371.18" cy="319.28" r="2.06" fill="#bd792d" opacity="0.3"/><circle cx="417.23" cy="373.55" r="3.11" fill="#bd792d" opacity="0.81"/>
+<!-- Flor: peonia. Unión con el tallo en (217 193). -->
+<g transform="translate(217 193) rotate(17) scale(1.88 1.88)"><use href="#peonia-large"/></g>
 
 </g></svg>

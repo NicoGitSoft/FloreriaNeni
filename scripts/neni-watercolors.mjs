@@ -84,6 +84,8 @@ const shapes = [
   "M0 3C-38-10-55-32-58-58C-62-80-48-76-43-90Q-39-100-21-98C-9-94 1-105 9-103C17-102 14-96 28-95C52-94 49-77 54-66C65-42 19-5 0 3Z",
   "M0 2C-12-10-51-42-48-66C-50-80-44-97-30-97L-18-94Q-9-104 0-100L12-95Q32-102 39-92C72-60 36-22 0 2Z",
   "M0 4C-15-6-64-51-45-74C-37-84-39-83-34-94C-22-107-6-91 8-98C37-110 39-89 45-77C61-47 37-20 0 4Z",
+  // The pointed sepals of a clematis wrap around a lighter central rib.
+  "M0 3C-19-9-49-41-38-67C-30-88-11-89-4-109C9-94 33-90 40-64C47-39 24-13 0 3Z",
 ]
 function petal(shape, color, detail) {
   const id = `p${shape}-${color}${detail ? "-silk" : ""}`
@@ -267,6 +269,8 @@ function flower(x, y, radius, angle, kind, detail = true) {
       ring(6, 0.8, 36, ["rose", "peach"], 1.22, 4)
       ring(5, 0.57, -7, ["rose", "plum", "rose"], 1.2)
       ring(4, 0.41, 18, ["rose"], 1.55, 4)
+    } else if (kind === "clematide") {
+      ring(6, 1, 6, ["iris", "indigo", "iris"], 1.04, 5)
     } else if (kind === "malva") {
       ring(5, 1, 10, ["iris", "plum", "iris"], 0.92, 4)
     }
@@ -278,10 +282,10 @@ function flower(x, y, radius, angle, kind, detail = true) {
     body +=
       kind === "peonia"
         ? group(`filter="url(#petals)"`, peonyHeart())
-        : place(0, 0, 0, scale, scale, heart(kind !== "anemona", !detail))
+        : place(0, 0, 0, scale, scale, heart(kind !== "anemona" && kind !== "clematide", !detail))
     define(id, group(`id="${id}"`, body))
   }
-  return place(x, y, angle, radius / 100, radius / 100, `<use href="#${id}"/>`)
+  return blossom(kind, x, y, place(x, y, angle, radius / 100, radius / 100, `<use href="#${id}"/>`))
 }
 
 function leaf(x, y, angle, length, width, color) {
@@ -306,7 +310,14 @@ function leaf(x, y, angle, length, width, color) {
 }
 
 // All offshoots use the same quadratic as their stem, including its tangent.
+const joints = new Set()
+function blossom(kind, x, y, markup) {
+  if (!joints.has(point(x, y))) throw new Error(`Flor sin tallo: ${kind} en ${point(x, y)}`)
+  return `\n<!-- Flor: ${kind}. Unión con el tallo en (${point(x, y)}). -->\n${markup}`
+}
+
 function stem([x, y], [cx, cy], [ex, ey], width, nodes = () => "") {
+  joints.add(point(ex, ey))
   const line = `M${point(x, y)}Q${point(cx, cy)} ${point(ex, ey)}`
   function at(t) {
     const s = 1 - t
@@ -399,7 +410,7 @@ function bell(x, y, angle, size, color) {
       ),
     )
   }
-  return place(x, y, angle, size, size, `<use href="#${id}"/>`)
+  return blossom("campánula", x, y, place(x, y, angle, size, size, `<use href="#${id}"/>`))
 }
 
 function flecks(x, y, spread) {
@@ -431,22 +442,62 @@ function layerDefinitions(body) {
     .map(([, value]) => value)
 }
 
+// Cut a leafy spray out of each print, keeping its original hinge on the stem.
+const styles = ["/* Generado por scripts/neni-watercolors.mjs. Pivotes en el lienzo original. */"]
+let moving
+function frond(start, ...args) {
+  const art = spray(start, ...args)
+  moving = { start, art }
+  return art
+}
+
 function plate(file, title, width, height, draw) {
   seed = 1729
   definitions.clear()
+  joints.clear()
+  moving = undefined
   const parts = new Map()
-  function layer(name, artwork) {
+  const pivots = new Map()
+  const pivot = ([x, y]) => n(x / width * 100) + "% " + n(y / height * 100) + "%"
+  function layer(name, artwork, start) {
+    if (start) pivots.set(name, pivot(start))
     parts.set(name, (parts.get(name) ?? "") + artwork)
     return artwork
   }
   const body = draw(layer)
-  function svg(art, defs, x, w) {
+  if (file === "clematide" || file === "enredadera" || file === "ramillete") {
+    const bouquet = file === "ramillete"
+    styles.push(`[data-plant="${file}"] {
+  --ratio: ${width} / ${height};
+  --still: url("${file}-${bouquet ? "flores" : "fija"}.svg");
+  --leaves: url("${file}-${bouquet ? "alto" : "alta"}.svg");
+  --second: url("${file}-${bouquet ? "bajo" : "baja"}.svg");
+  --joint: ${bouquet ? "15% 78%" : pivots.get("alta")};
+  --other-joint: ${bouquet ? "17% 78%" : pivots.get("baja")};
+}`)
+  }
+  if (moving) {
+    const { start, art } = moving
+    if (!body.includes(art)) throw new Error("Rama ausente: " + file)
+    layer("fija", body.replace(art, ""))
+    layer("rama", art)
+    styles.push(`[data-plant="${file}"] {
+  --ratio: ${width} / ${height};
+  --still: url("${file}-fija.svg");
+  --leaves: url("${file}-rama.svg");
+  --joint: ${pivot(start)};
+}`)
+  }
+  function svg(art, defs, x, w, part = "composición completa") {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} 0 ${w} ${height}" stroke-linecap="round">
 <title>${title}</title>
+<!-- ${file} · ${part}. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
 <defs>
 ${wet}
 ${defs.join("\n")}
 </defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
 ${art}
 </g></svg>\n`
@@ -456,7 +507,7 @@ ${art}
     // Leave space for stems that lean into the neighbouring quarter.
     const x = file === "pradera" ? (name - 1) * 310 - 155 : 0
     const w = file === "pradera" ? 620 : width
-    writeFileSync(new URL(`${file}-${name}.svg`, layers), svg(part, layerDefinitions(part), x, w))
+    writeFileSync(new URL(`${file}-${name}.svg`, layers), svg(part, layerDefinitions(part), x, w, `capa ${name}`))
   }
 }
 
@@ -476,7 +527,7 @@ plate(
       [235, 181],
       3.6,
       (at) =>
-        spray(at(0.17), [143, 345], [68, 340], 5, 60, amber, true) +
+        frond(at(0.17), [143, 345], [68, 340], 5, 60, amber, true) +
         spray(at(0.31), [280, 343], [360, 311], 4, 68, amber, true) +
         berries(at(0.11), [274, 405], [314, 377], "honey"),
     ) +
@@ -498,7 +549,7 @@ plate(
       4,
       (at) =>
         spray(at(0.23), [156, 403], [57, 337], 5, 80, silver) +
-        spray(at(0.16), [287, 329], [386, 331], 6, 76, silver, true),
+        frond(at(0.16), [287, 329], [386, 331], 6, 76, silver, true),
     ) +
     flecks(356, 319, 70) +
     flower(217, 193, 188, 17, "peonia"),
@@ -516,7 +567,7 @@ plate(
       [182, 159],
       3,
       (at) =>
-        spray(at(0.21), [220, 303], [309, 253], 8, 70, silver, true) +
+        frond(at(0.21), [220, 303], [309, 253], 8, 70, silver, true) +
         berries(at(0.1), [148, 310], [75, 277], "plum"),
     ) +
     flecks(133, 306, 63) +
@@ -539,7 +590,7 @@ plate(
         stem(at(0.25), [270, 310], [335, 308], 2.6) +
         berries(at(0.45), [130, 190], [99, 120], "honey") +
         stem(at(0.31), [186, 330], [117, 272], 2.6) +
-        spray(at(0.09), [337, 462], [363, 376], 6, 72, silver),
+        frond(at(0.09), [337, 462], [363, 376], 6, 72, silver),
     ) +
     flecks(103, 170, 64) +
     flower(335, 308, 66, 23, "malva", false) +
@@ -550,7 +601,7 @@ plate(
 function lace(start, control, end) {
   function floret(x, y) {
     const size = between(0.54, 1.12)
-    return place(
+    return blossom("bruma", x, y, place(
       x,
       y,
       between(0, 360),
@@ -559,7 +610,7 @@ function lace(start, control, end) {
       repeat(5, (i) => place(0, 0, i * 72, 0.075, 0.098, petal(1, "iris", false))) +
         dot(0, 0, 2.8, "#88563c") +
         dot(-0.6, -0.8, 1.4, "#ffe6ad"),
-    )
+    ))
   }
   return stem(
     start,
@@ -603,7 +654,7 @@ plate(
       [147, 198],
       3.2,
       (at) =>
-        spray(at(0.09), [24, 317], [72, 222], 8, 78, silver, true) +
+        frond(at(0.09), [24, 317], [72, 222], 8, 78, silver, true) +
         spray(at(0.14), [278, 366], [296, 265], 7, 77, silver) +
         berries(at(0.39), [80, 217], [55, 90], "plum") +
         lace(at(0.33), [224, 231], [277, 132]) +
@@ -626,7 +677,7 @@ plate(
         stem([141, 52], [166, 52], [170, 80], 3) +
         stem(at(0.42), [248, 145], [262, 229], 3) +
         stem(at(0.34), [132, 196], [149, 295], 2.5) +
-        spray(at(0.08), [179, 418], [269, 377], 6, 88, silver, true) +
+        frond(at(0.08), [179, 418], [269, 377], 6, 88, silver, true) +
         leaf(...at(0.2).slice(0, 2), -21, 138, -34, "teal") +
         leaf(...at(0.37).slice(0, 2), -18, 110, -27, "sage") +
         berries(at(0.055), [167, 529], [252, 504], "plum"),
@@ -659,6 +710,9 @@ plate(
       "flores",
       flecks(239, 203, 58) +
         flecks(380, 320, 51) +
+        stem([141, 357], [218, 330], [290, 337], 3) +
+        stem([141, 357], [97, 286], [104, 202], 3.2) +
+        stem([141, 357], [138, 337], [141, 319], 3.6) +
         flower(290, 337, 85, 19, "malva", false) +
         flower(104, 202, 70, 14, "cosmos", false) +
         flower(141, 319, 129, -12, "peonia"),
@@ -672,12 +726,15 @@ plate(
   425,
   () =>
     spray([469, 99], [287, 41], [73, 89], 10, 71, silver, true) +
-    spray([511, 71], [562, 243], [529, 368], 9, 74, silver) +
+    frond([511, 71], [562, 243], [529, 368], 9, 74, silver) +
     berries([415, 61], [289, 148], [192, 122], "plum") +
     spray([485, 93], [448, 212], [324, 233], 5, 75, inkberry, true) +
     berries([463, 146], [400, 249], [461, 300], "honey") +
     flecks(298, 124, 61) +
     flecks(490, 283, 52) +
+    stem([475, 92], [412, 115], [312, 84], 3) +
+    stem([475, 92], [486, 182], [506, 224], 3) +
+    stem([475, 92], [472, 105], [461, 125], 3.6) +
     flower(312, 84, 68, -14, "malva", false) +
     flower(506, 224, 78, 37, "cosmos", false) +
     flower(461, 125, 126, -14, "anemona"),
@@ -750,32 +807,42 @@ function jasmine(x, y, angle, size) {
     define("jasmine", group('id="jasmine"', group('filter="url(#petals)"', petals) +
       dot(0, 0, 13, wash("honey")) + pollen))
   }
-  return place(x, y, angle, size / 100, size / 100, '<use href="#jasmine"/>')
+  return blossom("jazmín", x, y, place(x, y, angle, size / 100, size / 100, '<use href="#jasmine"/>'))
 }
 
-plate("jazmin", "Jazmín de la mañana", 480, 380, () => place(24, 0, 0, 1, 1,
-  stem([18, 24], [148, 61], [269, 49], 3.8, at =>
-    spray(at(.74), [342, 78], [404, 147], 8, 89, silver, true) +
-    spray(at(.15), [42, 221], [123, 331], 10, 80, silver) +
-    stem(at(.38), [82, 167], [168, 232], 3.2) +
-    stem(at(.53), [208, 56], [282, 147], 2.5) +
-    berries(at(.34), [228, 174], [194, 291], "honey") +
-    berries(at(.82), [343, 100], [338, 208], "plum") +
-    spray(at(.19), [101, 64], [58, 142], 4, 55, inkberry, true) +
+plate("jazmin", "Jazmín de la mañana", 480, 380, () => stem([42, 24], [172, 61], [293, 49], 3.8, at =>
+    frond(at(.74), [366, 78], [428, 147], 8, 89, silver, true) +
+    spray(at(.15), [66, 221], [147, 331], 10, 80, silver) +
+    stem(at(.43), [185, 67], [175, 112], 3.1) +
+    stem(at(.38), [106, 167], [192, 232], 3.2) +
+    stem(at(.53), [232, 56], [306, 147], 2.5) +
+    berries(at(.34), [252, 174], [218, 291], "honey") +
+    berries(at(.82), [367, 100], [362, 208], "plum") +
+    spray(at(.19), [125, 64], [82, 142], 4, 55, inkberry, true) +
     leaf(...at(1), 106, 46, "sage"),
   ) +
-  flecks(277, 219, 82) +
-  jasmine(168, 232, -15, 51) + jasmine(282, 147, 11, 64) + jasmine(151, 112, 35, 106),
-))
+  flecks(301, 219, 82) +
+  jasmine(192, 232, -15, 51) + jasmine(306, 147, 11, 64) + jasmine(175, 112, 35, 106),
+)
+
+// Folded bud. Its calyx meets the end of its own stalk.
+function bud(start, control, [x, y], angle, color) {
+  const cup = "M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z"
+  return stem(start, control, [x, y], 2.4) +
+    `\n<!-- Capullo en (${point(x, y)}). -->\n` +
+    place(x, y, angle, 1, 1, paint(cup, wash(color)) + paint(cup, pigment(color + "-fold"), .76) +
+      paint("M0 0Q9-25-2-44Q1-17-6-6Z", "#fff2d7", .48) +
+      paint("M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2", wash("sage"), .96))
+}
 
 // The two arcs share a tangent at the turn. Each leaf starts on one of them.
-function climber(file, title, palette, buds) {
+function climber(file, title, palette, jasmineVine) {
   plate(file, title, 240, 1120, layer => {
-    // Each moving leaf shares its point on the stem with a berry sprig.
+    // Each moving leaf shares its point on the stem with a flower bud.
     // Keep the full drawing for the herbarium and export the three pieces for the grid.
     const branches = []
-    function sprig(name, art) {
-      branches.push(layer(name, art))
+    function sprig(name, art, start) {
+      branches.push(layer(name, art, start))
       return ""
     }
     function trail(at, side, name, index, joint) {
@@ -786,43 +853,50 @@ function climber(file, title, palette, buds) {
         const length = between(48, 81)
         const color = palette[i % palette.length]
         const blade = leaf(x, y, angle + flip * between(32, 67), length, flip * length * between(.3, .54), color)
-        return i === index ? sprig(name, blade) : blade
+        return i === index ? sprig(name, blade, [x, y]) : blade
       })
     }
     const lower = .36, upper = .26
     const still = stem([127, 1085], [-5, 839], [119, 567], 3.9, at =>
-      trail(at, 1, "baja", 4, lower) + sprig("baja", berries(at(lower), [143, 835], [177, 786], "honey")) +
+      trail(at, 1, "baja", 4, lower) + sprig("baja", bud(at(lower), [160, 840], [159, 773], 8, jasmineVine ? "porcelain" : "iris")) +
       stem(at(.24), [166, 940], [162, 891], 2.5) +
-      stem(at(.73), [157, 648], [160, 603], 2.4) +
+      (jasmineVine
+        ? stem(at(.73), [157, 648], [160, 603], 2.4) + stem(at(.17), [82, 978], [100, 964], 2.1)
+        : leaf(...at(.73).slice(0, 2), 56, 93, 41, "teal")) +
       spray(at(.15), [159, 1009], [182, 958], 4, 56, silver, true),
     ) +
     stem([119, 567], [243, 295], [110, 75], 3.5, at =>
-      trail(at, -1, "alta", 3, upper) + sprig("alta", berries(at(upper), [58, 452], [45, 391], "plum")) +
+      trail(at, -1, "alta", 3, upper) + sprig("alta", bud(at(upper), [69, 444], [58, 395], -25, jasmineVine ? "porcelain" : "iris")) +
       stem(at(.45), [70, 333], [75, 266], 2.3) +
-      stem(at(.76), [65, 179], [74, 139], 2.7) +
+      (jasmineVine
+        ? stem(at(.76), [65, 179], [74, 139], 2.7) + stem(at(.56), [156, 268], [154, 329], 2)
+        : leaf(...at(.76).slice(0, 2), -47, 73, -32, "sage")) +
       leaf(...at(1), 68, 25, palette[0]),
     ) +
-    flecks(113, 219, 80) + flecks(106, 704, 83) + buds()
-    return layer("fija", still) + branches.join("")
+    flecks(113, 219, 80) + flecks(106, 704, 83)
+    const blooms = jasmineVine
+      ? jasmine(162, 891, 26, 68) + jasmine(160, 603, 16, 56) +
+        jasmine(75, 266, -22, 68) + jasmine(74, 139, 12, 46) +
+        jasmine(100, 964, 1, 34) + jasmine(154, 329, -3, 34)
+      : flower(162, 891, 69, -5, "clematide", false) + flower(75, 266, 68, -12, "clematide", false)
+    return layer("fija", still + blooms) + branches.join("")
   })
 }
 
-climber("enredadera", "Enredadera de jazmines", silver, () =>
-  jasmine(162, 891, 26, 68) + jasmine(160, 603, 16, 56) +
-  jasmine(75, 266, -22, 68) + jasmine(74, 139, 12, 46) +
-  jasmine(100, 964, 1, 34) + jasmine(154, 329, -3, 34),
-)
-climber("clematide", "Clemátides y campánulas", ["teal", "sage", "indigo", "plum"], () =>
-  flower(162, 891, 69, -5, "malva", false) + bell(160, 603, 15, 1.18, "iris") +
-  flower(75, 266, 68, -12, "malva", false) + bell(74, 139, 20, .88, "iris"),
-)
+climber("enredadera", "Enredadera de jazmines", silver, true)
+climber("clematide", "Clemátide violeta", ["teal", "sage", "indigo", "plum"], false)
 
 plate("guirnalda", "Guirnalda de durazno y jazmín", 850, 228, () =>
   spray([399, 117], [250, 28], [60, 147], 12, 82, silver, true) +
-  spray([453, 119], [635, 206], [799, 85], 12, 89, silver) +
+  frond([453, 119], [635, 206], [799, 85], 12, 89, silver) +
   berries([427, 109], [227, 244], [125, 167], "honey") +
   berries([415, 128], [604, 5], [689, 54], "plum") +
   flecks(202, 110, 91) + flecks(639, 105, 94) +
+  stem([418, 133], [367, 66], [308, 76], 2.6) +
+  stem([418, 133], [476, 126], [545, 148], 2.6) +
+  stem([418, 133], [421, 126], [419, 113], 3) +
   jasmine(308, 76, 13, 53) + jasmine(545, 148, -17, 58) +
   flower(419, 113, 112, 8, "peonia", false),
 )
+
+writeFileSync(new URL("plantas.css", layers), styles.join("\n") + "\n")
