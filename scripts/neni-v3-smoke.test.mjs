@@ -127,6 +127,27 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
 
 const { tiles, models } = JSON.parse(source("apps/storefront/public/images/botanical/brisa/ramas.json"))
 
+test("each connected plant keeps a consistent leaf profile and a single flower type", () => {
+  for (const [name, { stems, pieces }] of Object.entries(models)) {
+    const svg = source("apps/storefront/public/images/botanical/acuarela/" + name + ".svg")
+    const plants = stems.map(() => ({ flowers: new Set(), ratios: [] }))
+    const rootOf = i => stems[i].parent ? rootOf(stems[i].parent[0]) : plants[i]
+    for (const [, kind, x, y] of svg.matchAll(/<!-- Flor: ([^.]+)\. Unión con el tallo en \((\S+) (\S+)\)\./g)) {
+      const i = stems.findIndex(({ curve }) => curve[4] === Number(x) && curve[5] === Number(y))
+      assert.notEqual(i, -1, name)
+      rootOf(i).flowers.add(kind)
+    }
+    for (const [i, , tile, , sx, sy] of pieces) {
+      if (tiles[tile].startsWith("leaf-")) rootOf(i).ratios.push(Math.abs(sx / sy) * .48)
+    }
+    for (const { flowers, ratios } of plants) {
+      assert.ok(flowers.size <= 1, name)
+      // Allow individual variation, but not a switch from willow to olive.
+      if (ratios.length) assert.ok(Math.max(...ratios) - Math.min(...ratios) < .12, name)
+    }
+  }
+})
+
 test("every stem flexes, each joint stays on its parent and the large flowers stay fixed", () => {
   assert.equal(Object.keys(models).length, 15)
   function at(curve, t, axis) {
@@ -184,6 +205,28 @@ test("the garland reuses the fine leaves, while the first branch to bend follows
   }
 })
 
+test("a gesture reaches every meadow stem in addition to the ambient wind", () => {
+  for (const [name, left, width] of [
+    ["pradera", 0, 1], ["sauce", .107, .113], ["olivo", .274, .138],
+    ["sauce", .547, -.117], ["olivo", .614, .131],
+  ]) {
+    const field = { left, width, sign: Math.sign(width) }
+    const plant = createBranches(models[name], tiles)
+    for (const direction of [1, -1]) {
+      const moved = new Set()
+      for (let t = .25; t < 1.7; t += .1) {
+        plant.pose(t, [], field)
+        const ambient = plant.stems.map(stem => stem.curve.slice())
+        plant.pose(t, [{ start: 0, direction, strength: 1 }], field)
+        plant.stems.forEach(({ curve }, i) => {
+          if (curve.some((v, j) => Math.abs(v - ambient[i][j]) > .025)) moved.add(i)
+        })
+      }
+      assert.equal(moved.size, plant.stems.length, name)
+    }
+  }
+})
+
 function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, saveData = false } = {}) {
   const calls = { animations: [], pixels: 0 }
   const stops = () => ({ addColorStop() {} })
@@ -201,7 +244,7 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     return anim
   }
   const plant = {
-    closest: () => meadow ? {} : null,
+    closest: () => meadow ? field : null,
     getBoundingClientRect: () => ({ left: 50, right: 120, top: 30, bottom: 100 }),
   }
   const field = {
@@ -301,13 +344,17 @@ test("the meadow moves by itself only when visible, without petals", async () =>
   calls.tick()
   assert.equal(calls.frames, 1)
   assert.equal(calls.pixels, 0)
+  // Input is well outside this sprig but inside the shared bed.
+  calls.pointermove({ clientX: 710, clientY: 64, timeStamp: 30 })
+  calls.tick()
+  assert.equal(calls.direction, 1)
   calls.intersection([{ target: plant, isIntersecting: false }])
   calls.tick()
   assert.equal(calls.raf, undefined)
   calls.intersection([{ target: plant, isIntersecting: true }])
   await setImmediate()
   calls.tick()
-  assert.equal(calls.frames, 2)
+  assert.equal(calls.frames, 3)
   document.hidden = true
   calls.visibilitychange()
   assert.equal(calls.mounted, false)

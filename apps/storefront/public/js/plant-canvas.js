@@ -42,8 +42,13 @@ function draw(ctx, plant, width, height, atlas) {
     ctx.translate(px, py)
     ctx.rotate(rotation)
     ctx.scale(sx, sy)
-    ctx.drawImage(atlas, tile % 4 * 256, Math.floor(tile / 4) * 256,
-      256, 256, -64, -baseY, 128, 128)
+    // Sample the painted rectangle instead of compositing a mostly
+    // transparent 256px tile for every berry, leaf and floret.
+    const w = baseY === 64 ? 14 : 30
+    const top = baseY === 64 ? 14 : 103
+    const h = baseY === 64 ? 28 : 108
+    ctx.drawImage(atlas, tile % 4 * 256 + (64 - w) * 2, Math.floor(tile / 4) * 256 + (baseY - top) * 2,
+      w * 4, h * 2, -w, -top, w * 2, h)
     ctx.restore()
   }
   ctx.restore()
@@ -69,7 +74,8 @@ export async function preparePlant(el) {
 
   function resize() {
     const size = el.clientWidth
-    const scale = Math.min(window.devicePixelRatio || 1, 2, 1536 / Math.max(size, el.clientHeight, 1))
+    const limit = meadow ? 1152 : 1536
+    const scale = Math.min(window.devicePixelRatio || 1, 2, limit / Math.max(size, el.clientHeight, 1))
     canvas.width = Math.max(1, Math.round(size * 1.12 * scale))
     canvas.height = Math.max(1, Math.round(el.clientHeight * 1.12 * scale))
     ctx.lineCap = "round"
@@ -87,7 +93,7 @@ export async function preparePlant(el) {
   }
 
   function render(now) {
-    if (now - last < (field ? .032 : .015)) return true
+    if (now - last < (field ? (gusts.length ? .032 : .048) : .015)) return true
     last = now
     while (gusts.length && now - gusts[0].start > gustDuration) gusts.shift()
     plant.pose(now, gusts, field)
@@ -96,8 +102,18 @@ export async function preparePlant(el) {
   }
 
   function stir(now, direction, strength) {
-    if (field || (gusts.length && now - gusts.at(-1).start < 1.08)) return
-    gusts.push({ start: now, direction: mirrored ? -direction : direction, strength })
+    const lastGust = gusts.at(-1)
+    const sign = mirrored && !field ? -direction : direction
+    if (lastGust && now - lastGust.start < 1.08) {
+      // A touch starts before its direction is known. Resolve it during the
+      // initial rise, then let the wave pass without restarting on every pixel.
+      if (now - lastGust.start < .13) {
+        lastGust.direction = sign
+        lastGust.strength = Math.max(lastGust.strength, strength)
+      }
+      return
+    }
+    gusts.push({ start: now, direction: sign, strength })
   }
 
   function mount() {

@@ -23,17 +23,19 @@ function pulse(t) {
 function wind(part, now, gusts, field) {
   const { x, lag, period } = part
   let pressure = 0
+  // Map every local sample into one shared strip, including reflected plants.
+  const position = field ? field.left + x * field.width : x
   if (field) {
-    const phase = now - 1.35 * (field.left + x * field.width) - lag
-    pressure = field.sign * (.44 * Math.sin(phase * 1.19) +
+    const phase = now - 1.35 * position - lag
+    pressure = (.44 * Math.sin(phase * 1.19) +
       .26 * Math.sin(phase * 1.87 + .8) + .12 * Math.sin(phase * 3.33 / period))
   }
   for (const gust of gusts) {
-    const distance = gust.direction > 0 ? x : 1 - x
+    const distance = gust.direction > 0 ? position : 1 - position
     const t = (now - gust.start - distance * .37 - lag) / period
     pressure += gust.direction * gust.strength * pulse(t)
   }
-  return Math.max(-1.15, Math.min(1.15, pressure))
+  return (field?.sign ?? 1) * Math.max(-1.15, Math.min(1.15, pressure))
 }
 
 export function createBranches(model, tiles) {

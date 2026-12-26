@@ -27,7 +27,8 @@ function mount() {
   }
 
   async function start(el) {
-    const state = {}
+    // The entire meadow shares a hit area, including the four stems behind it.
+    const state = { bed: el.closest(".meadow-bed") }
     plants.set(el, state)
     try {
       const drawing = await preparePlant(el)
@@ -35,7 +36,7 @@ function mount() {
       state.drawing = drawing
       drawing.mount()
       if (state.gust) drawing.stir(performance.now() / 1000, ...state.gust)
-      if (state.gust || el.closest(".meadow-bed")) {
+      if (state.gust || state.bed) {
         moving.add(el)
         requestFrame()
       }
@@ -102,12 +103,14 @@ function mount() {
   function stir({ x, y, time }, now) {
     const dt = previous ? time - previous.time : Infinity
     const dx = dt < 220 ? x - previous.x : 0
-    const direction = Math.abs(dx) > 1 ? Math.sign(dx) : previous?.direction ?? 1
+    const direction = Math.abs(dx) > 1 ? Math.sign(dx) :
+      dt < 220 ? previous.direction : x > window.innerWidth / 2 ? -1 : 1
     previous = { x, time, direction }
     const strength = .88 + Math.min(.4, Math.abs(dx) / Math.max(dt, 8) * .32)
     for (const wind of scenes.values()) wind.stir(x, y, direction)
+    let bedRect
     for (const [el, state] of plants) {
-      const r = el.getBoundingClientRect()
+      const r = state.bed ? bedRect ??= state.bed.getBoundingClientRect() : el.getBoundingClientRect()
       if (x < r.left - 12 || x > r.right + 12 || y < r.top - 12 || y > r.bottom + 12) continue
       if (state.drawing) {
         state.drawing.stir(now, direction, strength)
