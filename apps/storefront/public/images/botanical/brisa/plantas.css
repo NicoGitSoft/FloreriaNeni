@@ -14,3 +14,6 @@
 [data-plant="enredadera"] { --ratio: 240 / 1120; --print: url("../acuarela/enredadera.svg"); }
 [data-plant="clematide"] { --ratio: 240 / 1120; --print: url("../acuarela/clematide.svg"); }
 [data-plant="guirnalda"] { --ratio: 850 / 228; --print: url("../acuarela/guirnalda.svg"); }
+[data-plant="azahar"] { --ratio: 670 / 285; --print: url("../acuarela/azahar.svg"); }
+[data-plant="amapolas"] { --ratio: 410 / 560; --print: url("../acuarela/amapolas.svg"); }
+[data-plant="glicina"] { --ratio: 576 / 456; --print: url("../acuarela/glicina.svg"); }

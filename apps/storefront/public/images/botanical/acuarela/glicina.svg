@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 456" stroke-linecap="round">
+<title>Glicina al atardecer</title>
+<!-- glicina · composición completa. Editar en scripts/neni-watercolors.mjs. -->
+<!-- Definiciones reutilizables. Los elementos use de abajo colocan cada pieza. -->
+<defs>
+<linearGradient id="stemWash" gradientUnits="userSpaceOnUse" x2="0" y2="500">
+<stop stop-color="#916632" stop-opacity=".73"/>
+<stop offset=".46" stop-color="#c99553" stop-opacity=".58"/>
+<stop offset="1" stop-color="#845636" stop-opacity=".76"/>
+</linearGradient>
+<filter id="petals" color-interpolation-filters="sRGB">
+<feTurbulence baseFrequency=".053" numOctaves="4" seed="19" type="fractalNoise" result="water"/>
+<feDisplacementMap in="SourceGraphic" in2="water" scale="3.4" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+<feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="3" result="tooth"/>
+<feDisplacementMap in="edge" in2="tooth" scale=".94" xChannelSelector="R" yChannelSelector="G" result="bleed"/>
+</filter>
+<filter id="wet" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="3" result="tooth"/>
+<feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .39 0 0 0 .74" result="grain"/>
+<feComposite in="SourceGraphic" in2="grain" operator="in"/>
+</filter>
+<radialGradient id="sage" cx=".48" cy=".98" r=".993">
+<stop stop-color="#364740"/><stop offset=".23" stop-color="#507266" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#a7b597" stop-opacity=".47"/><stop offset=".95" stop-color="#ece6ba" stop-opacity=".22"/>
+<stop offset="1" stop-color="#a7b597" stop-opacity=".52"/></radialGradient>
+<linearGradient id="sage-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#507266" stop-opacity=".57"/><stop offset=".33" stop-color="#a7b597" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#ece6ba" stop-opacity=".76"/><stop offset="1" stop-color="#507266" stop-opacity=".55"/></linearGradient>
+<radialGradient id="sage-pool"><stop stop-color="#507266" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#a7b597" stop-opacity=".24"/><stop offset="1" stop-color="#a7b597" stop-opacity="0"/></radialGradient>
+<g id="leaf-sage"><path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#sage)" opacity="0.95"/>
+<path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#sage-fold)" opacity="0.84"/>
+<path d="M0 0Q7-43-11-98Q45-57 8-24Z" fill="#507266" opacity="0.28"/>
+<circle cx="-5" cy="-55" r="24" fill="url(#sage-pool)" opacity="1"/><path d="M0 0C-1-27 6-35-10-91" fill="none" stroke="#364740" stroke-width="1.4" opacity="0.58"/>
+<path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#ece6ba" stroke-width="1.15" opacity="0.68"/>
+</g>
+
+<radialGradient id="teal" cx=".48" cy=".98" r=".993">
+<stop stop-color="#2c3555"/><stop offset=".23" stop-color="#46657a" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#98b5b2" stop-opacity=".47"/><stop offset=".95" stop-color="#e9e7cc" stop-opacity=".22"/>
+<stop offset="1" stop-color="#98b5b2" stop-opacity=".52"/></radialGradient>
+<linearGradient id="teal-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#46657a" stop-opacity=".57"/><stop offset=".33" stop-color="#98b5b2" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#e9e7cc" stop-opacity=".76"/><stop offset="1" stop-color="#46657a" stop-opacity=".55"/></linearGradient>
+<radialGradient id="teal-pool"><stop stop-color="#46657a" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#98b5b2" stop-opacity=".24"/><stop offset="1" stop-color="#98b5b2" stop-opacity="0"/></radialGradient>
+<g id="leaf-teal"><path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#teal)" opacity="0.95"/>
+<path d="M0 0C-9-23-38-33-20-66Q-10-82-12-100C-5-91 23-74 23-49C23-27 4-22 0 0Z" fill="url(#teal-fold)" opacity="0.84"/>
+<path d="M0 0Q7-43-11-98Q45-57 8-24Z" fill="#46657a" opacity="0.28"/>
+<circle cx="-5" cy="-55" r="24" fill="url(#teal-pool)" opacity="1"/><path d="M0 0C-1-27 6-35-10-91" fill="none" stroke="#2c3555" stroke-width="1.4" opacity="0.58"/>
+<path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e9e7cc" stroke-width="1.15" opacity="0.68"/>
+</g>
+
+<radialGradient id="iris" cx=".48" cy=".98" r=".993">
+<stop stop-color="#301045"/><stop offset=".23" stop-color="#71379e" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#c5a7e0" stop-opacity=".47"/><stop offset=".95" stop-color="#f5def1" stop-opacity=".22"/>
+<stop offset="1" stop-color="#c5a7e0" stop-opacity=".52"/></radialGradient>
+<linearGradient id="iris-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#71379e" stop-opacity=".57"/><stop offset=".33" stop-color="#c5a7e0" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#f5def1" stop-opacity=".76"/><stop offset="1" stop-color="#71379e" stop-opacity=".55"/></linearGradient>
+<radialGradient id="iris-pool"><stop stop-color="#71379e" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#c5a7e0" stop-opacity=".24"/><stop offset="1" stop-color="#c5a7e0" stop-opacity="0"/></radialGradient>
+<g id="raceme-iris"><path d="M0 0C9-4 20-8 28 3C33 14 24 25 10 23Q-4 16 0 0" fill="url(#iris)" opacity="0.94"/>
+<path d="M0 0C9-4 20-8 28 3C33 14 24 25 10 23Q-4 16 0 0" fill="url(#iris-fold)" opacity="0.72"/>
+<path d="M0 0C3 13 24 11 14 32C-4 30-5 11 0 0" fill="url(#iris)" opacity="1"/>
+<path d="M0 0C3 13 24 11 14 32C-4 30-5 11 0 0" fill="url(#iris-pool)" opacity="0.69"/>
+<path d="M0 0Q20-4 25 9Q18 4 9 11Z" fill="#fff5ea" opacity="0.43"/>
+<path d="M2 2Q16 17 12 31" fill="none" stroke="#fff9ed" stroke-width="1.32" opacity="0.67"/>
+<circle cx="9" cy="10" r="2.4" fill="#ebae51" opacity="0.83"/></g>
+
+<radialGradient id="lilac" cx=".48" cy=".98" r=".993">
+<stop stop-color="#462458"/><stop offset=".23" stop-color="#9063b0" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#d79cd3" stop-opacity=".47"/><stop offset=".95" stop-color="#fff0f5" stop-opacity=".22"/>
+<stop offset="1" stop-color="#d79cd3" stop-opacity=".52"/></radialGradient>
+<linearGradient id="lilac-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#9063b0" stop-opacity=".57"/><stop offset=".33" stop-color="#d79cd3" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#fff0f5" stop-opacity=".76"/><stop offset="1" stop-color="#9063b0" stop-opacity=".55"/></linearGradient>
+<radialGradient id="lilac-pool"><stop stop-color="#9063b0" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#d79cd3" stop-opacity=".24"/><stop offset="1" stop-color="#d79cd3" stop-opacity="0"/></radialGradient>
+<g id="raceme-lilac"><path d="M0 0C9-4 20-8 28 3C33 14 24 25 10 23Q-4 16 0 0" fill="url(#lilac)" opacity="0.94"/>
+<path d="M0 0C9-4 20-8 28 3C33 14 24 25 10 23Q-4 16 0 0" fill="url(#lilac-fold)" opacity="0.72"/>
+<path d="M0 0C3 13 24 11 14 32C-4 30-5 11 0 0" fill="url(#lilac)" opacity="1"/>
+<path d="M0 0C3 13 24 11 14 32C-4 30-5 11 0 0" fill="url(#lilac-pool)" opacity="0.69"/>
+<path d="M0 0Q20-4 25 9Q18 4 9 11Z" fill="#fff5ea" opacity="0.43"/>
+<path d="M2 2Q16 17 12 31" fill="none" stroke="#fff9ed" stroke-width="1.32" opacity="0.67"/>
+<circle cx="9" cy="10" r="2.4" fill="#ebae51" opacity="0.83"/></g>
+
+<radialGradient id="indigo" cx=".48" cy=".98" r=".993">
+<stop stop-color="#160b3f"/><stop offset=".23" stop-color="#433783" stop-opacity=".87"/>
+<stop offset=".63" stop-color="#889ad4" stop-opacity=".47"/><stop offset=".95" stop-color="#e6edff" stop-opacity=".22"/>
+<stop offset="1" stop-color="#889ad4" stop-opacity=".52"/></radialGradient>
+<linearGradient id="indigo-fold" x1="0" y1=".68" x2=".96" y2=".3">
+<stop stop-color="#433783" stop-opacity=".57"/><stop offset=".33" stop-color="#889ad4" stop-opacity=".1"/>
+<stop offset=".6" stop-color="#e6edff" stop-opacity=".76"/><stop offset="1" stop-color="#433783" stop-opacity=".55"/></linearGradient>
+<radialGradient id="indigo-pool"><stop stop-color="#433783" stop-opacity=".65"/>
+<stop offset=".83" stop-color="#889ad4" stop-opacity=".24"/><stop offset="1" stop-color="#889ad4" stop-opacity="0"/></radialGradient>
+<g id="raceme-indigo"><path d="M0 0C9-4 20-8 28 3C33 14 24 25 10 23Q-4 16 0 0" fill="url(#indigo)" opacity="0.94"/>
+<path d="M0 0C9-4 20-8 28 3C33 14 24 25 10 23Q-4 16 0 0" fill="url(#indigo-fold)" opacity="0.72"/>
+<path d="M0 0C3 13 24 11 14 32C-4 30-5 11 0 0" fill="url(#indigo)" opacity="1"/>
+<path d="M0 0C3 13 24 11 14 32C-4 30-5 11 0 0" fill="url(#indigo-pool)" opacity="0.69"/>
+<path d="M0 0Q20-4 25 9Q18 4 9 11Z" fill="#fff5ea" opacity="0.43"/>
+<path d="M2 2Q16 17 12 31" fill="none" stroke="#fff9ed" stroke-width="1.32" opacity="0.67"/>
+<circle cx="9" cy="10" r="2.4" fill="#ebae51" opacity="0.83"/></g>
+
+</defs>
+<!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
+<g filter="url(#wet)">
+<path data-stem="0" d="M562 12Q338 106 43 76" fill="none" stroke="url(#stemWash)" stroke-width="3.78" opacity="1"/>
+<path data-stem="1" d="M511.86 31.18Q463 116 508 262" fill="none" stroke="url(#stemWash)" stroke-width="2.51" opacity="1"/>
+<g data-piece="0" transform="translate(500.02 56.13) rotate(-191.65) scale(-0.68 0.9)"><use href="#leaf-sage"/></g>
+<g data-piece="1" transform="translate(494.53 72.77) rotate(-112.63) scale(0.61 0.81)"><use href="#leaf-teal"/></g>
+<g data-piece="2" transform="translate(490.46 90.34) rotate(-212.48) scale(-0.58 0.77)"><use href="#leaf-sage"/></g>
+<g data-piece="3" transform="translate(487.79 108.82) rotate(-122.36) scale(0.54 0.71)"><use href="#leaf-sage"/></g>
+<g data-piece="4" transform="translate(486.53 128.23) rotate(-238.36) scale(-0.43 0.57)"><use href="#leaf-teal"/></g>
+<g data-piece="5" transform="translate(486.69 148.55) rotate(233.08) scale(0.43 0.58)"><use href="#leaf-sage"/></g>
+<g data-piece="6" transform="translate(488.25 169.79) rotate(125.39) scale(-0.45 0.6)"><use href="#leaf-sage"/></g>
+<g data-piece="7" transform="translate(491.22 191.95) rotate(213.14) scale(0.44 0.59)"><use href="#leaf-teal"/></g>
+<g data-piece="8" transform="translate(495.61 215.03) rotate(118.64) scale(-0.38 0.51)"><use href="#leaf-sage"/></g>
+<g data-piece="9" transform="translate(508 262) rotate(162.87) scale(0.32 0.43)"><use href="#leaf-sage"/></g>
+<path data-stem="2" d="M376.48 66.46Q277 25 171 34" fill="none" stroke="url(#stemWash)" stroke-width="1.99" opacity="1"/>
+<g data-piece="10" transform="translate(348.5 55.84) rotate(-130.3) scale(-0.5 0.66)"><use href="#leaf-sage"/></g>
+<g data-piece="11" transform="translate(326.04 48.8) rotate(-22.24) scale(0.44 0.58)"><use href="#leaf-teal"/></g>
+<g data-piece="12" transform="translate(303.43 43.02) rotate(-114.11) scale(-0.39 0.51)"><use href="#leaf-sage"/></g>
+<g data-piece="13" transform="translate(280.65 38.48) rotate(-45.97) scale(0.45 0.6)"><use href="#leaf-sage"/></g>
+<g data-piece="14" transform="translate(257.71 35.2) rotate(-142.52) scale(-0.33 0.44)"><use href="#leaf-teal"/></g>
+<g data-piece="15" transform="translate(234.61 33.18) rotate(-41.69) scale(0.35 0.47)"><use href="#leaf-sage"/></g>
+<g data-piece="16" transform="translate(211.34 32.4) rotate(-126.41) scale(-0.29 0.38)"><use href="#leaf-sage"/></g>
+<g data-piece="17" transform="translate(171 34) rotate(-94.85) scale(0.25 0.34)"><use href="#leaf-sage"/></g>
+<path data-stem="3" d="M283.57 78.87Q130 115 81 217" fill="none" stroke="url(#stemWash)" stroke-width="1.93" opacity="1"/>
+<g data-piece="18" transform="translate(242.62 90.28) rotate(-165.28) scale(-0.53 0.7)"><use href="#leaf-sage"/></g>
+<g data-piece="19" transform="translate(208.27 103.18) rotate(-82.29) scale(0.37 0.5)"><use href="#leaf-teal"/></g>
+<g data-piece="20" transform="translate(177.45 118.31) rotate(-162.24) scale(-0.41 0.55)"><use href="#leaf-sage"/></g>
+<g data-piece="21" transform="translate(150.16 135.67) rotate(-66.52) scale(0.35 0.47)"><use href="#leaf-sage"/></g>
+<g data-piece="22" transform="translate(126.41 155.25) rotate(-170.86) scale(-0.36 0.47)"><use href="#leaf-teal"/></g>
+<g data-piece="23" transform="translate(106.19 177.06) rotate(-107.99) scale(0.27 0.35)"><use href="#leaf-sage"/></g>
+<g data-piece="24" transform="translate(81 217) rotate(-154.34) scale(0.25 0.33)"><use href="#leaf-sage"/></g>
+<g data-piece="25" transform="translate(43 76) rotate(-84.19) scale(0.27 0.36)"><use href="#leaf-teal"/></g>
+
+<!-- Racimo: glicina. 12 flores sobre el eje que termina en (161 222). -->
+<path data-stem="4" d="M180.51 83.26Q146 126 161 222" fill="none" stroke="url(#stemWash)" stroke-width="1.67" opacity="1"/>
+<g data-piece="26" transform="translate(171.82 96.27) rotate(-341.63) scale(-1.81 1.42)"><use href="#raceme-iris"/></g>
+<g data-piece="27" transform="translate(167.81 104.44) rotate(-345.01) scale(1.71 1.42)"><use href="#raceme-lilac"/></g>
+<g data-piece="28" transform="translate(164.4 113.27) rotate(-357.48) scale(-1.45 1.28)"><use href="#raceme-indigo"/></g>
+<g data-piece="29" transform="translate(161.6 122.75) rotate(-326.18) scale(1.4 1.31)"><use href="#raceme-lilac"/></g>
+<g data-piece="30" transform="translate(159.41 132.87) rotate(-374.55) scale(-1.06 1.07)"><use href="#raceme-iris"/></g>
+<g data-piece="31" transform="translate(157.82 143.65) rotate(-350.16) scale(1.07 1.16)"><use href="#raceme-lilac"/></g>
+<g data-piece="32" transform="translate(156.84 155.08) rotate(-364.01) scale(-0.81 0.95)"><use href="#raceme-indigo"/></g>
+<g data-piece="33" transform="translate(156.46 167.16) rotate(-332.16) scale(0.69 0.89)"><use href="#raceme-lilac"/></g>
+<g data-piece="34" transform="translate(156.69 179.9) rotate(-23.53) scale(-0.67 0.94)"><use href="#raceme-iris"/></g>
+<g data-piece="35" transform="translate(157.52 193.28) rotate(-24.62) scale(0.49 0.77)"><use href="#raceme-lilac"/></g>
+<g data-piece="36" transform="translate(158.96 207.31) rotate(-5) scale(-0.42 0.75)"><use href="#raceme-indigo"/></g>
+<g data-piece="37" transform="translate(161 222) rotate(-15.24) scale(0.33 0.67)"><use href="#raceme-lilac"/></g>
+
+<!-- Racimo: glicina. 17 flores sobre el eje que termina en (218 337). -->
+<path data-stem="5" d="M283.57 78.87Q274 217 218 337" fill="none" stroke="url(#stemWash)" stroke-width="1.67" opacity="1"/>
+<g data-piece="38" transform="translate(279.98 117.19) rotate(-380.57) scale(-2.37 1.86)"><use href="#raceme-iris"/></g>
+<g data-piece="39" transform="translate(278.12 131.72) rotate(-351.75) scale(2.08 1.7)"><use href="#raceme-lilac"/></g>
+<g data-piece="40" transform="translate(275.99 146.14) rotate(-362.58) scale(-2 1.7)"><use href="#raceme-indigo"/></g>
+<g data-piece="41" transform="translate(273.59 160.45) rotate(-336.36) scale(2.01 1.78)"><use href="#raceme-lilac"/></g>
+<g data-piece="42" transform="translate(270.92 174.66) rotate(-376.24) scale(-1.63 1.51)"><use href="#raceme-iris"/></g>
+<g data-piece="43" transform="translate(267.99 188.76) rotate(-343.58) scale(1.59 1.54)"><use href="#raceme-lilac"/></g>
+<g data-piece="44" transform="translate(264.79 202.76) rotate(-328.78) scale(-1.41 1.44)"><use href="#raceme-indigo"/></g>
+<g data-piece="45" transform="translate(261.32 216.66) rotate(-321.14) scale(1.41 1.51)"><use href="#raceme-lilac"/></g>
+<g data-piece="46" transform="translate(257.58 230.45) rotate(-373.35) scale(-1.27 1.44)"><use href="#raceme-iris"/></g>
+<g data-piece="47" transform="translate(253.57 244.13) rotate(-349.44) scale(0.92 1.1)"><use href="#raceme-lilac"/></g>
+<g data-piece="48" transform="translate(249.29 257.71) rotate(-335.6) scale(-0.84 1.06)"><use href="#raceme-indigo"/></g>
+<g data-piece="49" transform="translate(244.75 271.19) rotate(-360.29) scale(0.91 1.23)"><use href="#raceme-lilac"/></g>
+<g data-piece="50" transform="translate(239.93 284.56) rotate(-368.85) scale(-0.77 1.11)"><use href="#raceme-iris"/></g>
+<g data-piece="51" transform="translate(234.85 297.83) rotate(-334.49) scale(0.56 0.86)"><use href="#raceme-lilac"/></g>
+<g data-piece="52" transform="translate(229.5 310.99) rotate(-336.07) scale(-0.57 0.95)"><use href="#raceme-indigo"/></g>
+<g data-piece="53" transform="translate(223.89 324.05) rotate(-327.63) scale(0.4 0.74)"><use href="#raceme-lilac"/></g>
+<g data-piece="54" transform="translate(218 337) rotate(-318.16) scale(-0.4 0.8)"><use href="#raceme-iris"/></g>
+
+<!-- Racimo: glicina. 13 flores sobre el eje que termina en (356 241). -->
+<path data-stem="6" d="M371.44 67.36Q321 153 356 241" fill="none" stroke="url(#stemWash)" stroke-width="1.67" opacity="1"/>
+<g data-piece="55" transform="translate(358.99 91.39) rotate(-333.63) scale(-2.17 1.71)"><use href="#raceme-iris"/></g>
+<g data-piece="56" transform="translate(353.92 103.72) rotate(-327.53) scale(1.81 1.5)"><use href="#raceme-lilac"/></g>
+<g data-piece="57" transform="translate(349.72 116.08) rotate(-360.04) scale(-1.51 1.32)"><use href="#raceme-indigo"/></g>
+<g data-piece="58" transform="translate(346.4 128.46) rotate(-361.55) scale(1.41 1.3)"><use href="#raceme-lilac"/></g>
+<g data-piece="59" transform="translate(343.95 140.87) rotate(-348.77) scale(-1.46 1.43)"><use href="#raceme-iris"/></g>
+<g data-piece="60" transform="translate(342.39 153.3) rotate(-363.08) scale(1.08 1.14)"><use href="#raceme-lilac"/></g>
+<g data-piece="61" transform="translate(341.7 165.76) rotate(-371.82) scale(-1.11 1.25)"><use href="#raceme-indigo"/></g>
+<g data-piece="62" transform="translate(341.89 178.24) rotate(-18.03) scale(0.81 0.99)"><use href="#raceme-lilac"/></g>
+<g data-piece="63" transform="translate(342.95 190.74) rotate(3.49) scale(-0.71 0.94)"><use href="#raceme-iris"/></g>
+<g data-piece="64" transform="translate(344.9 203.27) rotate(-22.83) scale(0.65 0.93)"><use href="#raceme-lilac"/></g>
+<g data-piece="65" transform="translate(347.72 215.82) rotate(5.76) scale(-0.49 0.78)"><use href="#raceme-indigo"/></g>
+<g data-piece="66" transform="translate(351.42 228.4) rotate(6.26) scale(0.42 0.74)"><use href="#raceme-lilac"/></g>
+<g data-piece="67" transform="translate(356 241) rotate(-28.79) scale(-0.31 0.61)"><use href="#raceme-iris"/></g>
+
+<!-- Racimo: glicina. 23 flores sobre el eje que termina en (412 411). -->
+<path data-stem="7" d="M450.39 49.98Q488 217 412 411" fill="none" stroke="url(#stemWash)" stroke-width="1.67" opacity="1"/>
+<g data-piece="68" transform="translate(458.69 97.27) rotate(14.37) scale(-2.45 1.92)"><use href="#raceme-iris"/></g>
+<g data-piece="69" transform="translate(460.22 110.67) rotate(-14.86) scale(2.88 2.32)"><use href="#raceme-lilac"/></g>
+<g data-piece="70" transform="translate(461.39 124.14) rotate(-19.14) scale(-2.74 2.28)"><use href="#raceme-indigo"/></g>
+<g data-piece="71" transform="translate(462.22 137.7) rotate(-12.84) scale(2.38 2.03)"><use href="#raceme-lilac"/></g>
+<g data-piece="72" transform="translate(462.7 151.35) rotate(-23.63) scale(-2.14 1.89)"><use href="#raceme-iris"/></g>
+<g data-piece="73" transform="translate(462.84 165.07) rotate(-369.01) scale(2.06 1.88)"><use href="#raceme-lilac"/></g>
+<g data-piece="74" transform="translate(462.63 178.88) rotate(-338.69) scale(-2.05 1.93)"><use href="#raceme-indigo"/></g>
+<g data-piece="75" transform="translate(462.07 192.77) rotate(-376.28) scale(1.82 1.77)"><use href="#raceme-lilac"/></g>
+<g data-piece="76" transform="translate(461.16 206.74) rotate(-355.94) scale(-1.47 1.48)"><use href="#raceme-iris"/></g>
+<g data-piece="77" transform="translate(459.9 220.79) rotate(-334.71) scale(1.57 1.64)"><use href="#raceme-lilac"/></g>
+<g data-piece="78" transform="translate(458.3 234.93) rotate(-347.71) scale(-1.3 1.41)"><use href="#raceme-indigo"/></g>
+<g data-piece="79" transform="translate(456.35 249.15) rotate(-363.71) scale(1.26 1.42)"><use href="#raceme-lilac"/></g>
+<g data-piece="80" transform="translate(454.06 263.45) rotate(-331.93) scale(-1.21 1.42)"><use href="#raceme-iris"/></g>
+<g data-piece="81" transform="translate(451.41 277.83) rotate(-349.92) scale(1.05 1.28)"><use href="#raceme-lilac"/></g>
+<g data-piece="82" transform="translate(448.42 292.3) rotate(-366.62) scale(-1.17 1.5)"><use href="#raceme-indigo"/></g>
+<g data-piece="83" transform="translate(445.09 306.85) rotate(-365.06) scale(1 1.35)"><use href="#raceme-lilac"/></g>
+<g data-piece="84" transform="translate(441.4 321.48) rotate(-368.23) scale(-0.87 1.23)"><use href="#raceme-iris"/></g>
+<g data-piece="85" transform="translate(437.37 336.19) rotate(-326.82) scale(0.73 1.08)"><use href="#raceme-lilac"/></g>
+<g data-piece="86" transform="translate(432.99 350.99) rotate(-341.13) scale(-0.68 1.06)"><use href="#raceme-indigo"/></g>
+<g data-piece="87" transform="translate(428.26 365.87) rotate(-319.13) scale(0.6 0.98)"><use href="#raceme-lilac"/></g>
+<g data-piece="88" transform="translate(423.19 380.83) rotate(-362.62) scale(-0.62 1.09)"><use href="#raceme-iris"/></g>
+<g data-piece="89" transform="translate(417.77 395.87) rotate(-322.84) scale(0.46 0.86)"><use href="#raceme-lilac"/></g>
+<g data-piece="90" transform="translate(412 411) rotate(-356.72) scale(-0.5 1.01)"><use href="#raceme-indigo"/></g>
+<circle cx="268.54" cy="308.86" r="1.03" fill="#804369" opacity="0.39"/><circle cx="351.3" cy="218.91" r="2.11" fill="#bd792d" opacity="0.42"/><circle cx="364.47" cy="303.88" r="1.81" fill="#bd792d" opacity="0.7"/><circle cx="402.12" cy="263.84" r="2.78" fill="#bd792d" opacity="0.34"/><circle cx="291.56" cy="346.58" r="0.99" fill="#804369" opacity="0.33"/><circle cx="231.05" cy="340.83" r="1.27" fill="#bd792d" opacity="0.54"/><circle cx="308.69" cy="307.57" r="2.35" fill="#bd792d" opacity="0.39"/><circle cx="388.72" cy="292.38" r="1.49" fill="#bd792d" opacity="0.65"/><circle cx="241.65" cy="355.64" r="1.6" fill="#804369" opacity="0.75"/><circle cx="392.68" cy="279.48" r="1.78" fill="#bd792d" opacity="0.58"/><circle cx="344.58" cy="380.29" r="2.57" fill="#bd792d" opacity="0.38"/><circle cx="261.63" cy="301.86" r="2.91" fill="#bd792d" opacity="0.69"/><circle cx="286.86" cy="253.68" r="2.9" fill="#804369" opacity="0.55"/><circle cx="359.02" cy="373.72" r="1.43" fill="#bd792d" opacity="0.37"/><circle cx="313.58" cy="380.13" r="1.34" fill="#bd792d" opacity="0.63"/><circle cx="282.29" cy="251" r="1.93" fill="#bd792d" opacity="0.53"/><circle cx="235.44" cy="161.08" r="0.79" fill="#804369" opacity="0.26"/><circle cx="181.48" cy="202.06" r="1.57" fill="#bd792d" opacity="0.48"/><circle cx="232.13" cy="143.63" r="1.58" fill="#bd792d" opacity="0.4"/><circle cx="211.47" cy="125.94" r="1.35" fill="#bd792d" opacity="0.63"/><circle cx="133.35" cy="56.46" r="0.88" fill="#804369" opacity="0.37"/><circle cx="117.57" cy="78.09" r="2.7" fill="#bd792d" opacity="0.49"/><circle cx="153.11" cy="61.36" r="0.7" fill="#bd792d" opacity="0.68"/><circle cx="274.78" cy="147.63" r="2.19" fill="#bd792d" opacity="0.26"/><circle cx="109.77" cy="184.18" r="1.06" fill="#804369" opacity="0.76"/><circle cx="292.38" cy="170.03" r="2.7" fill="#bd792d" opacity="0.74"/><circle cx="195.36" cy="197.36" r="1.82" fill="#bd792d" opacity="0.71"/><circle cx="272.17" cy="75.42" r="1.98" fill="#bd792d" opacity="0.32"/><circle cx="238.59" cy="157.86" r="2.72" fill="#804369" opacity="0.78"/><circle cx="192.09" cy="156.24" r="2.83" fill="#bd792d" opacity="0.69"/><circle cx="221.2" cy="128.68" r="1.57" fill="#bd792d" opacity="0.35"/><circle cx="175.42" cy="150.52" r="0.72" fill="#bd792d" opacity="0.53"/>
+</g></svg>

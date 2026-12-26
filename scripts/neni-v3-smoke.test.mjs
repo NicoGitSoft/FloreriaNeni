@@ -74,13 +74,13 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   const gallery = source(folder + "coleccion.html")
   const files = readdirSync(resolve(root, folder)).filter(name => name.endsWith(".svg"))
   const links = [...gallery.matchAll(/href="([^"]+\.svg)"/g)].map(match => match[1])
-  assert.ok(files.length >= 15)
+  assert.ok(files.length >= 18)
   assert.deepEqual(links.sort(), files.sort())
   const thumbnails = [...gallery.matchAll(/data-plant="([a-z]+)"/g)].map(match => match[1] + ".svg")
   assert.deepEqual(thumbnails.sort(), files)
   const layers = "apps/storefront/public/images/botanical/brisa/"
   const sections = readdirSync(resolve(root, layers)).filter(name => name.endsWith(".svg"))
-  assert.equal(sections.length, 33)
+  assert.equal(sections.length, 39)
   const styles = source(layers + "plantas.css") + source(layers + "brisa.css")
   for (const file of files) assert.ok(styles.includes('data-plant="' + file.slice(0, -4) + '"'), file)
   for (const [, path] of styles.matchAll(/url\("([^"]+\.svg)"\)/g)) {
@@ -94,7 +94,7 @@ test("watercolors are stand-alone vectors and every design is in the gallery", (
   const mixed = new Set(["esquina.svg", "guirnalda.svg", "pradera.svg", "ramillete.svg"])
   const leaves = new Set(["olivo.svg", "sauce.svg"])
   for (const file of files) {
-    const kinds = new Set([...source(folder + file).matchAll(/<!-- Flor: ([^.]+)\./g)].map(m => m[1]))
+    const kinds = new Set([...source(folder + file).matchAll(/<!-- (?:Flor|Racimo): ([^.]+)\./g)].map(m => m[1]))
     if (mixed.has(file)) assert.ok(kinds.size > 1, file)
     else assert.equal(kinds.size, leaves.has(file) ? 0 : 1, file)
   }
@@ -168,7 +168,7 @@ test("every SVG has exactly one vector element per stem, piece and flower tip", 
 })
 
 test("every stem flexes, joints stay connected and flowers travel with their tips", () => {
-  assert.equal(Object.keys(models).length, 15)
+  assert.equal(Object.keys(models).length, 18)
   function at(curve, t, axis) {
     return (1 - t) ** 2 * curve[axis] + 2 * t * (1 - t) * curve[axis + 2] + t ** 2 * curve[axis + 4]
   }

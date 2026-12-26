@@ -26,6 +26,9 @@ const dot = (x, y, r, color, opacity = 1) =>
   `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" fill="${color}" opacity="${n(opacity)}"/>`
 const pigment = (name) => `url(#${name})`
 const pigments = {
+  coral: ["#651333", "#d43a4b", "#ff8067", "#ffdab4"],
+  ivory: ["#b47028", "#e8b97e", "#f9eadd", "#fffcf2"],
+  lilac: ["#462458", "#9063b0", "#d79cd3", "#fff0f5"],
   porcelain: ["#a75032", "#c87779", "#ffcbb9", "#fffbec"],
   indigo: ["#160b3f", "#433783", "#889ad4", "#e6edff"],
   iris: ["#301045", "#71379e", "#c5a7e0", "#f5def1"],
@@ -262,6 +265,11 @@ function flower(x, y, radius, angle, kind, detail = true) {
     if (kind === "anemona") {
       ring(5, 1, -11, ["indigo", "iris", "indigo"], 1.04)
       ring(3, 0.78, 38, ["indigo", "iris", "indigo"], 1.21)
+    } else if (kind === "amapola") {
+      ring(4, 1, 21, ["coral", "peach", "coral"], 1.32, 3)
+      ring(3, .79, -22, ["coral", "rose", "coral"], 1.32, 2)
+    } else if (kind === "azahar") {
+      ring(5, 1, -8, ["ivory", "porcelain", "ivory"], .82, 0)
     } else if (kind === "cosmos") {
       ring(8, 0.98, 24, ["rose", "peach", "rose"], 0.57, 3)
     } else if (kind === "peonia") {
@@ -282,7 +290,7 @@ function flower(x, y, radius, angle, kind, detail = true) {
     body +=
       kind === "peonia"
         ? group(`filter="url(#petals)"`, peonyHeart())
-        : place(0, 0, 0, scale, scale, heart(kind !== "anemona" && kind !== "clematide", !detail))
+        : place(0, 0, 0, scale, scale, heart(!["anemona", "clematide", "azahar"].includes(kind), !detail))
     define(id, group(`id="${id}"`, body))
   }
   return blossom(kind, x, y, place(x, y, angle, radius / 100, radius / 100, `<use href="#${id}"/>`))
@@ -917,6 +925,82 @@ plate("guirnalda", "Guirnalda de durazno y jazmín", 850, 228, () => {
   jasmine(308, 76, 13, 53) + jasmine(545, 148, -17, 58) +
   flower(419, 113, 112, 8, "peonia", false)
 })
+
+// A flowering citrus twig, painted from left to right. The buds and the
+// five-petalled blossoms spring from different nodes of the same branch.
+plate("azahar", "Azahar y capullos de miel", 670, 285, () =>
+  stem([20, 200], [355, 195], [589, 76], 3.1, at =>
+    spray(at(.13), [112, 136], [184, 92], 5, 68, silver, .42) +
+    spray(at(.22), [235, 226], [330, 209], 5, 72, silver, .42) +
+    spray(at(.55), [380, 55], [460, 38], 5, 72, silver, .42) +
+    spray(at(.72), [552, 179], [617, 123], 5, 67, silver, .42) +
+    bud(at(.23), [189, 118], [226, 98], 26, "porcelain") +
+    bud(at(.9), [550, 71], [550, 59], -18, "porcelain") +
+    stem(at(.32), [275, 137], [306, 106], 2.3) +
+    stem(at(.51), [394, 203], [418, 182], 2.1) +
+    stem(at(.71), [469, 85], [489, 98], 2.4) +
+    leaf(...at(1), 64, 27, "sage"),
+  ) +
+  flecks(243, 122, 76) +
+  flower(418, 182, 58, 27, "azahar", false) +
+  flower(489, 98, 46, -8, "azahar", false) +
+  flower(306, 106, 93, 12, "azahar"),
+)
+
+// Papery vermilion cups, one open and one nodding on its own wiry stem.
+plate("amapolas", "Amapolas de coral", 410, 560, () =>
+  stem([227, 543], [250, 358], [143, 147], 3, at =>
+    spray(at(.11), [114, 460], [79, 305], 7, 84, silver, .24) +
+    bud(at(.39), [347, 43], [319, 91], 163, "coral") +
+    leaf(...at(.2).slice(0, 2), 29, 122, 28, "teal"),
+  ) +
+  stem([252, 541], [229, 390], [300, 260], 2.6, at =>
+    spray(at(.16), [333, 429], [366, 352], 5, 69, silver, .24) +
+    leaf(...at(.47).slice(0, 2), -40, 85, -21, "sage"),
+  ) +
+  flecks(255, 191, 102) +
+  flower(300, 260, 95, 29, "amapola", false) +
+  flower(143, 147, 134, -11, "amapola"),
+)
+
+// A wisteria raceme tapers from open winged flowers to closed tips. Each
+// floret rides its own point along the flexible spine, like the lace sprays.
+function raceme(start, control, tip, count, size) {
+  const note = `\n<!-- Racimo: glicina. ${count} flores sobre el eje que termina en (${point(...tip)}). -->\n`
+  return note + stem(start, control, tip, 1.85, at => repeat(count, i => {
+    const t = .14 + .86 * i / (count - 1)
+    const [x, y, tangent] = at(t)
+    const side = i % 2 ? 1 : -1
+    const scale = size * (1.28 - .79 * t) * between(.87, 1.12)
+    const color = ["iris", "lilac", "indigo", "lilac"][i % 4]
+    const key = "raceme-" + color
+    if (!definitions.has(key)) {
+      const wing = "M0 0C9-4 20-8 28 3C33 14 24 25 10 23Q-4 16 0 0"
+      const keel = "M0 0C3 13 24 11 14 32C-4 30-5 11 0 0"
+      define(key, group(`id="${key}"`,
+        paint(wing, wash(color), .94) + paint(wing, pigment(color + "-fold"), .72) +
+        paint(keel, wash(color)) + paint(keel, pigment(color + "-pool"), .69) +
+        paint("M0 0Q20-4 25 9Q18 4 9 11Z", "#fff5ea", .43) +
+        ink("M2 2Q16 17 12 31", "#fff9ed", 1.32, .67) +
+        dot(9, 10, 2.4, "#ebae51", .83)))
+    }
+    return attachment(x, y, key, `<use href="#${key}"/>`, tangent - 180 + side * between(-22, 30),
+      side * scale * (1.4 - .9 * t), scale)
+  }))
+}
+
+plate("glicina", "Glicina al atardecer", 576, 456, () =>
+  stem([562, 12], [338, 106], [43, 76], 4.2, at =>
+    spray(at(.11), [463, 116], [508, 262], 9, 82, silver, .36) +
+    spray(at(.39), [277, 25], [171, 34], 7, 65, silver, .36) +
+    spray(at(.57), [130, 115], [81, 217], 6, 63, silver, .36) +
+    leaf(...at(1), 36, 13, "teal") +
+    raceme(at(.76), [146, 126], [161, 222], 12, 1.29) +
+    raceme(at(.57), [274, 217], [218, 337], 17, 1.57) +
+    raceme(at(.4), [321, 153], [356, 241], 13, 1.39) +
+    raceme(at(.24), [488, 217], [412, 411], 23, 1.84),
+  ) + flecks(313, 300, 92) + flecks(201, 136, 92),
+)
 
 writeFileSync(new URL("plantas.css", layers), styles.join("\n") + "\n")
 
