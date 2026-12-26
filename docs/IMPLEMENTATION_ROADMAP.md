@@ -32,7 +32,7 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 - [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.
 - [x] El catálogo ocupa todo el ancho. En las pruebas a 1366 y 1920 px hubo cuatro columnas, a 2400 px seis y a 3500 px nueve. Las tarjetas mantienen su ancho al filtrar.
-- [x] [Auditoría de las acuarelas](AUDITORIA_ACUARELAS.md). La clemátide tiene dos flores de una especie. Las ramas de las 15 ilustraciones responden al ratón y al tacto. La pradera mantiene sus flores fijas.
+- [x] [Auditoría de las acuarelas](AUDITORIA_ACUARELAS.md). La clemátide tiene dos flores de una especie. Las ramas de las 15 ilustraciones responden al ratón y al tacto. En la pradera se mueven las once flores dentro de un marco fijo.
 - [x] Sello con caligrafía curva, ranúnculo inclinado y favicons SVG e ICO derivados de la misma flor. [Herbario de 15 acuarelas](DISENO_BOTANICO_ACUARELA_INVESTIGACION.md) con enredaderas laterales y separadores entre ramos en móvil.
 - [x] Contacto por WhatsApp y correo, solicitudes personalizadas, condolencias y dedicatoria en el carrito.
 - [x] Galería del taller con integración opcional de Instagram y enlace directo al perfil.
@@ -83,7 +83,7 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 
 - [x] Galería automática por ramo, con navegación por mitades de la foto, flechas del teclado y miniaturas. El color sigue a la foto activa.
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
-- [x] Brisa en todas las ramas de las 15 acuarelas y pétalos al pasar el cursor o el dedo. En la pradera se suma al movimiento ambiental y mantiene ancladas las corolas.
+- [x] Brisa en todas las ramas de las 15 acuarelas y pétalos al pasar el cursor o el dedo. En la pradera se suma al movimiento ambiental y cada corola acompaña al tallo.
 - [x] Corolas más redondas con centros de manchas translúcidas.
 - [x] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
@@ -94,13 +94,29 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. Tocar la mitad izquierda para retroceder o la derecha para avanzar. Elegir una miniatura detiene el carrusel. Volver a tocar la miniatura activa lo reanuda.
 3. Con movimiento reducido, comprobar que la galería empieza en pausa y la portada se ve sin pétalos en movimiento.
 4. Al final del catálogo, abrir «El herbario de Neni» y volver a los ramos. En móvil, comprobar que hay una ilustración cada cuatro ramos.
-5. En el cierre, recorrer el borde en ambos sentidos. Comprobar que el gesto llega a todas las plantas, que las flores se mantienen ancladas y que luego vuelve la brisa suave. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
+5. En el cierre, recorrer el borde en ambos sentidos. Comprobar que el gesto llega a todas las plantas, que las flores se desplazan sin separarse de sus tallos ni levantar el corte inferior y que luego vuelve la brisa suave. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
 
 La prueba de la ficha se hizo en WebKit y Chromium con pantallas emuladas de 320 × 568, 393 × 750, 740 × 360 y 390 × 844. La altura se mantuvo estable al alternar fotos y Medusa respondió HTTP 200 al agregar al carrito de desarrollo. Sin pago.
 
 #### Auditoría del movimiento
 
 En la [auditoría de las 15 láminas](AUDITORIA_ACUARELAS.md) se comprobó la respuesta al ratón en Chromium y a eventos táctiles simulados en WebKit. Se verificaron las cinco capas de follaje en el cierre y la pausa al abrir la ficha. Falta comprobar dispositivos físicos.
+
+En `9608b27` las 15 láminas se animan con SVG. En la enredadera se comparó el mismo encuadre de 109 píxeles CSS de ancho y zoom de página de 3,9× en Chromium. Se verificó el movimiento de las 40 flores grandes en Chromium y WebKit con ratón o tacto emulado. La prueba incluye volver a la pradera después de cerrar una ficha y activar movimiento reducido.
+
+En Chromium a 1366 × 832 se midió el mismo intervalo de 2,6 segundos de la referencia siguiente. Se contó cada actualización de la primera curva por planta. El movimiento de la pradera se reparte en cinco plantas SVG visibles y no generó tráfico de red durante la medición.
+
+| Vista | Actualizaciones/s por SVG | Hilo principal (ms/s) |
+| --- | ---: | ---: |
+| Portada en reposo | 0 | 10 |
+| Portada con gesto | 60 | 340 |
+| Pradera con brisa ambiental | 20 | 215 |
+| Pradera con gesto | 30 | 263 |
+| Movimiento reducido | 0 | 7 |
+
+El SVG requiere más tiempo del hilo principal que el lienzo de la versión anterior, sobre todo en la portada durante el gesto. En WebKit a 390 × 844, separar las corolas en vistas SVG permitió pasar de unas 8 actualizaciones por segundo en la primera prueba a 20 con brisa ambiental y 27 durante el gesto. Son mediciones en Cloud con emulación, sin datos de autonomía ni de rendimiento en teléfonos físicos.
+
+#### Referencia con el follaje en lienzo
 
 Muestra del commit `427eae1` con Chromium en Cloud a 1366 × 832. Se midieron ventanas de 2,6 segundos con la vista estabilizada. La segunda columna cuenta redibujos por lienzo de ramas, la tercera mide la variación de `Performance.getMetrics().TaskDuration` por segundo para la página completa. No se observaron solicitudes de red en esas ventanas.
 

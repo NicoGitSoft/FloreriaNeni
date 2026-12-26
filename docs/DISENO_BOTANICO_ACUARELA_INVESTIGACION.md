@@ -28,15 +28,17 @@ reúne 15 láminas. Para cambiar una flor, editar `scripts/neni-watercolors.mjs`
 y ejecutar `node scripts/neni-watercolors.mjs`. El generador también actualiza
 las láminas estáticas y sus proporciones en `brisa/plantas.css`, las curvas y
 uniones en `brisa/ramas.json` y las muestras de acuarela en `brisa/pigmentos.svg`.
-La tienda dibuja los tallos sobre un lienzo transparente detrás de las corolas.
+La tienda anima las curvas del SVG original. Cada flor se desplaza con la punta
+de su tallo en una vista SVG independiente. El muestrario de pigmentos queda
+disponible para ilustración.
 La ilustración completa se conserva si el dispositivo no puede animarla. En la
 [auditoría de las acuarelas](AUDITORIA_ACUARELAS.md) están las líneas de XML
 que cambiaron y la campánula lista para reutilizar.
 
 En pantallas de hasta 760 px las ramas laterales dejan paso a ilustraciones
 entre grupos de cuatro ramos. Al final de la página, la brisa recorre las ramas
-de toda la pradera y los cuatro tallos posteriores sin levantar las corolas
-recortadas. Comprobar la respuesta al ratón y al tacto, el movimiento
+de toda la pradera y los cuatro tallos posteriores con las flores completas dentro
+de un marco de recorte fijo. Comprobar la respuesta al ratón y al tacto, el movimiento
 reducido y las ilustraciones al buscar y ordenar. Ejecutar
 `pnpm neni:test:frontend-v3` para revisar los vínculos, las miniaturas, las
 referencias internas del SVG y los tamaños del ICO.
@@ -115,12 +117,8 @@ La implementación recomendada para el dashboard es esta.
 
 ## Estado actual del proyecto
 
-- apps/storefront/public/images/botanical/atelier-bloom.svg es la única
-  ilustración botánica estática y contiene una composición de flor con dos
-  hojas.
-- apps/storefront/public/js/botanical-wind.js dibuja hojas animadas en
-  Canvas2D. La cantidad actual es de 4 a 9 motas según el dispositivo.
-- apps/storefront/public/js/floral-scenes.js usa de 4 a 10 hojas por escena.
+- Las 15 láminas en `apps/storefront/public/images/botanical/acuarela/` funcionan como SVG autónomos y admiten animación en la tienda y el herbario.
+- `plant-svg.js` dibuja ramas y flores en SVG. `botanical-wind.js` reserva Canvas2D para los pétalos sueltos, hasta dos por escena con puntero grueso y tres con puntero fino.
 - El test scripts/neni-v3-smoke.test.mjs exige que atelier-bloom.svg tenga
   exactamente dos hojas. Esa restricción protege el diseño actual del hero,
   por lo que la expansión debería usar nuevas variantes o actualizar el test
@@ -129,7 +127,7 @@ La implementación recomendada para el dashboard es esta.
   apps/backend/src/admin/routes/taller/page.tsx y hoy usa CSS inline sin una
   decoración botánica.
 
-## Propuesta de implementación para la siguiente fase
+## Propuesta inicial de implementación (referencia histórica)
 
 1. Crear un pequeño catálogo local de SVG originales en
    apps/storefront/public/images/botanical/ con tres ramas y tres flores.

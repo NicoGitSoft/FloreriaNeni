@@ -23,7 +23,7 @@ Para usarlas en otra ilustración, copia una sola vez el contenido de `<defs>` d
 <!-- <g transform="translate(74 139) rotate(20) scale(0.88 0.88)"><use href="#bell-iris"/></g> -->
 ```
 
-Los tallos de las líneas 280 y 301 terminaban en `160 603` y `74 139`. Ambas campánulas **sí estaban conectadas**. El problema era la mezcla de campánulas y malvas en una misma planta. Se retiraron esos dos pedúnculos y las dos instancias, también en la capa fija del catálogo. Las nuevas flores de seis sépalos se unen en `162 891` y `75 266`. Al cambiar una lámina hay que actualizar sus capas para que coincidan el herbario y la tienda.
+Los tallos de las líneas 280 y 301 terminaban en `160 603` y `74 139`. Ambas campánulas **sí estaban conectadas**. El problema era la mezcla de campánulas y malvas en una misma planta. Se retiraron esos dos pedúnculos y las dos instancias, también en la exportación para impresión. Las nuevas flores de seis sépalos se unen en `162 891` y `75 266`. Al cambiar una lámina hay que actualizar sus capas para que coincidan el herbario y la tienda.
 
 ## Revisión de las 15 láminas
 
@@ -35,11 +35,11 @@ Los tallos de las líneas 280 y 301 terminaban en `160 603` y `74 139`. Ambas ca
 | Campánulas | Tres cálices llegan a sus respectivos tallos curvos. Un capullo sustituye a la rama de bayas. |
 | Malvas | Tres flores de cinco pétalos y un capullo del mismo tono. |
 | Anémona, cosmos y bruma | Las bayas parten de la base como varas independientes. En Bruma se comprueba la unión de las 34 florecillas. |
-| Peonía | Los dos brazos tienen hojas finas y se flexionan desde su unión. La corola permanece anclada. |
+| Peonía | Los dos brazos tienen hojas finas y se flexionan desde su unión. La flor sigue al tallo con algo más de inercia. |
 | Sauce y olivo | Las hojas nacen de puntos de la curva. La base de ambas ramas está en `90 308`. |
 | Ramillete y esquina | Arreglos mixtos de tallos individuales. Las flores se dibujan delante del follaje móvil. |
 | Guirnalda de durazno y jazmín | Los dos brazos tienen las mismas 13 hojas finas. La simetría de media vuelta respecto a `425 114` mantiene la curva en S. Las ramas de bayas conservan sus colores. |
-| Pradera | Once flores fijas. El gesto recorre los 99 tramos de la lámina y los cuatro tallos adicionales del cierre, incluso si comienza en un extremo. |
+| Pradera | Once flores móviles con el recorte fijo. El gesto recorre los 99 tramos de la lámina y los cuatro tallos adicionales del cierre, incluso si comienza en un extremo. |
 
 ### Cómo se revisó cada planta
 
@@ -47,7 +47,15 @@ En la peonía, las malvas, la bruma, el jazmín, la enredadera y la clemátide s
 
 Las [pruebas de la tienda](../scripts/neni-v3-smoke.test.mjs) recorren cada rama hasta la raíz. Comprueban el tipo de flor indicado en los comentarios XML y la dispersión de la proporción de las hojas por raíz. Para contrastar el dibujo con el movimiento cuentan los trazos de tallo en los SVG y simulan 91 instantes de una ráfaga. En las 15 láminas se comprueban la flexión de 266 tramos y las uniones de 547 hojas, capullos, bayas y florecillas.
 
-En el cierre se compara el movimiento ambiental con el mismo instante al añadir una ráfaga, hacia la derecha y hacia la izquierda. Así se detecta si una rama se mueve sola pero ignora al visitante. Las corolas grandes quedan fijas incluso en el límite inferior. La curva del tallo se flexiona entre el nacimiento y la flor. Las hojas siguen la tangente y ceden un poco más al pasar el aire.
+En el cierre se compara el movimiento ambiental con el mismo instante al añadir una ráfaga, hacia la derecha y hacia la izquierda. Así se detecta si una rama se mueve sola pero ignora al visitante. Las hojas siguen la tangente y ceden un poco más al pasar el aire. La raíz queda en su sitio. La flor se traslada con la punta del tallo, conservando su inclinación original.
+
+### Nitidez al ampliar y movimiento de las corolas
+
+Antes, en la enredadera de 109 píxeles CSS de ancho, el lienzo de las ramas medía 122 píxeles en la prueba a densidad 1. Al ampliar la página a 3,9× se veían los píxeles de ese lienzo. Las flores se habían exportado como una sola capa fija. El motor deformaba los tallos para que acabaran siempre en el mismo sitio.
+
+Ahora [plant-svg.js](../apps/storefront/public/js/plant-svg.js) usa las curvas de la propia lámina. Un atributo `data-stem` identifica cada curva y `data-piece` relaciona las hojas, brotes, bayas y flores diminutas con su posición en ella. El grupo `data-bloom` lleva el índice del tallo de su flor. Las 40 corolas grandes conservan el pincel y los filtros originales en vistas SVG independientes. Las 34 florecillas de Bruma siguen sus pedúnculos mediante `data-piece`. Los archivos con sufijo `-fija` siguen disponibles para impresión.
+
+Para verificarlo, ampliar la enredadera hasta distinguir las nervaduras. Deslizar un dedo sobre las flores. El centro de cada jazmín y el cáliz de cada campánula deben seguir a su tallo. En el cierre, observar los pétalos inferiores en ambos extremos del recorrido. El marco recorta la composición después de mover las flores completas. La prueba en Chromium y WebKit comparó las coordenadas en pantalla de cada corola y su tallo con tolerancia de un píxel CSS.
 
 ## Edición y comprobaciones
 
