@@ -32,7 +32,7 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 - [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.
 - [x] El catálogo ocupa todo el ancho. En las pruebas a 1366 y 1920 px hubo cuatro columnas, a 2400 px seis y a 3500 px nueve. Las tarjetas mantienen su ancho al filtrar.
-- [x] Los pétalos de las enredaderas quedan fijos. Las dos ramitas por planta responden al mouse y respetan la pausa y el movimiento reducido. Verificado en Chromium y WebKit.
+- [x] [Auditoría de las acuarelas](AUDITORIA_ACUARELAS.md). La clemátide tiene dos flores de una especie. Las ramas de las 15 ilustraciones responden al ratón y al tacto. La pradera mantiene sus flores fijas.
 - [x] Sello con caligrafía curva, ranúnculo inclinado y favicons SVG e ICO derivados de la misma flor. [Herbario de 15 acuarelas](DISENO_BOTANICO_ACUARELA_INVESTIGACION.md) con enredaderas laterales y separadores entre ramos en móvil.
 - [x] Contacto por WhatsApp y correo, solicitudes personalizadas, condolencias y dedicatoria en el carrito.
 - [x] Galería del taller con integración opcional de Instagram y enlace directo al perfil.
@@ -90,7 +90,7 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 
 #### Cómo revisar la tienda en Cloud
 
-1. Abrir la portada y pasar el cursor o tocar cerca del ramillete. Comprobar que solo las dos ramas se mecen desde el tallo, que «Pausar brisa» congela la escena y que «Activar brisa» la reanuda.
+1. Pasar el cursor o el dedo sobre el ramillete. Las dos ramas se mecen y se detienen solas. Repetir en el catálogo. Al abrir una ficha debe detenerse la brisa.
 2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. Tocar la mitad izquierda para retroceder o la derecha para avanzar. Elegir una miniatura detiene el carrusel. Volver a tocar la miniatura activa lo reanuda.
 3. Con movimiento reducido, comprobar que la galería empieza en pausa y la portada se ve sin pétalos en movimiento.
 4. Al final del catálogo, abrir «El herbario de Neni» y volver a los ramos. En móvil, comprobar que hay una ilustración cada cuatro ramos.
@@ -126,8 +126,8 @@ El tiempo del hilo principal excluye el trabajo de GPU y otros procesos. En el c
 - Subtotal
 - Recuperar carrito después de recargar
 - Página/ficha de producto
-- [x] Nueve acuarelas SVG en `apps/storefront/public/images/botanical/acuarela/`. Abrir `/images/botanical/acuarela/coleccion.html` para comparar las piezas. Para regenerarlas de forma reproducible, editar `scripts/neni-watercolors.mjs` y ejecutar `node scripts/neni-watercolors.mjs` desde la raíz.
-- [x] Pétalos en portada, catálogo y sección del taller. La brisa se puede pausar desde la portada y respeta el movimiento reducido. El checkout se mantiene sin animación ambiental. El generador también exporta las capas de `ramillete` y `pradera` en `images/botanical/brisa/`.
+- [x] Quince acuarelas SVG en `apps/storefront/public/images/botanical/acuarela/`. Abrir `/images/botanical/acuarela/coleccion.html` para comparar las piezas. Para regenerarlas de forma reproducible, editar `scripts/neni-watercolors.mjs` y ejecutar `node scripts/neni-watercolors.mjs` desde la raíz.
+- [x] Pétalos en portada, catálogo y sección del taller. La brisa responde a gestos breves, respeta el movimiento reducido y se suspende al cambiar de pestaña. El checkout se mantiene sin animación ambiental. El generador también exporta las capas de `ramillete` y `pradera` en `images/botanical/brisa/`.
 
 ---
 

@@ -17,7 +17,7 @@ Para estudiar el pincel seco se consultaron [las cerdas de Krita](https://docs.k
 Los trazos son SVG locales. No se descargan pinceles ni motores en el navegador.
 
 El [favicon vectorial](../apps/storefront/public/favicon.svg) muestra únicamente
-la flor sobre fondo transparente. Para modificarla, editar el grupo
+la flor sobre un disco verde bosque con las esquinas transparentes. Para modificarla, editar el grupo
 `ranunculus` del sello y conservar sus degradados dentro del propio grupo.
 Desde la raíz, ejecutar `node scripts/neni-favicon.mjs` con Inkscape e ImageMagick
 instalados. Esto genera el SVG y el ICO de 16, 24, 32, 48, 64, 128 y 256 px.
@@ -26,14 +26,13 @@ Actualizar el identificador de caché en las páginas Astro y en el herbario.
 El [herbario](../apps/storefront/public/images/botanical/acuarela/coleccion.html)
 reúne 15 láminas. Para cambiar una flor, editar `scripts/neni-watercolors.mjs`
 y ejecutar `node scripts/neni-watercolors.mjs`. El generador también actualiza
-las capas de portada y los dos tipos de enredadera del catálogo. Cada enredadera
-tiene una capa fija con las flores y dos ramitas que ceden al pasar el mouse.
-El eje de cada ramita corresponde al punto de unión sobre la curva del tallo.
-Si cambia el dibujo, revisar los orígenes del movimiento en `v3-refinements.css`.
+las capas de follaje y sus puntos de giro en `brisa/plantas.css`. En la
+[auditoría de las acuarelas](AUDITORIA_ACUARELAS.md) están las líneas de XML
+que cambiaron y la campánula lista para reutilizar.
 
 En pantallas de hasta 760 px las ramas laterales dejan paso a ilustraciones
 entre grupos de cuatro ramos. En el cierre se mueven únicamente las puntas del
-follaje mediante inclinaciones desde la base. Comprobar la pausa, el movimiento
+follaje mediante inclinaciones desde la base. Comprobar la respuesta al ratón y al tacto, el movimiento
 reducido y las ilustraciones al buscar y ordenar. Ejecutar
 `pnpm neni:test:frontend-v3` para revisar los vínculos, las miniaturas, las
 referencias internas del SVG y los tamaños del ICO.
