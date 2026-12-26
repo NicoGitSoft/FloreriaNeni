@@ -31,19 +31,6 @@ function productPhotos(product: MedusaProduct) {
 const herbarium = "/images/botanical/acuarela/"
 const dividers = ["anemona", "guirnalda", "malvas", "cosmos"]
 
-function Climber({ name }: { name: string }) {
-  const root = "/images/botanical/brisa/" + name
-  return (
-    <div className="rail-plant">
-      <div className="rail-climber">
-        <img src={root + "-fija.svg"} alt="" loading="lazy" decoding="async" width="240" height="1120" />
-        <img src={root + "-alta.svg"} className="twig upper" alt="" loading="lazy" decoding="async" />
-        <img src={root + "-baja.svg"} className="twig lower" alt="" loading="lazy" decoding="async" />
-      </div>
-    </div>
-  )
-}
-
 function CatalogMargins({ count }: { count: number }) {
   // Reserve the gutters for artwork. Short search results need fewer sprigs.
   const left = ["clematide", "anemona", "enredadera", "cosmos", "campanulas", "peonia"]
@@ -52,9 +39,11 @@ function CatalogMargins({ count }: { count: number }) {
   return <>{[left, right].map((side, i) =>
     <div className={"botanic-rail " + (i ? "right" : "left")} key={i} aria-hidden="true">
       {side.slice(0, plants).map((name, j) =>
-        name === "clematide" || name === "enredadera"
-          ? <Climber key={j} name={name} />
-          : <img key={j} src={herbarium + name + ".svg"} alt="" loading="lazy" decoding="async" />)}
+        <div className="rail-plant" key={name + j}>
+          <span data-plant={name}>
+            {(name === "clematide" || name === "enredadera") && <span className="sprig" />}
+          </span>
+        </div>)}
     </div>
   )}</>
 }
@@ -222,8 +211,7 @@ export default function ProductGrid() {
               </article>
               {(index + 1) % 4 === 0 && index + 1 < visible.length && (
                 <div className="petal-break" aria-hidden="true">
-                  <img src={herbarium + dividers[Math.floor(index / 4) % dividers.length] + ".svg"}
-                    loading="lazy" decoding="async" alt="" />
+                  <span data-plant={dividers[Math.floor(index / 4) % dividers.length]} />
                 </div>
               )}
             </Fragment>
@@ -231,7 +219,7 @@ export default function ProductGrid() {
         })}
         {!query && (
           <a href={herbarium + "coleccion.html"} className="herbarium-link">
-            <img src={herbarium + "anemona.svg"} alt="" width="440" height="540" loading="lazy" />
+            <span data-plant="anemona" aria-hidden="true" />
             <span>El herbario de Neni</span>
             <small>Explorar las acuarelas <span className="link-arrow" aria-hidden="true" /></small>
           </a>

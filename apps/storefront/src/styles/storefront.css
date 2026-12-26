@@ -1093,7 +1093,6 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
 .hero__photo-note { position: absolute; right: -2%; bottom: 9%; font-size: .64rem; letter-spacing: .18em; color: var(--neni-wine); writing-mode: vertical-rl; }
 .hero__illustration {
   position: absolute; width: min(65%, 305px); height: auto; bottom: -3rem; left: -14%;
-  background: radial-gradient(ellipse 35% 44% at 37% 54%, #fffaf4e0 10%, #fffaf49e 48%, transparent);
   pointer-events: none;
 }
 .hero__bottom-note { position: absolute; left: clamp(1.5rem,7vw,8.5rem); bottom: 2.2rem; color: #a1827a; font-size: .62rem; font-weight: 600; letter-spacing: .17em; }

@@ -4,8 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=corola2">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=corola2">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=bosque">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=bosque">
+  <link rel="stylesheet" href="../brisa/brisa.css">
+  <script type="module" src="/js/floral-scenes.js"></script>
   <title>Herbario de acuarelas · Neni</title>
   <style>
     * { box-sizing: border-box }
@@ -15,23 +17,24 @@
     small { font: 600 .72rem system-ui, sans-serif; letter-spacing: .22em; color: #57644f }
     h1 { margin: .65rem 0; font: italic clamp(2.35rem, 6vw, 4.8rem)/1.1 Georgia, serif }
     p { color: #725964; margin: 0 }
-    section { display: grid; grid-template-columns: repeat(6, 1fr); gap: .75rem }
-    a { display: grid; grid-column: span 2; background: #fffdf9; color: inherit;
-        text-decoration: none; text-align: center; padding: 1rem .35rem }
-    a:hover, a:focus-visible { outline: 2px solid #905a6a; background: white }
-    img { width: 100%; height: clamp(230px, 31vw, 370px); object-fit: contain; margin-bottom: 1rem }
-    .corner { grid-column: span 3 }
+    section { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(.6rem, 2vw, 1.6rem); padding-bottom: 3rem }
+    a { display: grid; grid-column: span 2; align-content: end; justify-items: center; gap: .7rem;
+        background: #fffdf9; color: inherit; border-radius: 3px 40px 3px 32px;
+        box-shadow: 0 5px 22px #623a2d09; font-style: italic; font-size: clamp(1rem,2vw,1.3rem);
+        text-decoration: none; text-align: center; padding: 1.3rem .55rem }
+    a:hover, a:focus-visible { outline: 1px solid #a77178; background: white }
+    [data-plant] { width: min(100%, clamp(240px, 31vw, 382px) * var(--ratio)); align-self: center }
+    .corner, .portrait { grid-column: span 3 }
+    .corner [data-plant], .border [data-plant] { width: 100% }
+    .border { grid-column: 1/-1; padding: 1.6rem 0 0; overflow: hidden }
+    .border:last-child { isolation: isolate }
     .back { display: block; margin: 0 auto 1.2rem; width: fit-content; padding: .5rem .85rem; border-radius: 3px 16px; font: 500 .85rem system-ui, sans-serif; text-decoration: underline; text-underline-offset: .25rem; background: none }
-    .portrait { grid-column: span 3 }
-    .corner img { height: auto; align-self: center }
-    .border { grid-column: 1/-1; padding: 1.5rem 0 0 }
-    .border img { height: auto; margin: 0 }
     @media (max-width: 700px) {
       section { gap: .4rem }
       a { grid-column: span 3 }
-      img { height: 53vw }
+      [data-plant] { width: min(100%, 53vw * var(--ratio)) }
       .corner, .jasmine { grid-column: 1/-1 }
-      .jasmine img { height: 70vw }
+      .jasmine [data-plant] { width: 86% }
     }
   </style>
 </head>
@@ -39,26 +42,26 @@
 <main>
   <header>
     <a class="back" href="/#flores">← Volver a la colección de ramos</a>
-    <small>NENI &nbsp; / &nbsp; TALLER DE FLORES</small>
+    <small>FLORERÍA NENI</small>
     <h1>Herbario de acuarelas</h1>
-    <p>Toca una ilustración para abrir el SVG y ampliar sus detalles.</p>
+    <p>Pasa el cursor o desliza el dedo entre las hojas. Toca una acuarela para ampliarla.</p>
   </header>
   <section aria-label="Flores y composiciones">
-    <a href="anemona.svg"><img src="anemona.svg" alt="">Anémona índigo</a>
-    <a href="peonia.svg"><img src="peonia.svg" alt="">Peonía de jardín</a>
-    <a href="cosmos.svg"><img src="cosmos.svg" alt="">Cosmos coral</a>
-    <a href="malvas.svg"><img src="malvas.svg" alt="">Malvas en rama</a>
-    <a href="campanulas.svg"><img src="campanulas.svg" alt="">Campánulas</a>
-    <a href="bruma.svg"><img src="bruma.svg" alt="">Bruma de flores</a>
-    <a class="jasmine" href="jazmin.svg"><img src="jazmin.svg" alt="">Jazmín de la mañana</a>
-    <a href="enredadera.svg"><img src="enredadera.svg" alt="">Enredadera de jazmines</a>
-    <a href="clematide.svg"><img src="clematide.svg" alt="">Clemátides y campánulas</a>
-    <a class="portrait" href="sauce.svg"><img src="sauce.svg" alt="">Sauce de plata</a>
-    <a class="portrait" href="olivo.svg"><img src="olivo.svg" alt="">Olivo azul</a>
-    <a class="border" href="guirnalda.svg">Guirnalda de durazno y jazmín<img src="guirnalda.svg" alt=""></a>
-    <a class="corner" href="ramillete.svg"><img src="ramillete.svg" alt="">Ramillete · esquina inferior</a>
-    <a class="corner" href="esquina.svg"><img src="esquina.svg" alt="">Jardín violeta · esquina superior</a>
-    <a class="border" href="pradera.svg">Pradera · borde inferior<img src="pradera.svg" alt=""></a>
+    <a href="anemona.svg"><span data-plant="anemona" aria-hidden="true"></span>Anémona índigo</a>
+    <a href="peonia.svg"><span data-plant="peonia" aria-hidden="true"></span>Peonía de jardín</a>
+    <a href="cosmos.svg"><span data-plant="cosmos" aria-hidden="true"></span>Cosmos coral</a>
+    <a href="malvas.svg"><span data-plant="malvas" aria-hidden="true"></span>Malvas en rama</a>
+    <a href="campanulas.svg"><span data-plant="campanulas" aria-hidden="true"></span>Campánulas</a>
+    <a href="bruma.svg"><span data-plant="bruma" aria-hidden="true"></span>Bruma de flores</a>
+    <a class="jasmine" href="jazmin.svg"><span data-plant="jazmin" aria-hidden="true"></span>Jazmín de la mañana</a>
+    <a href="enredadera.svg"><span data-plant="enredadera" aria-hidden="true"><span class="sprig"></span></span>Enredadera de jazmines</a>
+    <a href="clematide.svg"><span data-plant="clematide" aria-hidden="true"><span class="sprig"></span></span>Clemátide violeta</a>
+    <a class="portrait" href="sauce.svg"><span data-plant="sauce" aria-hidden="true"></span>Sauce de plata</a>
+    <a class="portrait" href="olivo.svg"><span data-plant="olivo" aria-hidden="true"></span>Olivo azul</a>
+    <a class="border" href="guirnalda.svg">Guirnalda de durazno y jazmín<span data-plant="guirnalda" aria-hidden="true"></span></a>
+    <a class="corner" href="ramillete.svg"><span data-plant="ramillete" aria-hidden="true"><span class="sprig"></span></span>Ramillete · esquina inferior</a>
+    <a class="corner" href="esquina.svg"><span data-plant="esquina" aria-hidden="true"></span>Jardín violeta · esquina superior</a>
+    <a class="border" href="pradera.svg">Pradera · borde inferior<span data-plant="pradera" aria-hidden="true"></span></a>
   </section>
 </main>
 </body>

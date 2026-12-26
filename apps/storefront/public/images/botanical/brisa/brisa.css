@@ -1,0 +1,55 @@
+@import "plantas.css";
+
+/* All layers use the same viewBox. Only foliage has a transform. */
+:where([data-plant]) {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--ratio);
+  /* Keep the layout size but defer distant SVG filters and backgrounds. */
+  content-visibility: auto;
+  overflow-clip-margin: 10px;
+  pointer-events: none;
+}
+[data-plant]::before, [data-plant]::after, [data-plant] > .sprig {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--leaves) center / contain no-repeat;
+  transform-origin: var(--joint);
+}
+/* The fixed blooms are painted last, above the two moving stems. */
+[data-plant]::after { background-image: var(--still, none); }
+[data-plant] > .sprig {
+  background-image: var(--second);
+  transform-origin: var(--other-joint, center);
+}
+[data-plant="olivo"], [data-plant="sauce"] {
+  --ratio: 180 / 310;
+  --joint: 50% 99%;
+  --leaves: url("../acuarela/olivo.svg");
+}
+[data-plant="sauce"] { --leaves: url("../acuarela/sauce.svg"); }
+[data-plant="pradera"] {
+  --ratio: 1240 / 305;
+  --still: url("../acuarela/pradera.svg");
+  --leaves: url("../acuarela/sauce.svg");
+  --joint: 50% 99%;
+}
+[data-plant="pradera"]::before { inset: 4% 50% 0 39%; }
+[data-plant="clematide"], [data-plant="enredadera"] { --angle: 4.4deg; }
+@keyframes neni-sprig {
+  0%, 100% { transform: rotate(0); }
+  28% { transform: rotate(var(--lean)); }
+  63% { transform: rotate(calc(var(--lean) * -.32)); }
+  84% { transform: rotate(calc(var(--lean) * .09)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-plant].is-breezy::before {
+    --lean: calc(var(--direction, 1) * var(--angle, 2.5deg));
+    animation: neni-sprig 1.72s ease-in-out;
+  }
+  [data-plant].is-breezy > .sprig {
+    --lean: calc(var(--direction, 1) * var(--angle, 2.5deg) * -.78);
+    animation: neni-sprig 1.65s .12s ease-in-out;
+  }
+}

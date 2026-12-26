@@ -1,88 +1,107 @@
 import { createWind } from "./botanical-wind.js"
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
-const coarse = window.matchMedia("(pointer: coarse)")
-const control = document.querySelector("[data-wind-toggle]")
-let paused = false
+const mobile = window.matchMedia("(pointer: coarse)")
+const device = window.navigator
+const limited = device.connection?.saveData || device.deviceMemory <= 2 || device.hardwareConcurrency <= 2
 
-function scene(host) {
-  const field = host.querySelector(".wind-field")
-  if (!field || !field.animate) return () => {}
-  const hero = host.hasAttribute("data-botanical-wind")
-  const foliageOnly = host.hasAttribute("data-foliage-only")
-  const layers = host.querySelectorAll("[data-bend]")
-  let visible = false, wind, lastVine
-  let twigs = []
+// Decorations never capture a tap. Test the visible bounds at most once per
+// frame, including for touchmove while the browser is scrolling the page.
+function mount() {
+  const visible = new Set()
+  const scenes = new Map()
+  const settling = new Map()
+  let blocked = true
+  let previousX
+  let frame = 0
 
-  function sync(blocked) {
-    const active = visible && !blocked && !motion.matches
-    if (motion.matches && wind) {
-      wind.dispose()
-      wind = undefined
+  function stop(plant) {
+    clearTimeout(settling.get(plant))
+    settling.delete(plant)
+    plant.classList.remove("is-breezy")
+  }
+  function sync() {
+    blocked = motion.matches || document.hidden || Boolean(document.querySelector("dialog[open]"))
+    if (blocked) visible.forEach(stop)
+    for (const [field, wind] of scenes) {
+      if (motion.matches) wind.dispose()
+      else wind.setActive(!blocked && visible.has(field))
     }
-    if (active && !wind) {
-      const count = coarse.matches ? (hero ? 5 : 3) : (hero ? 9 : 6)
-      wind = createWind(field, layers, foliageOnly ? 0 : count)
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visible.add(target)
+      else {
+        visible.delete(target)
+        stop(target)
+      }
     }
-    if (!active) {
-      twigs.forEach(anim => anim.cancel())
-      twigs = []
-      lastVine = undefined
-    }
-    wind?.setActive(active)
+    sync()
+  })
+  for (const host of document.querySelectorAll("[data-floral-scene]")) {
+    const field = host.querySelector(".wind-field")
+    const count = host.hasAttribute("data-foliage-only") ? 0 : mobile.matches ? 2 : 3
+    scenes.set(field, createWind(field, host.querySelectorAll("[data-bend]"), count))
+    observer.observe(field)
+  }
+  const plants = "[data-plant]"
+  document.querySelectorAll(plants).forEach(el => observer.observe(el))
+  // React can add or remove catalog margins as the customer filters products.
+  const grid = document.querySelector(".catalog")
+  if (grid) {
+    const changed = new MutationObserver(records => {
+      for (const record of records) {
+        for (const node of [...record.removedNodes, ...record.addedNodes]) {
+          if (node.nodeType !== 1) continue
+          const items = node.matches(plants) ? [node] : node.querySelectorAll(plants)
+          for (const item of items) {
+            if (item.isConnected) observer.observe(item)
+            else {
+              stop(item)
+              visible.delete(item)
+              observer.unobserve(item)
+            }
+          }
+        }
+      }
+    })
+    changed.observe(grid, { childList: true, subtree: true })
   }
 
-  const intersection = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    syncAll()
-  })
-  intersection.observe(field)
-  const resize = new ResizeObserver(() => { if (visible) wind?.resize() })
-  resize.observe(field)
-  // The catalog is hydrated after this module runs. Delegate one short pulse per
-  // mouse entry, keeping both the flowers and the main stem on the fixed plate.
-  const brush = event => {
-    if (event.pointerType !== "mouse" || !visible || paused || motion.matches || document.hidden) return
-    const vine = event.target.closest(".rail-climber")
-    if (lastVine === vine) return
-    lastVine = vine
-    if (!vine || !vine.animate || document.querySelector("dialog[open]")) return
-    twigs = twigs.filter(anim => anim.playState === "running")
-    const direction = event.movementX < 0 ? -1 : 1
-    const bend = vine.closest(".right") ? -direction : direction
-    vine.querySelectorAll(".twig").forEach((twig, i) => {
-      if (twig.getAnimations().length) return
-      twigs.push(twig.animate([0, .9, -.36, .12, 0].map(amount => ({
-        transform: `skewX(${amount * bend * (i ? 4.2 : 5)}deg)`, easing: "ease-in-out",
-      })), { duration: 1550, delay: i * 115 }))
+  function breeze(event) {
+    if (blocked || frame || event.touches?.length > 1) return
+    const { clientX: x, clientY: y } = event.touches?.[0] ?? event
+    frame = requestAnimationFrame(() => {
+      frame = 0
+      if (blocked) return
+      const direction = x < previousX ? -1 : 1
+      previousX = x
+      for (const plant of visible) {
+        const wind = scenes.get(plant)
+        if (wind) {
+          wind.stir(x, y, direction)
+          continue
+        }
+        if (plant.classList.contains("is-breezy")) continue
+        const rect = plant.getBoundingClientRect()
+        if (x < rect.left - 10 || x > rect.right + 10 || y < rect.top - 10 || y > rect.bottom + 10) continue
+        plant.style.setProperty("--direction", plant.closest(".right") ? -direction : direction)
+        plant.classList.add("is-breezy")
+        // Both stems have returned to rest by 1.77s, including the delayed sprig.
+        settling.set(plant, setTimeout(() => stop(plant), 1800))
+      }
     })
   }
-  if (host.matches?.(".catalog")) {
-    host.addEventListener("pointermove", brush, { passive: true })
-    host.addEventListener("pointerleave", () => { lastVine = undefined })
+  for (const type of ["pointerdown", "pointermove", "touchmove"]) {
+    document.addEventListener(type, breeze, { passive: true })
   }
-  const stir = event => wind?.stir(event)
-  host.addEventListener("pointerdown", stir, { passive: true })
-  host.addEventListener("pointermove", stir, { passive: true })
-  return sync
+  new MutationObserver(sync).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] })
+  document.addEventListener("visibilitychange", sync)
+  motion.addEventListener("change", sync)
+  window.addEventListener("pageshow", sync)
+  sync()
 }
 
-function syncAll() {
-  const blocked = paused || document.hidden || Boolean(document.querySelector("dialog[open]"))
-  scenes.forEach(sync => sync(blocked))
-  if (control) control.hidden = motion.matches
-}
-
-const scenes = Array.from(document.querySelectorAll("[data-floral-scene]"), scene)
-const observer = new MutationObserver(syncAll)
-observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] })
-control?.addEventListener("click", () => {
-  paused = !paused
-  control.setAttribute("aria-pressed", String(!paused))
-  control.querySelector("span").textContent = paused ? "Activar brisa" : "Pausar brisa"
-  syncAll()
-})
-document.addEventListener("visibilitychange", syncAll)
-motion.addEventListener("change", syncAll)
-window.addEventListener("pageshow", syncAll)
-syncAll()
+if (!limited && window.IntersectionObserver && window.MutationObserver &&
+    window.Element?.prototype.animate &&
+    window.Path2D && motion.addEventListener) mount()

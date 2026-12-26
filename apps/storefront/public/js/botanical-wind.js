@@ -1,4 +1,4 @@
-// Small, reusable watercolor studies. Paint the glazes once at startup.
+// Small, reusable watercolor studies. Paint the glazes once on the first gesture.
 const colors = [
   ["#952942", "#e58089", "#fff0d3"],
   ["#b04436", "#ef9c70", "#ffe7bb"],
@@ -47,96 +47,77 @@ function paintPetal([deep, tint, light], index) {
 const random = (min, max) => min + Math.random() * (max - min)
 const tau = Math.PI * 2
 
-// Each petal is a tiny, once-painted surface. The browser interpolates the
-// flight between samples. No screen-sized buffer or per-frame JS drawing.
-function flight(height, phase, turns) {
-  return Array.from({ length: 65 }, (_, i) => {
-    const t = i / 64
-    const wave = tau * turns * t + phase
-    const x = 26 * Math.sin(wave) + 12 * Math.sin(wave * .59)
-    const y = (height + 84) * t - 42 + 6 * Math.cos(wave)
-    const angle = 115 * t + 28 * Math.sin(wave) + phase * 50
-    const roll = .66 + .32 * Math.sin(wave * 1.7)
-    return { transform: `translate3d(${x}px,${y}px,0) rotate(${angle}deg) scaleY(${roll})` }
-  })
-}
-
+// Only the stems behind the meadow loop. Everything else finishes at rest.
 export function createWind(field, layers, count) {
-  const petals = []
-  const animations = []
-  let playing = false
-  let height = 0
-  let gust
+  let active = false
+  let stems = []
+  let petals = []
+  let flights = []
 
-  for (let i = 0; i < count; i++) {
-    const petal = paintPetal(colors[i % colors.length], i)
-    if (!petal) continue
-    const depth = random(.54, 1)
-    const size = Math.round(depth * 35)
-    petal.style.width = petal.style.height = size + "px"
-    petal.style.left = ((i + random(.2, .8)) / count * 100) + "%"
-    petal.style.opacity = String(depth * .37)
-    field.append(petal)
-    petals.push({ petal, depth, phase: random(0, tau), turns: random(2.4, 4.1) })
+  function setActive(next) {
+    if (active === next) return
+    active = next
+    if (!active) {
+      flights.forEach(anim => anim.cancel())
+      flights = []
+      stems.forEach(anim => anim.pause())
+      return
+    }
+    if (!stems.length) {
+      stems = Array.from(layers, (el, i) => {
+        const bend = Number(el.dataset.bend)
+        const poses = [0, .32, .19, .86, .63, -.21, -.55, -.32, -.46, 0]
+        return el.animate(poses.map(value => ({
+          transform: `skewX(${bend * value}deg)`, easing: "ease-in-out",
+        })), { duration: 12800 + i * 350, delay: -3750 + 650 * i, iterations: Infinity })
+      })
+    } else {
+      stems.forEach(anim => anim.play())
+    }
   }
 
-  function resize() {
-    const next = field.clientHeight
-    if (!next || next === height) return
-    height = next
-    for (const anim of animations) anim.cancel()
-    animations.length = 0
-    petals.forEach(({ petal, depth, phase, turns }, i) => {
-      const duration = 1000 * (height + 84) / (19 + 17 * depth)
-      const stagger = ((i * .618 + .13) % 1)
-      animations.push(petal.animate(flight(height, phase, turns), {
-        duration, delay: -duration * stagger, iterations: Infinity,
-      }))
+  function stir(x, y, direction) {
+    if (!active || !count || flights.some(anim => anim.playState === "running")) return
+    const box = field.getBoundingClientRect()
+    if (x < box.left || x > box.right || y < box.top || y > box.bottom) return
+    if (!petals.length) {
+      for (let i = 0; i < count; i++) {
+        const petal = paintPetal(colors[i], i)
+        if (!petal) break
+        const size = Math.round(random(17, 30))
+        petal.style.width = petal.style.height = size + "px"
+        petal.style.opacity = "0"
+        field.append(petal)
+        petals.push(petal)
+      }
+    }
+    flights = petals.map((petal, i) => {
+      const startX = x - box.left + random(-70, 70)
+      const startY = y - box.top - random(36, 104)
+      const drift = direction * random(48, 110)
+      const phase = random(0, tau)
+      const angle = random(-80, 80)
+      const frames = Array.from({ length: 24 }, (_, step) => {
+        const t = step / 23
+        const wave = phase + t * tau
+        const dx = startX + t * drift + 25 * Math.sin(wave)
+        const dy = startY + t * 180 - 8 * Math.cos(wave)
+        const spin = angle + 96 * t + 18 * Math.sin(wave)
+        return {
+          transform: `translate3d(${dx}px,${dy}px,0) rotate(${spin}deg) scaleY(${.72 + .27 * Math.cos(wave)})`,
+          opacity: .34 * Math.sin(t * Math.PI),
+        }
+      })
+      return petal.animate(frames, { duration: random(3100, 4080), delay: i * 220 })
     })
-    layers.forEach((el, i) => {
-      const bend = Number(el.dataset.bend)
-      // A sheared stem displaces its tip while every point of the base stays put.
-      // The same gust reaches successive stems slightly later.
-      const meadow = count === 0
-      const poses = meadow ? [0, .32, .19, .86, .63, -.21, -.55, -.32, -.46, 0]
-        : [0, .45, .24, .92, .32, -.48, -.25, -.66, 0]
-      const transform = meadow ? "skewX" : "rotate"
-      animations.push(el.animate(poses.map(value => ({
-        transform: `${transform}(${bend * value}deg)`, easing: "ease-in-out",
-      })), {
-        duration: meadow ? 12800 : 15200,
-        delay: meadow ? -3750 + 650 * i : -2300 + 780 * i,
-        iterations: Infinity,
-      }))
-    })
-    if (!playing) animations.forEach(anim => anim.pause())
-  }
-
-  // One short, local gust per interaction, independent of pointer sample rate.
-  function stir(event) {
-    if (!playing || gust?.playState === "running" || !petals.length) return
-    const rect = field.getBoundingClientRect()
-    const x = (event.clientX - rect.left) / rect.width
-    const nearest = petals[Math.max(0, Math.min(petals.length - 1, Math.floor(x * petals.length)))]
-    const push = event.movementX < 0 ? -16 : 16
-    gust = nearest.petal.animate([
-      { translate: "0px 0px" }, { translate: `${push}px -11px`, offset: .36 }, { translate: "0px 0px" },
-    ], { duration: 1550, easing: "ease-in-out" })
-  }
-
-  function setActive(active) {
-    if (active === playing) return
-    playing = active
-    if (active) resize()
-    if (!active) gust?.cancel()
-    for (const anim of animations) active ? anim.play() : anim.pause()
   }
 
   function dispose() {
-    gust?.cancel()
-    animations.forEach(anim => anim.cancel())
+    setActive(false)
+    stems.forEach(anim => anim.cancel())
+    stems = []
     field.replaceChildren()
+    petals = []
   }
-
-  return { resize, setActive, stir, dispose }
+  return { setActive, stir, dispose }
 }
