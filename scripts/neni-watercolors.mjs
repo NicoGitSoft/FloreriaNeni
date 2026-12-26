@@ -369,7 +369,8 @@ function stem([x, y], [cx, cy], [ex, ey], width, nodes = () => "") {
   return ink(line, pigment("stemWash"), width * 0.9, 1) + nodes(at)
 }
 
-function spray(start, control, end, count, size, colors, slim = false) {
+const narrow = .29
+function spray(start, control, end, count, size, colors, ratio = .57) {
   return stem(
     start,
     control,
@@ -385,10 +386,10 @@ function spray(start, control, end, count, size, colors, slim = false) {
           y,
           a + side * between(29, 63),
           length,
-          side * length * (slim ? 0.29 : 0.57),
+          side * length * ratio,
           colors[i % colors.length],
         )
-      }) + leaf(...at(1), size * 0.52, size * (slim ? 0.14 : 0.26), colors[0]),
+      }) + leaf(...at(1), size * 0.52, size * (ratio === narrow ? .14 : ratio === .57 ? .26 : .52 * ratio), colors[0]),
   )
 }
 
@@ -547,8 +548,8 @@ plate(
       [235, 181],
       3.6,
       (at) =>
-        spray(at(0.17), [143, 345], [68, 340], 5, 60, amber, true) +
-        spray(at(0.31), [280, 343], [360, 311], 4, 68, amber, true) +
+        spray(at(0.17), [143, 345], [68, 340], 5, 60, amber, narrow) +
+        spray(at(0.31), [280, 343], [360, 311], 4, 68, amber, narrow) +
         berries([222, 521], [274, 405], [314, 377], "honey"),
     ) +
     flecks(337, 265, 67) +
@@ -568,8 +569,8 @@ plate(
       [217, 193],
       4,
       (at) =>
-        spray(at(0.23), [156, 403], [57, 337], 5, 80, silver) +
-        spray(at(0.16), [287, 329], [386, 331], 6, 76, silver, true),
+        spray(at(0.23), [156, 403], [57, 337], 5, 80, silver, narrow) +
+        spray(at(0.16), [287, 329], [386, 331], 6, 76, silver, narrow),
     ) +
     flecks(356, 319, 70) +
     flower(217, 193, 188, 17, "peonia"),
@@ -587,7 +588,7 @@ plate(
       [182, 159],
       3,
       (at) =>
-        spray(at(0.21), [220, 303], [309, 253], 8, 70, silver, true) +
+        spray(at(0.21), [220, 303], [309, 253], 8, 70, silver, narrow) +
         berries([230, 465], [148, 310], [75, 277], "plum"),
     ) +
     flecks(133, 306, 63) +
@@ -606,11 +607,11 @@ plate(
       [262, 139],
       3.6,
       (at) =>
-        spray(at(0.12), [82, 427], [71, 322], 5, 74, silver, true) +
+        spray(at(0.12), [82, 427], [71, 322], 5, 74, silver, narrow) +
         stem(at(0.25), [270, 310], [335, 308], 2.6) +
         bud(at(0.45), [130, 190], [99, 148], -26, "plum") +
         stem(at(0.31), [186, 330], [117, 272], 2.6) +
-        spray(at(0.09), [337, 462], [363, 376], 6, 72, silver),
+        spray(at(0.09), [337, 462], [363, 376], 6, 72, silver, narrow),
     ) +
     flecks(103, 170, 64) +
     flower(335, 308, 66, 23, "malva", false) +
@@ -669,8 +670,8 @@ plate(
       [147, 198],
       3.2,
       (at) =>
-        spray(at(0.09), [24, 317], [72, 222], 8, 78, silver, true) +
-        spray(at(0.14), [278, 366], [296, 265], 7, 77, silver) +
+        spray(at(0.09), [24, 317], [72, 222], 8, 78, silver, narrow) +
+        spray(at(0.14), [278, 366], [296, 265], 7, 77, silver, narrow) +
         berries([194, 509], [42, 240], [55, 90], "plum") +
         lace(at(0.33), [224, 231], [277, 132]) +
         lace(at(1), [156, 124], [189, 44]),
@@ -692,7 +693,7 @@ plate(
         stem([141, 52], [166, 52], [170, 80], 3) +
         stem(at(0.42), [248, 145], [262, 229], 3) +
         stem(at(0.34), [132, 196], [149, 295], 2.5) +
-        spray(at(0.08), [179, 418], [269, 377], 6, 88, silver, true) +
+        spray(at(0.08), [179, 418], [269, 377], 6, 88, silver, narrow) +
         leaf(...at(0.2).slice(0, 2), -21, 138, -34, "teal") +
         leaf(...at(0.37).slice(0, 2), -18, 110, -27, "sage") +
         bud(at(0.055), [190, 517], [217, 468], 33, "iris"),
@@ -709,17 +710,17 @@ plate(
   620,
   450,
   (layer) =>
-    layer("alto", spray([91, 350], [59, 222], [79, 66], 10, 84, silver, true)) +
+    layer("alto", spray([91, 350], [59, 222], [79, 66], 10, 84, silver, narrow)) +
     layer("bajo", spray([104, 353], [288, 409], [528, 315], 11, 90, silver)) +
     layer(
       "alto",
-      spray([153, 370], [138, 210], [211, 116], 7, 71, amber, true) +
+      spray([153, 370], [138, 210], [211, 116], 7, 71, amber, narrow) +
         berries([75, 289], [155, 158], [133, 114], "plum"),
     ) +
     layer(
       "bajo",
       berries([164, 324], [274, 220], [361, 206], "honey") +
-        spray([198, 358], [334, 352], [438, 247], 6, 79, inkberry, true),
+        spray([198, 358], [334, 352], [438, 247], 6, 79, inkberry, narrow),
     ) +
     layer(
       "flores",
@@ -740,10 +741,10 @@ plate(
   610,
   425,
   () =>
-    spray([469, 99], [287, 41], [73, 89], 10, 71, silver, true) +
+    spray([469, 99], [287, 41], [73, 89], 10, 71, silver, narrow) +
     spray([511, 71], [562, 243], [529, 368], 9, 74, silver) +
     berries([415, 61], [289, 148], [192, 122], "plum") +
-    spray([485, 93], [448, 212], [324, 233], 5, 75, inkberry, true) +
+    spray([485, 93], [448, 212], [324, 233], 5, 75, inkberry, narrow) +
     berries([463, 146], [400, 249], [461, 300], "honey") +
     flecks(298, 124, 61) +
     flecks(490, 283, 52) +
@@ -783,7 +784,7 @@ plate("pradera", "Pradera de flores · borde inferior", 1240, 305, (layer) => {
           7,
           76,
           x % 2 ? inkberry : silver,
-          x % 3 === 0,
+          x % 3 === 0 ? narrow : .57,
         ) +
         berries(root, [x - 86, y + 27], [x - 58, y - 61], x % 2 ? "plum" : "honey"),
     )
@@ -795,7 +796,7 @@ plate("pradera", "Pradera de flores · borde inferior", 1240, 305, (layer) => {
 
 // Independent, bottom-anchored stems. Both bases are at (90, 308).
 plate("sauce", "Sauce de plata", 180, 310, () =>
-  spray([90, 308], [21, 173], [111, 40], 11, 85, silver, true),
+  spray([90, 308], [21, 173], [111, 40], 11, 85, silver, narrow),
 )
 plate("olivo", "Olivo azul", 180, 310, () =>
   spray([90, 308], [140, 138], [67, 48], 9, 73, ["teal", "sage", "indigo"]),
@@ -826,15 +827,15 @@ function jasmine(x, y, angle, size) {
 }
 
 plate("jazmin", "Jazmín de la mañana", 480, 380, () => stem([42, 24], [172, 61], [293, 49], 3.8, at =>
-    spray(at(.74), [366, 78], [428, 147], 8, 89, silver, true) +
-    spray(at(.15), [66, 221], [147, 331], 10, 80, silver) +
+    spray(at(.74), [366, 78], [428, 147], 8, 89, silver, narrow) +
+    spray(at(.15), [66, 221], [147, 331], 10, 80, silver, narrow) +
     stem(at(.43), [185, 67], [175, 112], 3.1) +
     stem(at(.38), [106, 167], [192, 232], 3.2) +
     stem(at(.53), [232, 56], [306, 147], 2.5) +
     bud(at(.34), [252, 174], [218, 266], 182, "porcelain") +
     bud(at(.82), [366, 100], [375, 203], 158, "porcelain") +
-    spray(at(.19), [125, 64], [82, 142], 4, 55, inkberry, true) +
-    leaf(...at(1), 106, 46, "sage"),
+    spray(at(.19), [125, 64], [82, 142], 4, 55, inkberry, narrow) +
+    leaf(...at(1), 106, 30, "sage"),
   ) +
   flecks(301, 219, 82) +
   jasmine(192, 232, -15, 51) + jasmine(306, 147, 11, 64) + jasmine(175, 112, 35, 106),
@@ -856,6 +857,7 @@ function climber(file, title, palette, jasmineVine) {
   plate(file, title, 240, 1120, layer => {
     // Keep the same paint order in the print. The two buds share their
     // attachment with a leaf, even while the parent arc is bending.
+    const ratio = jasmineVine ? narrow : .43
     const branches = []
     function sprig(name, art) {
       branches.push(layer(name, art))
@@ -868,7 +870,7 @@ function climber(file, title, palette, jasmineVine) {
         const flip = i % 2 === 0 ? side : -side
         const length = between(48, 81)
         const color = palette[i % palette.length]
-        const blade = leaf(x, y, angle + flip * between(32, 67), length, flip * length * between(.3, .54), color)
+        const blade = leaf(x, y, angle + flip * between(32, 67), length, flip * length * ratio * between(.91, 1.09), color)
         return i === index ? sprig(name, blade) : blade
       })
     }
@@ -879,7 +881,7 @@ function climber(file, title, palette, jasmineVine) {
       (jasmineVine
         ? stem(at(.73), [157, 648], [160, 603], 2.4) + stem(at(.17), [82, 978], [100, 964], 2.1)
         : leaf(...at(.73).slice(0, 2), 56, 93, 41, "teal")) +
-      spray(at(.15), [159, 1009], [182, 958], 4, 56, silver, true),
+      spray(at(.15), [159, 1009], [182, 958], 4, 56, palette, ratio),
     )
     const upperStem = stem([119, 567], [243, 295], [110, 75], 3.5, at =>
       trail(at, -1, "alta", 3, upper) + sprig("alta", bud(at(upper), [69, 444], [58, 395], -25, jasmineVine ? "porcelain" : "iris")) +
@@ -887,7 +889,7 @@ function climber(file, title, palette, jasmineVine) {
       (jasmineVine
         ? stem(at(.76), [65, 179], [74, 139], 2.7) + stem(at(.56), [156, 268], [154, 329], 2)
         : leaf(...at(.76).slice(0, 2), -47, 73, -32, "sage")) +
-      leaf(...at(1), 68, 25, palette[0]),
+      leaf(...at(1), 68, 68 * ratio, palette[0]),
     )
     const specks = flecks(113, 219, 80) + flecks(106, 704, 83)
     const blooms = jasmineVine
@@ -907,9 +909,9 @@ climber("clematide", "Clemátide violeta", ["teal", "sage", "indigo", "plum"], f
 plate("guirnalda", "Guirnalda de durazno y jazmín", 850, 228, () => {
   // Point symmetry about (425, 114). Reuse every taper, pigment and inclination.
   const firstLeaf = seed
-  const left = spray([399, 117], [250, 28], [60, 147], 12, 82, silver, true)
+  const left = spray([399, 117], [250, 28], [60, 147], 12, 82, silver, narrow)
   seed = firstLeaf
-  const right = spray([451, 111], [600, 200], [790, 81], 12, 82, silver, true)
+  const right = spray([451, 111], [600, 200], [790, 81], 12, 82, silver, narrow)
   return left + right +
   berries([427, 109], [227, 244], [125, 167], "honey") +
   berries([415, 128], [604, 5], [689, 54], "plum") +

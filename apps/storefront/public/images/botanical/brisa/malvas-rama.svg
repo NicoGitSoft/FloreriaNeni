@@ -82,12 +82,12 @@
 </g>
 <path d="M190.3 417.97Q186 330 117 272" fill="none" stroke="url(#stemWash)" stroke-width="2.34" opacity="1"/>
 <path d="M213.88 520.93Q337 462 363 376" fill="none" stroke="url(#stemWash)" stroke-width="2.2" opacity="1"/>
-<g transform="translate(246.45 503.9) rotate(4.76) scale(-0.78 0.66)"><use href="#leaf-sage"/></g>
-<g transform="translate(273.28 487.13) rotate(104.29) scale(0.8 0.68)"><use href="#leaf-teal"/></g>
-<g transform="translate(296.84 469.45) rotate(8.01) scale(-0.78 0.66)"><use href="#leaf-sage"/></g>
-<g transform="translate(317.11 450.86) rotate(93.52) scale(0.66 0.56)"><use href="#leaf-sage"/></g>
-<g transform="translate(334.09 431.35) rotate(-21.67) scale(-0.63 0.53)"><use href="#leaf-teal"/></g>
-<g transform="translate(347.8 410.93) rotate(81.89) scale(0.53 0.45)"><use href="#leaf-sage"/></g>
-<g transform="translate(363 376) rotate(16.82) scale(0.39 0.37)"><use href="#leaf-sage"/></g>
+<g transform="translate(246.45 503.9) rotate(4.76) scale(-0.4 0.66)"><use href="#leaf-sage"/></g>
+<g transform="translate(273.28 487.13) rotate(104.29) scale(0.41 0.68)"><use href="#leaf-teal"/></g>
+<g transform="translate(296.84 469.45) rotate(8.01) scale(-0.4 0.66)"><use href="#leaf-sage"/></g>
+<g transform="translate(317.11 450.86) rotate(93.52) scale(0.34 0.56)"><use href="#leaf-sage"/></g>
+<g transform="translate(334.09 431.35) rotate(-21.67) scale(-0.32 0.53)"><use href="#leaf-teal"/></g>
+<g transform="translate(347.8 410.93) rotate(81.89) scale(0.27 0.45)"><use href="#leaf-sage"/></g>
+<g transform="translate(363 376) rotate(16.82) scale(0.21 0.37)"><use href="#leaf-sage"/></g>
 
 </g></svg>
