@@ -1,5 +1,5 @@
 import { createWind } from "./botanical-wind.js"
-import { preparePlant } from "./plant-canvas.js"
+import { preparePlant } from "./plant-svg.js"
 
 const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
 const mobile = window.matchMedia("(pointer: coarse)")

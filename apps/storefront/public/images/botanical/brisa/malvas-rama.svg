@@ -63,31 +63,31 @@
 </defs>
 <!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
-<path d="M230 565Q130 317 262 139" fill="none" stroke="url(#stemWash)" stroke-width="3.24" opacity="1"/>
-<path d="M209.34 506.49Q82 427 71 322" fill="none" stroke="url(#stemWash)" stroke-width="2.26" opacity="1"/>
-<g transform="translate(175.97 483.73) rotate(-85.79) scale(-0.49 0.82)"><use href="#leaf-sage"/></g>
-<g transform="translate(144.15 457.2) rotate(4.88) scale(0.42 0.7)"><use href="#leaf-teal"/></g>
-<g transform="translate(117.99 429.42) rotate(-82.47) scale(-0.39 0.64)"><use href="#leaf-sage"/></g>
-<g transform="translate(97.5 400.4) rotate(20.94) scale(0.34 0.56)"><use href="#leaf-sage"/></g>
-<g transform="translate(82.67 370.14) rotate(-81.18) scale(-0.25 0.42)"><use href="#leaf-teal"/></g>
-<g transform="translate(71 322) rotate(-5.98) scale(0.22 0.38)"><use href="#leaf-sage"/></g>
-<path d="M194.5 445.38Q270 310 335 308" fill="none" stroke="url(#stemWash)" stroke-width="2.34" opacity="1"/>
-<path d="M186.98 355.98Q130 190 99 148" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
+<path data-stem="0" d="M230 565Q130 317 262 139" fill="none" stroke="url(#stemWash)" stroke-width="3.24" opacity="1"/>
+<path data-stem="1" d="M209.34 506.49Q82 427 71 322" fill="none" stroke="url(#stemWash)" stroke-width="2.26" opacity="1"/>
+<g data-piece="0" transform="translate(175.97 483.73) rotate(-85.79) scale(-0.49 0.82)"><use href="#leaf-sage"/></g>
+<g data-piece="1" transform="translate(144.15 457.2) rotate(4.88) scale(0.42 0.7)"><use href="#leaf-teal"/></g>
+<g data-piece="2" transform="translate(117.99 429.42) rotate(-82.47) scale(-0.39 0.64)"><use href="#leaf-sage"/></g>
+<g data-piece="3" transform="translate(97.5 400.4) rotate(20.94) scale(0.34 0.56)"><use href="#leaf-sage"/></g>
+<g data-piece="4" transform="translate(82.67 370.14) rotate(-81.18) scale(-0.25 0.42)"><use href="#leaf-teal"/></g>
+<g data-piece="5" transform="translate(71 322) rotate(-5.98) scale(0.22 0.38)"><use href="#leaf-sage"/></g>
+<path data-stem="2" d="M194.5 445.38Q270 310 335 308" fill="none" stroke="url(#stemWash)" stroke-width="2.34" opacity="1"/>
+<path data-stem="3" d="M186.98 355.98Q130 190 99 148" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
 
 <!-- Capullo en (99 148). -->
-<g transform="translate(99 148) rotate(-26) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#plum)" opacity="1"/>
+<g data-piece="6" transform="translate(99 148) rotate(-26) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#plum)" opacity="1"/>
 <path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#plum-fold)" opacity="0.76"/>
 <path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
 <path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
 </g>
-<path d="M190.3 417.97Q186 330 117 272" fill="none" stroke="url(#stemWash)" stroke-width="2.34" opacity="1"/>
-<path d="M213.88 520.93Q337 462 363 376" fill="none" stroke="url(#stemWash)" stroke-width="2.2" opacity="1"/>
-<g transform="translate(246.45 503.9) rotate(4.76) scale(-0.4 0.66)"><use href="#leaf-sage"/></g>
-<g transform="translate(273.28 487.13) rotate(104.29) scale(0.41 0.68)"><use href="#leaf-teal"/></g>
-<g transform="translate(296.84 469.45) rotate(8.01) scale(-0.4 0.66)"><use href="#leaf-sage"/></g>
-<g transform="translate(317.11 450.86) rotate(93.52) scale(0.34 0.56)"><use href="#leaf-sage"/></g>
-<g transform="translate(334.09 431.35) rotate(-21.67) scale(-0.32 0.53)"><use href="#leaf-teal"/></g>
-<g transform="translate(347.8 410.93) rotate(81.89) scale(0.27 0.45)"><use href="#leaf-sage"/></g>
-<g transform="translate(363 376) rotate(16.82) scale(0.21 0.37)"><use href="#leaf-sage"/></g>
+<path data-stem="4" d="M190.3 417.97Q186 330 117 272" fill="none" stroke="url(#stemWash)" stroke-width="2.34" opacity="1"/>
+<path data-stem="5" d="M213.88 520.93Q337 462 363 376" fill="none" stroke="url(#stemWash)" stroke-width="2.2" opacity="1"/>
+<g data-piece="7" transform="translate(246.45 503.9) rotate(4.76) scale(-0.4 0.66)"><use href="#leaf-sage"/></g>
+<g data-piece="8" transform="translate(273.28 487.13) rotate(104.29) scale(0.41 0.68)"><use href="#leaf-teal"/></g>
+<g data-piece="9" transform="translate(296.84 469.45) rotate(8.01) scale(-0.4 0.66)"><use href="#leaf-sage"/></g>
+<g data-piece="10" transform="translate(317.11 450.86) rotate(93.52) scale(0.34 0.56)"><use href="#leaf-sage"/></g>
+<g data-piece="11" transform="translate(334.09 431.35) rotate(-21.67) scale(-0.32 0.53)"><use href="#leaf-teal"/></g>
+<g data-piece="12" transform="translate(347.8 410.93) rotate(81.89) scale(0.27 0.45)"><use href="#leaf-sage"/></g>
+<g data-piece="13" transform="translate(363 376) rotate(16.82) scale(0.21 0.37)"><use href="#leaf-sage"/></g>
 
 </g></svg>

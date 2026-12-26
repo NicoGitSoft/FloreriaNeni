@@ -39,7 +39,7 @@ function wind(part, now, gusts, field) {
 }
 
 export function createBranches(model, tiles) {
-  const stems = model.stems.map(({ curve, width, parent, fixed }, i) => {
+  const stems = model.stems.map(({ curve, width, parent, bloom }, i) => {
     const [x, y, cx, cy, ex, ey] = curve
     const length = Math.hypot(cx - x, cy - y) + Math.hypot(ex - cx, ey - cy)
     const reach = Math.hypot(ex - x, ey - y) || 1
@@ -49,12 +49,17 @@ export function createBranches(model, tiles) {
     const along = ax - .48 * ay
     const flex = Math.min(1.35, Math.sqrt(length / 165) * 2.7 / (width + .45))
     const variation = Math.sin(i * 4.71 + cx * .086 + ey * .022)
-    const amplitude = Math.min(31, model.width * .052, length * .087) * flex * (1 + variation * .14)
+    const reachLimit = Math.min(31, model.width * .052, length * .087)
+    // A flower adds mass at the tip. Allow a small lean even on a short
+    // pedicel, then let the heavier heads coast a little behind the foliage.
+    const weight = !bloom ? 0 : bloom === "peonia" || bloom === "anemona" ? 1 : .58
+    const travel = reachLimit * flex * (1 + variation * .14)
+    const amplitude = bloom ? Math.max(3.8, travel * (1 - .29 * weight)) : travel
     return {
-      base: curve, curve: curve.slice(), width, parent, fixed,
+      base: curve, curve: curve.slice(), parent, bloom,
       x: ex / model.width,
-      lag: .05 * (1 + variation) + width * .013 + .073 * (1 - ey / model.height),
-      period: .88 + width * .047 + .046 * variation,
+      lag: .065 * weight + .05 * (1 + variation) + width * .013 + .073 * (1 - ey / model.height),
+      period: .88 + width * .047 + .046 * variation + weight * .055,
       dx: amplitude * (1 - .96 * ax * along), dy: amplitude * (-.48 - .96 * ay * along),
     }
   })
@@ -66,7 +71,7 @@ export function createBranches(model, tiles) {
     const variation = Math.sin(i * 3.81 + degrees)
     const angle = degrees * rad
     return {
-      stem: stems[index], t, tile, angle, sx, sy, baseY: leaf || bud ? 110 : 64,
+      stem: stems[index], t, tile, angle, sx, sy,
       x: sample(base, t, 0) / model.width, rest: tangent(base, t),
       lag: .11 + variation * .058 + .064 * t + .085 * (1 - sample(base, t, 1) / model.height), period: .87 + variation * .07,
       flutter: (leaf ? .19 : bud ? .055 : 0) * (Math.cos(angle) - .48 * Math.sin(angle)),
@@ -75,7 +80,7 @@ export function createBranches(model, tiles) {
 
   function pose(now, gusts, field) {
     for (const stem of stems) {
-      const { curve, base, parent, fixed, dx, dy } = stem
+      const { curve, base, parent, dx, dy } = stem
       const force = wind(stem, now, gusts, field)
       if (parent) {
         const [index, t] = parent
@@ -85,9 +90,8 @@ export function createBranches(model, tiles) {
       for (let axis = 0; axis < 2; axis++) {
         const drag = force * (axis ? dy : dx)
         const offset = curve[axis] - base[axis]
-        // A stalk ending in a fixed corolla bows between its two anchors.
-        curve[axis + 2] = base[axis + 2] + (fixed ? .5 * offset + .8 * drag : offset + .25 * drag)
-        curve[axis + 4] = base[axis + 4] + (fixed ? 0 : offset + drag)
+        curve[axis + 2] = base[axis + 2] + offset + .25 * drag
+        curve[axis + 4] = base[axis + 4] + offset + drag
       }
     }
     for (const piece of pieces) {

@@ -89,41 +89,48 @@
 </defs>
 <!-- Dibujo. M inicia un tallo, Q define su curva y translate coloca cada pieza. -->
 <g filter="url(#wet)">
-<path d="M194 509Q115 316 147 198" fill="none" stroke="url(#stemWash)" stroke-width="2.88" opacity="1"/>
-<path d="M180.68 474.87Q24 317 72 222" fill="none" stroke="url(#stemWash)" stroke-width="2.39" opacity="1"/>
-<g transform="translate(140.82 431.9) rotate(-73.24) scale(-0.52 0.86)"><use href="#leaf-sage"/></g>
-<g transform="translate(117.8 403.43) rotate(14.66) scale(0.46 0.76)"><use href="#leaf-teal"/></g>
-<g transform="translate(98.67 376.15) rotate(-75.86) scale(-0.44 0.73)"><use href="#leaf-sage"/></g>
-<g transform="translate(83.44 350.07) rotate(24.18) scale(0.4 0.67)"><use href="#leaf-sage"/></g>
-<g transform="translate(72.09 325.19) rotate(-81.1) scale(-0.32 0.53)"><use href="#leaf-teal"/></g>
-<g transform="translate(64.64 301.5) rotate(42.03) scale(0.32 0.53)"><use href="#leaf-sage"/></g>
-<g transform="translate(61.08 279) rotate(-52.87) scale(-0.33 0.54)"><use href="#leaf-sage"/></g>
-<g transform="translate(61.41 257.71) rotate(48.65) scale(0.32 0.53)"><use href="#leaf-teal"/></g>
-<g transform="translate(72 222) rotate(26.81) scale(0.23 0.41)"><use href="#leaf-sage"/></g>
-<path d="M174.06 456.43Q278 366 296 265" fill="none" stroke="url(#stemWash)" stroke-width="2.36" opacity="1"/>
-<g transform="translate(201.48 430.9) rotate(-4.16) scale(-0.46 0.76)"><use href="#leaf-sage"/></g>
-<g transform="translate(220.89 410.29) rotate(100.7) scale(0.45 0.74)"><use href="#leaf-teal"/></g>
-<g transform="translate(238.17 389.41) rotate(-14.21) scale(-0.39 0.65)"><use href="#leaf-sage"/></g>
-<g transform="translate(253.32 368.27) rotate(70.42) scale(0.34 0.57)"><use href="#leaf-sage"/></g>
-<g transform="translate(266.33 346.87) rotate(-5.31) scale(-0.4 0.66)"><use href="#leaf-teal"/></g>
-<g transform="translate(277.21 325.21) rotate(83.33) scale(0.29 0.48)"><use href="#leaf-sage"/></g>
-<g transform="translate(285.96 303.28) rotate(-25.66) scale(-0.31 0.51)"><use href="#leaf-sage"/></g>
-<g transform="translate(296 265) rotate(10.11) scale(0.22 0.4)"><use href="#leaf-sage"/></g>
+<path data-stem="0" d="M194 509Q115 316 147 198" fill="none" stroke="url(#stemWash)" stroke-width="2.88" opacity="1"/>
+<path data-stem="1" d="M180.68 474.87Q24 317 72 222" fill="none" stroke="url(#stemWash)" stroke-width="2.39" opacity="1"/>
+<g data-piece="0" transform="translate(140.82 431.9) rotate(-73.24) scale(-0.52 0.86)"><use href="#leaf-sage"/></g>
+<g data-piece="1" transform="translate(117.8 403.43) rotate(14.66) scale(0.46 0.76)"><use href="#leaf-teal"/></g>
+<g data-piece="2" transform="translate(98.67 376.15) rotate(-75.86) scale(-0.44 0.73)"><use href="#leaf-sage"/></g>
+<g data-piece="3" transform="translate(83.44 350.07) rotate(24.18) scale(0.4 0.67)"><use href="#leaf-sage"/></g>
+<g data-piece="4" transform="translate(72.09 325.19) rotate(-81.1) scale(-0.32 0.53)"><use href="#leaf-teal"/></g>
+<g data-piece="5" transform="translate(64.64 301.5) rotate(42.03) scale(0.32 0.53)"><use href="#leaf-sage"/></g>
+<g data-piece="6" transform="translate(61.08 279) rotate(-52.87) scale(-0.33 0.54)"><use href="#leaf-sage"/></g>
+<g data-piece="7" transform="translate(61.41 257.71) rotate(48.65) scale(0.32 0.53)"><use href="#leaf-teal"/></g>
+<g data-piece="8" transform="translate(72 222) rotate(26.81) scale(0.23 0.41)"><use href="#leaf-sage"/></g>
+<path data-stem="2" d="M174.06 456.43Q278 366 296 265" fill="none" stroke="url(#stemWash)" stroke-width="2.36" opacity="1"/>
+<g data-piece="9" transform="translate(201.48 430.9) rotate(-4.16) scale(-0.46 0.76)"><use href="#leaf-sage"/></g>
+<g data-piece="10" transform="translate(220.89 410.29) rotate(100.7) scale(0.45 0.74)"><use href="#leaf-teal"/></g>
+<g data-piece="11" transform="translate(238.17 389.41) rotate(-14.21) scale(-0.39 0.65)"><use href="#leaf-sage"/></g>
+<g data-piece="12" transform="translate(253.32 368.27) rotate(70.42) scale(0.34 0.57)"><use href="#leaf-sage"/></g>
+<g data-piece="13" transform="translate(266.33 346.87) rotate(-5.31) scale(-0.4 0.66)"><use href="#leaf-teal"/></g>
+<g data-piece="14" transform="translate(277.21 325.21) rotate(83.33) scale(0.29 0.48)"><use href="#leaf-sage"/></g>
+<g data-piece="15" transform="translate(285.96 303.28) rotate(-25.66) scale(-0.31 0.51)"><use href="#leaf-sage"/></g>
+<g data-piece="16" transform="translate(296 265) rotate(10.11) scale(0.22 0.4)"><use href="#leaf-sage"/></g>
 
 <!-- Vara de bayas desde (194 509). -->
-<path d="M194 509Q42 240 55 90" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
-<path d="M130.54 386.73Q115.19 374.29 92.16 369.69" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="92.16" cy="369.69" r="5.24" fill="url(#plum)" opacity="1"/><circle cx="92.16" cy="369.69" r="5.24" fill="url(#plum-fold)" opacity="1"/><circle cx="91.16" cy="367.69" r="1.68" fill="#fff7dc" opacity="0.66"/><path d="M106.87 333.01Q112.47 307.22 120.87 297.68" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="120.87" cy="297.68" r="4.91" fill="url(#plum)" opacity="1"/><circle cx="120.87" cy="297.68" r="4.91" fill="url(#plum-fold)" opacity="1"/><circle cx="119.87" cy="295.68" r="1.57" fill="#fff7dc" opacity="0.66"/><path d="M87.57 282.43Q75.76 270.11 58.05 265.56" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="58.05" cy="265.56" r="7.75" fill="url(#plum)" opacity="1"/><circle cx="58.05" cy="265.56" r="7.75" fill="url(#plum-fold)" opacity="1"/><circle cx="57.05" cy="263.56" r="2.48" fill="#fff7dc" opacity="0.66"/><path d="M72.63 234.99Q78.34 215.74 86.92 208.62" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="86.92" cy="208.62" r="7.32" fill="url(#plum)" opacity="1"/><circle cx="86.92" cy="208.62" r="7.32" fill="url(#plum-fold)" opacity="1"/><circle cx="85.92" cy="206.62" r="2.34" fill="#fff7dc" opacity="0.66"/><path d="M62.05 190.71Q53.84 179.06 41.53 174.75" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="41.53" cy="174.75" r="4.2" fill="url(#plum)" opacity="1"/><circle cx="41.53" cy="174.75" r="4.2" fill="url(#plum-fold)" opacity="1"/><circle cx="40.53" cy="172.75" r="1.35" fill="#fff7dc" opacity="0.66"/><path d="M55.84 149.57Q61.28 136.95 69.44 132.28" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="69.44" cy="132.28" r="4.23" fill="url(#plum)" opacity="1"/><circle cx="69.44" cy="132.28" r="4.23" fill="url(#plum-fold)" opacity="1"/><circle cx="68.44" cy="130.28" r="1.35" fill="#fff7dc" opacity="0.66"/><circle cx="55" cy="90" r="6.5" fill="url(#plum)" opacity="1"/><circle cx="55" cy="90" r="6.5" fill="url(#plum-fold)" opacity="1"/><circle cx="54" cy="88" r="2.08" fill="#fff7dc" opacity="0.66"/><path d="M153.95 389.79Q224 231 277 132" fill="none" stroke="url(#stemWash)" stroke-width="1.44" opacity="1"/>
-<path d="M204.73 277.74Q222.82 264.41 256.42 258.97" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M229.85 265.29Q244.01 266.48 249.1 238.81" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="3" d="M194 509Q42 240 55 90" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
+<path data-stem="4" d="M130.54 386.73Q115.19 374.29 92.16 369.69" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
+<g data-piece="17" transform="translate(92.16 369.69) rotate(0) scale(0.87 0.87)"><circle cx="0" cy="0" r="6" fill="url(#plum)" opacity="1"/><circle cx="0" cy="0" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="-1" cy="-2" r="1.92" fill="#fff7dc" opacity="0.66"/></g>
+<path data-stem="5" d="M106.87 333.01Q112.47 307.22 120.87 297.68" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
+<g data-piece="18" transform="translate(120.87 297.68) rotate(0) scale(0.82 0.82)"><circle cx="0" cy="0" r="6" fill="url(#plum)" opacity="1"/><circle cx="0" cy="0" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="-1" cy="-2" r="1.92" fill="#fff7dc" opacity="0.66"/></g>
+<path data-stem="6" d="M87.57 282.43Q75.76 270.11 58.05 265.56" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
+<g data-piece="19" transform="translate(58.05 265.56) rotate(0) scale(1.29 1.29)"><circle cx="0" cy="0" r="6" fill="url(#plum)" opacity="1"/><circle cx="0" cy="0" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="-1" cy="-2" r="1.92" fill="#fff7dc" opacity="0.66"/></g>
+<path data-stem="7" d="M72.63 234.99Q78.34 215.74 86.92 208.62" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
+<g data-piece="20" transform="translate(86.92 208.62) rotate(0) scale(1.22 1.22)"><circle cx="0" cy="0" r="6" fill="url(#plum)" opacity="1"/><circle cx="0" cy="0" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="-1" cy="-2" r="1.92" fill="#fff7dc" opacity="0.66"/></g>
+<path data-stem="8" d="M62.05 190.71Q53.84 179.06 41.53 174.75" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
+<g data-piece="21" transform="translate(41.53 174.75) rotate(0) scale(0.7 0.7)"><circle cx="0" cy="0" r="6" fill="url(#plum)" opacity="1"/><circle cx="0" cy="0" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="-1" cy="-2" r="1.92" fill="#fff7dc" opacity="0.66"/></g>
+<path data-stem="9" d="M55.84 149.57Q61.28 136.95 69.44 132.28" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
+<g data-piece="22" transform="translate(69.44 132.28) rotate(0) scale(0.71 0.71)"><circle cx="0" cy="0" r="6" fill="url(#plum)" opacity="1"/><circle cx="0" cy="0" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="-1" cy="-2" r="1.92" fill="#fff7dc" opacity="0.66"/></g>
+<g data-piece="23" transform="translate(55 90) rotate(0) scale(1.08 1.08)"><circle cx="0" cy="0" r="6" fill="url(#plum)" opacity="1"/><circle cx="0" cy="0" r="6" fill="url(#plum-fold)" opacity="1"/><circle cx="-1" cy="-2" r="1.92" fill="#fff7dc" opacity="0.66"/></g>
+<path data-stem="10" d="M153.95 389.79Q224 231 277 132" fill="none" stroke="url(#stemWash)" stroke-width="1.44" opacity="1"/>
+<path data-stem="11" d="M204.73 277.74Q222.82 264.41 256.42 258.97" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="12" d="M229.85 265.29Q244.01 266.48 249.1 238.81" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (249.1 238.81). -->
-<g transform="translate(249.1 238.81) rotate(140.8) scale(0.78 0.78)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="24" transform="translate(249.1 238.81) rotate(140.8) scale(0.78 0.78)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -131,17 +138,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (256.42 258.97). -->
-<g transform="translate(256.42 258.97) rotate(259.25) scale(1.06 1.06)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="25" transform="translate(256.42 258.97) rotate(259.25) scale(1.06 1.06)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M213.29 259.51Q205.55 226.88 191.18 213.56" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M202.54 229.02Q196.49 231.94 173.26 222.18" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="13" d="M213.29 259.51Q205.55 226.88 191.18 213.56" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="14" d="M202.54 229.02Q196.49 231.94 173.26 222.18" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (173.26 222.18). -->
-<g transform="translate(173.26 222.18) rotate(42.17) scale(0.69 0.69)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="26" transform="translate(173.26 222.18) rotate(42.17) scale(0.69 0.69)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -149,17 +156,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (191.18 213.56). -->
-<g transform="translate(191.18 213.56) rotate(101.07) scale(0.61 0.61)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="27" transform="translate(191.18 213.56) rotate(101.07) scale(0.61 0.61)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M221.7 241.84Q237.22 230.74 266.03 226.21" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M243.25 231.47Q255.39 232.46 259.94 208.93" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="15" d="M221.7 241.84Q237.22 230.74 266.03 226.21" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="16" d="M243.25 231.47Q255.39 232.46 259.94 208.93" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (259.94 208.93). -->
-<g transform="translate(259.94 208.93) rotate(176.34) scale(0.9 0.9)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="28" transform="translate(259.94 208.93) rotate(176.34) scale(0.9 0.9)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -167,17 +174,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (266.03 226.21). -->
-<g transform="translate(266.03 226.21) rotate(110) scale(0.69 0.69)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="29" transform="translate(266.03 226.21) rotate(110) scale(0.69 0.69)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M229.95 224.71Q223.56 197.07 211.7 185.78" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M221.08 198.88Q216.08 201.35 196.51 192.9" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="17" d="M229.95 224.71Q223.56 197.07 211.7 185.78" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="18" d="M221.08 198.88Q216.08 201.35 196.51 192.9" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (196.51 192.9). -->
-<g transform="translate(196.51 192.9) rotate(237.61) scale(0.97 0.97)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="30" transform="translate(196.51 192.9) rotate(237.61) scale(0.97 0.97)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -185,17 +192,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (211.7 185.78). -->
-<g transform="translate(211.7 185.78) rotate(39.78) scale(1 1)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="31" transform="translate(211.7 185.78) rotate(39.78) scale(1 1)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M238.05 208.14Q250.97 199.22 274.96 195.57" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M255.99 199.8Q266.1 200.6 270.06 181.17" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="19" d="M238.05 208.14Q250.97 199.22 274.96 195.57" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="20" d="M255.99 199.8Q266.1 200.6 270.06 181.17" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (270.06 181.17). -->
-<g transform="translate(270.06 181.17) rotate(248.49) scale(1.06 1.06)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="32" transform="translate(270.06 181.17) rotate(248.49) scale(1.06 1.06)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -203,17 +210,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (274.96 195.57). -->
-<g transform="translate(274.96 195.57) rotate(71.88) scale(0.82 0.82)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="33" transform="translate(274.96 195.57) rotate(71.88) scale(0.82 0.82)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M245.98 192.13Q240.91 169.51 231.48 160.27" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M238.94 170.99Q234.96 173.01 219.06 165.93" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="21" d="M245.98 192.13Q240.91 169.51 231.48 160.27" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="22" d="M238.94 170.99Q234.96 173.01 219.06 165.93" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (219.06 165.93). -->
-<g transform="translate(219.06 165.93) rotate(94.04) scale(0.87 0.87)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="34" transform="translate(219.06 165.93) rotate(94.04) scale(0.87 0.87)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -221,17 +228,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (231.48 160.27). -->
-<g transform="translate(231.48 160.27) rotate(297.93) scale(1.09 1.09)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="35" transform="translate(231.48 160.27) rotate(297.93) scale(1.09 1.09)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M253.76 176.66Q264.07 169.82 283.22 167.02" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M268.08 170.27Q276.15 170.88 279.47 155.53" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="23" d="M253.76 176.66Q264.07 169.82 283.22 167.02" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="24" d="M268.08 170.27Q276.15 170.88 279.47 155.53" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (279.47 155.53). -->
-<g transform="translate(279.47 155.53) rotate(140.64) scale(1.02 1.02)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="36" transform="translate(279.47 155.53) rotate(140.64) scale(1.02 1.02)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -239,17 +246,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (283.22 167.02). -->
-<g transform="translate(283.22 167.02) rotate(254.54) scale(0.56 0.56)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="37" transform="translate(283.22 167.02) rotate(254.54) scale(0.56 0.56)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M261.38 161.75Q257.58 144.2 250.51 137.04" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M256.1 145.35Q253.12 146.92 240.87 141.27" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="25" d="M261.38 161.75Q257.58 144.2 250.51 137.04" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="26" d="M256.1 145.35Q253.12 146.92 240.87 141.27" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (240.87 141.27). -->
-<g transform="translate(240.87 141.27) rotate(267.65) scale(0.76 0.76)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="38" transform="translate(240.87 141.27) rotate(267.65) scale(0.76 0.76)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -257,7 +264,7 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (250.51 137.04). -->
-<g transform="translate(250.51 137.04) rotate(203.62) scale(0.71 0.71)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="39" transform="translate(250.51 137.04) rotate(203.62) scale(0.71 0.71)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -265,18 +272,18 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (277 132). -->
-<g transform="translate(277 132) rotate(129.71) scale(1.09 1.09)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="40" transform="translate(277 132) rotate(129.71) scale(1.09 1.09)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M147 198Q156 124 189 44" fill="none" stroke="url(#stemWash)" stroke-width="1.44" opacity="1"/>
-<path d="M157.31 140.89Q173.69 120.41 204.13 112.04" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M180.07 121.75Q192.89 123.58 192.88 93.78" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="27" d="M147 198Q156 124 189 44" fill="none" stroke="url(#stemWash)" stroke-width="1.44" opacity="1"/>
+<path data-stem="28" d="M157.31 140.89Q173.69 120.41 204.13 112.04" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="29" d="M180.07 121.75Q192.89 123.58 192.88 93.78" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (192.88 93.78). -->
-<g transform="translate(192.88 93.78) rotate(181.34) scale(0.79 0.79)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="41" transform="translate(192.88 93.78) rotate(181.34) scale(0.79 0.79)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -284,17 +291,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (204.13 112.04). -->
-<g transform="translate(204.13 112.04) rotate(318.07) scale(0.91 0.91)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="42" transform="translate(204.13 112.04) rotate(318.07) scale(0.91 0.91)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M159.88 130.49Q149.25 101.41 129.5 89.53" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M145.12 103.31Q136.79 105.91 113.53 101.37" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="30" d="M159.88 130.49Q149.25 101.41 129.5 89.53" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="31" d="M145.12 103.31Q136.79 105.91 113.53 101.37" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (113.53 101.37). -->
-<g transform="translate(113.53 101.37) rotate(128.84) scale(0.94 0.94)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="43" transform="translate(113.53 101.37) rotate(128.84) scale(0.94 0.94)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -302,17 +309,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (129.5 89.53). -->
-<g transform="translate(129.5 89.53) rotate(219.02) scale(1.09 1.09)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="44" transform="translate(129.5 89.53) rotate(219.02) scale(1.09 1.09)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M162.68 120.03Q177 103.6 203.59 96.89" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M182.56 104.68Q193.77 106.15 194.56 80.94" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="32" d="M162.68 120.03Q177 103.6 203.59 96.89" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="33" d="M182.56 104.68Q193.77 106.15 194.56 80.94" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (194.56 80.94). -->
-<g transform="translate(194.56 80.94) rotate(187.85) scale(0.83 0.83)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="45" transform="translate(194.56 80.94) rotate(187.85) scale(0.83 0.83)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -320,17 +327,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (203.59 96.89). -->
-<g transform="translate(203.59 96.89) rotate(337.45) scale(0.59 0.59)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="46" transform="translate(203.59 96.89) rotate(337.45) scale(0.59 0.59)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M165.7 109.52Q157.18 84.35 141.37 74.07" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M153.87 86Q147.21 88.25 127.54 83.56" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="34" d="M165.7 109.52Q157.18 84.35 141.37 74.07" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="35" d="M153.87 86Q147.21 88.25 127.54 83.56" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (127.54 83.56). -->
-<g transform="translate(127.54 83.56) rotate(334.25) scale(1.06 1.06)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="47" transform="translate(127.54 83.56) rotate(334.25) scale(1.06 1.06)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -338,17 +345,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (141.37 74.07). -->
-<g transform="translate(141.37 74.07) rotate(23.74) scale(1.11 1.11)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="48" transform="translate(141.37 74.07) rotate(23.74) scale(1.11 1.11)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M168.94 98.95Q181.05 86.19 203.55 80.98" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M185.76 87.03Q195.24 88.17 196.54 67.48" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="36" d="M168.94 98.95Q181.05 86.19 203.55 80.98" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="37" d="M185.76 87.03Q195.24 88.17 196.54 67.48" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (196.54 67.48). -->
-<g transform="translate(196.54 67.48) rotate(52.86) scale(0.71 0.71)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="49" transform="translate(196.54 67.48) rotate(52.86) scale(0.71 0.71)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -356,17 +363,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (203.55 80.98). -->
-<g transform="translate(203.55 80.98) rotate(352.15) scale(0.71 0.71)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="50" transform="translate(203.55 80.98) rotate(352.15) scale(0.71 0.71)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M172.4 88.33Q165.83 67.36 153.62 58.79" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M163.27 68.73Q158.13 70.61 142.1 66.12" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="38" d="M172.4 88.33Q165.83 67.36 153.62 58.79" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="39" d="M163.27 68.73Q158.13 70.61 142.1 66.12" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (142.1 66.12). -->
-<g transform="translate(142.1 66.12) rotate(286.41) scale(0.57 0.57)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="51" transform="translate(142.1 66.12) rotate(286.41) scale(0.57 0.57)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -374,17 +381,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (153.62 58.79). -->
-<g transform="translate(153.62 58.79) rotate(28.71) scale(1.11 1.11)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="52" transform="translate(153.62 58.79) rotate(28.71) scale(1.11 1.11)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M176.09 77.65Q185.88 68.18 204.07 64.31" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M189.69 68.8Q197.36 69.65 198.87 53.4" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="40" d="M176.09 77.65Q185.88 68.18 204.07 64.31" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="41" d="M189.69 68.8Q197.36 69.65 198.87 53.4" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (198.87 53.4). -->
-<g transform="translate(198.87 53.4) rotate(261.93) scale(0.83 0.83)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="53" transform="translate(198.87 53.4) rotate(261.93) scale(0.83 0.83)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -392,17 +399,17 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (204.07 64.31). -->
-<g transform="translate(204.07 64.31) rotate(16.85) scale(0.77 0.77)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="54" transform="translate(204.07 64.31) rotate(16.85) scale(0.77 0.77)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(288) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
-<path d="M179.99 66.92Q175.19 50.4 166.28 43.66" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
-<path d="M173.33 51.48Q169.57 52.96 157.21 49.01" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
+<path data-stem="42" d="M179.99 66.92Q175.19 50.4 166.28 43.66" fill="none" stroke="url(#stemWash)" stroke-width="1.08" opacity="1"/>
+<path data-stem="43" d="M173.33 51.48Q169.57 52.96 157.21 49.01" fill="none" stroke="url(#stemWash)" stroke-width="1.02" opacity="1"/>
 
 <!-- Flor: bruma. Unión con el tallo en (157.21 49.01). -->
-<g transform="translate(157.21 49.01) rotate(247.62) scale(0.88 0.88)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="55" transform="translate(157.21 49.01) rotate(247.62) scale(0.88 0.88)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -410,7 +417,7 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (166.28 43.66). -->
-<g transform="translate(166.28 43.66) rotate(258.85) scale(0.6 0.6)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="56" transform="translate(166.28 43.66) rotate(258.85) scale(0.6 0.6)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>
@@ -418,7 +425,7 @@
 <circle cx="0" cy="0" r="2.8" fill="#88563c" opacity="1"/><circle cx="-0.6" cy="-0.8" r="1.4" fill="#ffe6ad" opacity="1"/></g>
 
 <!-- Flor: bruma. Unión con el tallo en (189 44). -->
-<g transform="translate(189 44) rotate(143.39) scale(0.76 0.76)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
+<g data-piece="57" transform="translate(189 44) rotate(143.39) scale(0.76 0.76)"><g transform="translate(0 0) rotate(0) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(72) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(144) scale(0.08 0.1)"><use href="#p1-iris"/></g>
 <g transform="translate(0 0) rotate(216) scale(0.08 0.1)"><use href="#p1-iris"/></g>

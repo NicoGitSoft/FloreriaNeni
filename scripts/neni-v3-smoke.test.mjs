@@ -148,7 +148,26 @@ test("each connected plant keeps a consistent leaf profile and a single flower t
   }
 })
 
-test("every stem flexes, each joint stays on its parent and the large flowers stay fixed", () => {
+test("every SVG has exactly one vector element per stem, piece and flower tip", () => {
+  const renderer = source("apps/storefront/public/js/plant-svg.js")
+  assert.doesNotMatch(renderer, /drawImage|getContext|devicePixelRatio/)
+  for (const [name, { stems, pieces }] of Object.entries(models)) {
+    const svg = source("apps/storefront/public/images/botanical/acuarela/" + name + ".svg")
+    const indices = key => [...svg.matchAll(new RegExp('data-' + key + '="(\\d+)"', "g"))]
+      .map(match => Number(match[1])).sort((a, b) => a - b)
+    assert.deepEqual(indices("stem"), [...stems.keys()], name)
+    assert.deepEqual(indices("piece"), [...pieces.keys()], name)
+    const blooming = [...stems.keys()].filter(i => stems[i].bloom)
+    assert.deepEqual(indices("bloom"), blooming, name)
+    assert.equal(blooming.length, [...svg.matchAll(/<!-- Flor: (?!bruma)/g)].length, name)
+    for (const i of blooming) {
+      const [, , , , x, y] = stems[i].curve
+      assert.ok(svg.includes(`data-bloom="${i}" transform="translate(${x} ${y})`), name)
+    }
+  }
+})
+
+test("every stem flexes, joints stay connected and flowers travel with their tips", () => {
   assert.equal(Object.keys(models).length, 15)
   function at(curve, t, axis) {
     return (1 - t) ** 2 * curve[axis] + 2 * t * (1 - t) * curve[axis + 2] + t ** 2 * curve[axis + 4]
@@ -158,13 +177,14 @@ test("every stem flexes, each joint stays on its parent and the large flowers st
     const plant = createBranches(model, tiles)
     assert.equal(plant.stems.length, svg.match(/stroke="url\(#stemWash\)"/g).length, name)
     const moved = new Set()
+    const flowers = new Set()
     const gust = [{ start: 0, direction: 1, strength: 1 }]
     for (let frame = 0; frame <= 90; frame++) {
       plant.pose(frame / 30, gust)
       for (const stem of plant.stems) {
-        const { base, curve, parent, fixed } = stem
+        const { base, curve, parent, bloom } = stem
+        if (bloom && Math.hypot(curve[4] - base[4], curve[5] - base[5]) > 1) flowers.add(stem)
         for (const axis of [0, 1]) {
-          if (fixed) assert.equal(curve[axis + 4], base[axis + 4], name)
           if (!parent) assert.equal(curve[axis], base[axis], name)
           else assert.ok(Math.abs(curve[axis] - at(plant.stems[parent[0]].curve, parent[1], axis)) < 1e-6)
         }
@@ -177,6 +197,7 @@ test("every stem flexes, each joint stays on its parent and the large flowers st
       }
     }
     assert.equal(moved.size, plant.stems.length, name)
+    assert.equal(flowers.size, plant.stems.filter(stem => stem.bloom).length, name)
     for (const { curve, base } of plant.stems) {
       assert.ok(curve.every((coord, i) => Math.abs(coord - base[i]) < .03), name)
     }
@@ -426,7 +447,7 @@ test("petal pixels outweigh wrapping and foliage in a bouquet photo", () => {
   assert.equal(selectFloralTone(new Uint8ClampedArray(4), 1, 1), null)
 })
 
-test("the meadow and quick view stay still while the foreground foliage moves", () => {
+test("the meadow has four extra sprigs while the quick view stays still", () => {
   const home = source("apps/storefront/src/pages/index.astro")
   const products = source("apps/storefront/src/components/ProductGrid.tsx")
   const scenes = source("apps/storefront/public/js/floral-scenes.js")

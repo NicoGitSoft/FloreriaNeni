@@ -304,7 +304,9 @@ function attachment(x, y, kind, artwork, angle = 0, sx = 1, sy = 1) {
     atlas.set(kind, { index: atlas.size, artwork })
     for (const def of layerDefinitions(artwork)) paints.set(def.match(/id="([^"]+)"/)[1], def)
   }
+  const index = model.pieces.length
   model.pieces.push([...anchor, atlas.get(kind).index, n(angle), n(sx), n(sy)])
+  return place(x, y, angle, sx, sy, artwork).replace("<g ", `<g data-piece="${index}" `)
 }
 
 function fix(art) {
@@ -330,8 +332,7 @@ function leaf(x, y, angle, length, width, color) {
       ),
     )
   }
-  attachment(x, y, id, `<use href="#${id}"/>`, angle, width / 48, length / 100)
-  return place(x, y, angle, width / 48, length / 100, `<use href="#${id}"/>`)
+  return attachment(x, y, id, `<use href="#${id}"/>`, angle, width / 48, length / 100)
 }
 
 // All offshoots use the same quadratic as their stem, including its tangent.
@@ -340,8 +341,9 @@ function blossom(kind, x, y, markup) {
   if (!joints.has(point(x, y))) throw new Error(`Flor sin tallo: ${kind} en ${point(x, y)}`)
   const art = `\n<!-- Flor: ${kind}. Unión con el tallo en (${point(x, y)}). -->\n${markup}`
   if (kind === "bruma") return art
-  model.stems[anchors.get(point(x, y))[0]].fixed = true
-  return fix(art)
+  const [index] = anchors.get(point(x, y))
+  model.stems[index].bloom = kind
+  return fix(art.replace("<g ", `<g data-bloom="${index}" `))
 }
 
 function stem([x, y], [cx, cy], [ex, ey], width, nodes = () => "") {
@@ -366,7 +368,8 @@ function stem([x, y], [cx, cy], [ex, ey], width, nodes = () => "") {
     anchors.set(point(...pos), [id, t])
     return pos
   }
-  return ink(line, pigment("stemWash"), width * 0.9, 1) + nodes(at)
+  const path = ink(line, pigment("stemWash"), width * 0.9, 1)
+  return path.replace("<path ", `<path data-stem="${id}" `) + nodes(at)
 }
 
 const narrow = .29
@@ -397,14 +400,9 @@ function berries(start, control, end, color) {
   wash(color)
   function berry(x, y) {
     const r = between(4, 8)
-    attachment(x, y, "berry-" + color,
+    return attachment(x, y, "berry-" + color,
       dot(0, 0, 6, wash(color)) + dot(0, 0, 6, pigment(color + "-fold")) +
       dot(-1, -2, 1.92, "#fff7dc", .66), 0, r / 6, r / 6)
-    return (
-      dot(x, y, r, wash(color)) +
-      dot(x, y, r, pigment(color + "-fold")) +
-      dot(x - 1, y - 2, r * 0.32, "#fff7dc", 0.66)
-    )
   }
   return `\n<!-- Vara de bayas desde (${point(...start)}). -->\n` + stem(
     start,
@@ -498,12 +496,11 @@ function plate(file, title, width, height, draw) {
   const body = draw(layer)
   styles.push(`[data-plant="${file}"] { --ratio: ${width} / ${height}; --print: url("../acuarela/${file}.svg"); }`)
 
-  // Keep the original print and the reusable exports. A single foreground
-  // covers the bending stems, so petals never rotate or lift off the edge.
+  // Separate layers remain available for print. The browser animates the
+  // complete SVG in its original paint order, including every flower.
   if (foreground.length) {
     const fixed = foreground.join("")
     const name = file === "ramillete" ? "flores" : "fija"
-    model.front = `${file}-${name}.svg`
     parts.set(name, fixed)
     if (parts.size === 1) {
       parts.set("rama", foreground.reduce((rest, art) => rest.replace(art, ""), body))
@@ -625,8 +622,7 @@ function lace(start, control, end) {
     const angle = between(0, 360)
     const art = repeat(5, (i) => place(0, 0, i * 72, 0.075, 0.098, petal(1, "iris", false))) +
       dot(0, 0, 2.8, "#88563c") + dot(-0.6, -0.8, 1.4, "#ffe6ad")
-    attachment(x, y, "bruma", art, angle, size, size)
-    return blossom("bruma", x, y, place(x, y, angle, size, size, art))
+    return blossom("bruma", x, y, attachment(x, y, "bruma", art, angle, size, size))
   }
   return stem(
     start,
@@ -848,8 +844,7 @@ function bud(start, control, [x, y], angle, color) {
   const art = paint(cup, wash(color)) + paint(cup, pigment(color + "-fold"), .76) +
     paint("M0 0Q9-25-2-44Q1-17-6-6Z", "#fff2d7", .48) +
     paint("M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2", wash("sage"), .96)
-  attachment(x, y, "bud-" + color, art, angle)
-  return stalk + `\n<!-- Capullo en (${point(x, y)}). -->\n` + place(x, y, angle, 1, 1, art)
+  return stalk + `\n<!-- Capullo en (${point(x, y)}). -->\n` + attachment(x, y, "bud-" + color, art, angle)
 }
 
 // The two arcs share a tangent at the turn. Each leaf starts on one of them.
@@ -925,8 +920,8 @@ plate("guirnalda", "Guirnalda de durazno y jazmín", 850, 228, () => {
 
 writeFileSync(new URL("plantas.css", layers), styles.join("\n") + "\n")
 
-// Shared watercolor samples at double resolution. The browser paints this
-// sheet once, then samples it without re-evaluating SVG filters every frame.
+// Keep the reusable sample sheet for illustration work. Live branches use
+// the original curves directly, never a bitmap sampled from this sheet.
 const columns = 4
 const rows = Math.ceil(atlas.size / columns)
 const tiles = [...atlas].map(([kind, { index, artwork }]) => {

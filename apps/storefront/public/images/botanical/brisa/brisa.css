@@ -1,7 +1,6 @@
 @import "plantas.css";
 
-/* Full print first. A single transparent canvas carries all the stems and
-   sits under the original, untransformed SVG blossoms. */
+/* The original SVG remains visible until its interactive copy is ready. */
 :where([data-plant]) {
   display: block;
   position: relative;
@@ -14,18 +13,10 @@
 [data-plant].wind-live { background-image: none; }
 .wind-branches {
   position: absolute;
-  left: -6%;
-  top: -6%;
-  width: 112%;
-  height: 112%;
-}
-.wind-live::after {
-  content: "";
-  position: absolute;
   inset: 0;
-  background: var(--foreground, none) center / contain no-repeat;
+  display: block;
 }
 @media (prefers-reduced-motion: reduce) {
   [data-plant].wind-live { background-image: var(--print); }
-  .wind-live::after, .wind-branches { display: none; }
+  .wind-branches { display: none; }
 }

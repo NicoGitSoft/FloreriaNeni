@@ -763,36 +763,36 @@
 <g filter="url(#wet)">
 
 <!-- Flor: cosmos. Unión con el tallo en (41 182). -->
-<g transform="translate(41 182) rotate(-26) scale(0.83 0.83)"><use href="#cosmos"/></g>
+<g data-bloom="0" transform="translate(41 182) rotate(-26) scale(0.83 0.83)"><use href="#cosmos"/></g>
 
 <!-- Flor: anemona. Unión con el tallo en (172 281). -->
-<g transform="translate(172 281) rotate(18) scale(1.08 1.08)"><use href="#anemona"/></g>
+<g data-bloom="9" transform="translate(172 281) rotate(18) scale(1.08 1.08)"><use href="#anemona"/></g>
 
 <!-- Flor: malva. Unión con el tallo en (272 174). -->
-<g transform="translate(272 174) rotate(4) scale(0.56 0.56)"><use href="#malva"/></g>
+<g data-bloom="18" transform="translate(272 174) rotate(4) scale(0.56 0.56)"><use href="#malva"/></g>
 
 <!-- Flor: peonia. Unión con el tallo en (394 238). -->
-<g transform="translate(394 238) rotate(9) scale(1.03 1.03)"><use href="#peonia"/></g>
+<g data-bloom="27" transform="translate(394 238) rotate(9) scale(1.03 1.03)"><use href="#peonia"/></g>
 
 <!-- Flor: cosmos. Unión con el tallo en (534 256). -->
-<g transform="translate(534 256) rotate(13) scale(0.58 0.58)"><use href="#cosmos"/></g>
+<g data-bloom="36" transform="translate(534 256) rotate(13) scale(0.58 0.58)"><use href="#cosmos"/></g>
 
 <!-- Flor: malva. Unión con el tallo en (652 300). -->
-<g transform="translate(652 300) rotate(-21) scale(0.79 0.79)"><use href="#malva"/></g>
+<g data-bloom="45" transform="translate(652 300) rotate(-21) scale(0.79 0.79)"><use href="#malva"/></g>
 
 <!-- Flor: cosmos. Unión con el tallo en (793 224). -->
-<g transform="translate(793 224) rotate(33) scale(0.93 0.93)"><use href="#cosmos"/></g>
+<g data-bloom="54" transform="translate(793 224) rotate(33) scale(0.93 0.93)"><use href="#cosmos"/></g>
 
 <!-- Flor: peonia. Unión con el tallo en (936 291). -->
-<g transform="translate(936 291) rotate(9) scale(0.84 0.84)"><use href="#peonia"/></g>
+<g data-bloom="63" transform="translate(936 291) rotate(9) scale(0.84 0.84)"><use href="#peonia"/></g>
 
 <!-- Flor: anemona. Unión con el tallo en (1036 168). -->
-<g transform="translate(1036 168) rotate(-15) scale(1.03 1.03)"><use href="#anemona"/></g>
+<g data-bloom="72" transform="translate(1036 168) rotate(-15) scale(1.03 1.03)"><use href="#anemona"/></g>
 
 <!-- Flor: malva. Unión con el tallo en (1142 242). -->
-<g transform="translate(1142 242) rotate(-17) scale(0.6 0.6)"><use href="#malva"/></g>
+<g data-bloom="81" transform="translate(1142 242) rotate(-17) scale(0.6 0.6)"><use href="#malva"/></g>
 
 <!-- Flor: cosmos. Unión con el tallo en (1224 282). -->
-<g transform="translate(1224 282) rotate(20) scale(0.78 0.78)"><use href="#cosmos"/></g>
+<g data-bloom="90" transform="translate(1224 282) rotate(20) scale(0.78 0.78)"><use href="#cosmos"/></g>
 
 </g></svg>

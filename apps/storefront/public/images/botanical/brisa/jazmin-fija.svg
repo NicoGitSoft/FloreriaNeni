@@ -97,12 +97,12 @@
 <g filter="url(#wet)">
 <circle cx="265.04" cy="239.23" r="1.97" fill="#804369" opacity="0.4"/><circle cx="269.11" cy="257.49" r="2.42" fill="#bd792d" opacity="0.71"/><circle cx="237.12" cy="284.61" r="2.49" fill="#bd792d" opacity="0.53"/><circle cx="251.75" cy="229.49" r="1.38" fill="#bd792d" opacity="0.79"/><circle cx="354.72" cy="273.28" r="1.72" fill="#804369" opacity="0.27"/><circle cx="334.96" cy="200.36" r="2.63" fill="#bd792d" opacity="0.42"/><circle cx="311.76" cy="292.57" r="1.64" fill="#bd792d" opacity="0.5"/><circle cx="301.61" cy="242.77" r="3" fill="#bd792d" opacity="0.64"/><circle cx="277.7" cy="292.89" r="2.28" fill="#804369" opacity="0.54"/><circle cx="304.57" cy="150.37" r="3.14" fill="#bd792d" opacity="0.76"/><circle cx="371.27" cy="298.17" r="0.87" fill="#bd792d" opacity="0.42"/><circle cx="243.08" cy="186.39" r="3.24" fill="#bd792d" opacity="0.28"/><circle cx="349.48" cy="298.55" r="0.91" fill="#804369" opacity="0.53"/><circle cx="338.33" cy="202.51" r="0.82" fill="#bd792d" opacity="0.58"/><circle cx="331.81" cy="153.34" r="2.57" fill="#bd792d" opacity="0.47"/><circle cx="284.32" cy="243.85" r="1" fill="#bd792d" opacity="0.68"/>
 <!-- Flor: jazmín. Unión con el tallo en (192 232). -->
-<g transform="translate(192 232) rotate(-15) scale(0.51 0.51)"><use href="#jasmine"/></g>
+<g data-bloom="4" transform="translate(192 232) rotate(-15) scale(0.51 0.51)"><use href="#jasmine"/></g>
 
 <!-- Flor: jazmín. Unión con el tallo en (306 147). -->
-<g transform="translate(306 147) rotate(11) scale(0.64 0.64)"><use href="#jasmine"/></g>
+<g data-bloom="5" transform="translate(306 147) rotate(11) scale(0.64 0.64)"><use href="#jasmine"/></g>
 
 <!-- Flor: jazmín. Unión con el tallo en (175 112). -->
-<g transform="translate(175 112) rotate(35) scale(1.06 1.06)"><use href="#jasmine"/></g>
+<g data-bloom="3" transform="translate(175 112) rotate(35) scale(1.06 1.06)"><use href="#jasmine"/></g>
 
 </g></svg>

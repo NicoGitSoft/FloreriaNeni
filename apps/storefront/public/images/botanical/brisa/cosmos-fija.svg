@@ -393,6 +393,6 @@
 <g filter="url(#wet)">
 <circle cx="99.33" cy="368.13" r="1.11" fill="#804369" opacity="0.38"/><circle cx="181.54" cy="329.81" r="1.91" fill="#bd792d" opacity="0.43"/><circle cx="98.81" cy="361.19" r="2.86" fill="#bd792d" opacity="0.28"/><circle cx="77.36" cy="321.87" r="1.77" fill="#bd792d" opacity="0.47"/><circle cx="182.56" cy="333.74" r="1.36" fill="#804369" opacity="0.32"/><circle cx="85.51" cy="278.37" r="2.32" fill="#bd792d" opacity="0.53"/><circle cx="102.54" cy="281.5" r="2.61" fill="#bd792d" opacity="0.63"/><circle cx="170.64" cy="256.92" r="3.04" fill="#bd792d" opacity="0.64"/><circle cx="131.15" cy="268.16" r="2.17" fill="#804369" opacity="0.4"/><circle cx="189.92" cy="347.28" r="2.86" fill="#bd792d" opacity="0.47"/><circle cx="75.11" cy="332.09" r="1.7" fill="#bd792d" opacity="0.67"/><circle cx="107.9" cy="314.27" r="3.17" fill="#bd792d" opacity="0.46"/><circle cx="124.28" cy="306.47" r="2.38" fill="#804369" opacity="0.75"/><circle cx="156.19" cy="288.1" r="3.17" fill="#bd792d" opacity="0.6"/><circle cx="133.25" cy="308.75" r="0.91" fill="#bd792d" opacity="0.78"/><circle cx="182.1" cy="359.99" r="3.26" fill="#bd792d" opacity="0.29"/>
 <!-- Flor: cosmos. Unión con el tallo en (182 159). -->
-<g transform="translate(182 159) rotate(8) scale(1.55 1.55)"><use href="#cosmos-large"/></g>
+<g data-bloom="0" transform="translate(182 159) rotate(8) scale(1.55 1.55)"><use href="#cosmos-large"/></g>
 
 </g></svg>

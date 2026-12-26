@@ -351,12 +351,12 @@
 <g filter="url(#wet)">
 <circle cx="182.18" cy="181.59" r="2.57" fill="#804369" opacity="0.39"/><circle cx="132.32" cy="41.4" r="1.43" fill="#bd792d" opacity="0.61"/><circle cx="200.15" cy="66.01" r="1.49" fill="#bd792d" opacity="0.67"/><circle cx="231.12" cy="164.36" r="0.99" fill="#bd792d" opacity="0.76"/><circle cx="236.63" cy="107.33" r="1.22" fill="#804369" opacity="0.57"/><circle cx="158.54" cy="192.22" r="2.85" fill="#bd792d" opacity="0.72"/><circle cx="182.1" cy="26.39" r="2.54" fill="#bd792d" opacity="0.47"/><circle cx="246.31" cy="73.74" r="2.17" fill="#bd792d" opacity="0.79"/><circle cx="176.57" cy="97.4" r="2.01" fill="#804369" opacity="0.62"/><circle cx="271.8" cy="143.5" r="1.63" fill="#bd792d" opacity="0.79"/><circle cx="221.73" cy="110.36" r="2.06" fill="#bd792d" opacity="0.3"/><circle cx="281.6" cy="180.92" r="3.11" fill="#bd792d" opacity="0.81"/><circle cx="123" cy="73.79" r="1.08" fill="#804369" opacity="0.42"/><circle cx="289.03" cy="27.73" r="2.77" fill="#bd792d" opacity="0.81"/><circle cx="125.51" cy="109.91" r="2.59" fill="#bd792d" opacity="0.48"/><circle cx="119.52" cy="125.8" r="2.49" fill="#bd792d" opacity="0.31"/><circle cx="680.18" cy="82.36" r="1.74" fill="#804369" opacity="0.62"/><circle cx="566.52" cy="151.8" r="1.41" fill="#bd792d" opacity="0.33"/><circle cx="713.21" cy="83.08" r="1.25" fill="#bd792d" opacity="0.4"/><circle cx="706.38" cy="137.4" r="1.21" fill="#bd792d" opacity="0.33"/><circle cx="599.7" cy="53.12" r="2.25" fill="#804369" opacity="0.36"/><circle cx="591.89" cy="17.11" r="1.85" fill="#bd792d" opacity="0.76"/><circle cx="565.54" cy="116.19" r="0.94" fill="#bd792d" opacity="0.25"/><circle cx="724.09" cy="57.57" r="3.26" fill="#bd792d" opacity="0.65"/><circle cx="662.53" cy="54.08" r="1.88" fill="#804369" opacity="0.74"/><circle cx="646.54" cy="57.36" r="2.75" fill="#bd792d" opacity="0.28"/><circle cx="649.81" cy="20.78" r="0.73" fill="#bd792d" opacity="0.5"/><circle cx="642.1" cy="161.06" r="0.89" fill="#bd792d" opacity="0.43"/><circle cx="591.95" cy="46.52" r="1.69" fill="#804369" opacity="0.29"/><circle cx="574.43" cy="87.02" r="3.15" fill="#bd792d" opacity="0.7"/><circle cx="669.91" cy="23.33" r="1.92" fill="#bd792d" opacity="0.74"/><circle cx="574.3" cy="152.99" r="1.43" fill="#bd792d" opacity="0.47"/>
 <!-- Flor: jazmín. Unión con el tallo en (308 76). -->
-<g transform="translate(308 76) rotate(13) scale(0.53 0.53)"><use href="#jasmine"/></g>
+<g data-bloom="16" transform="translate(308 76) rotate(13) scale(0.53 0.53)"><use href="#jasmine"/></g>
 
 <!-- Flor: jazmín. Unión con el tallo en (545 148). -->
-<g transform="translate(545 148) rotate(-17) scale(0.58 0.58)"><use href="#jasmine"/></g>
+<g data-bloom="17" transform="translate(545 148) rotate(-17) scale(0.58 0.58)"><use href="#jasmine"/></g>
 
 <!-- Flor: peonia. Unión con el tallo en (419 113). -->
-<g transform="translate(419 113) rotate(8) scale(1.12 1.12)"><use href="#peonia"/></g>
+<g data-bloom="18" transform="translate(419 113) rotate(8) scale(1.12 1.12)"><use href="#peonia"/></g>
 
 </g></svg>
