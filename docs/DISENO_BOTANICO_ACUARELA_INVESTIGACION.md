@@ -24,7 +24,7 @@ instalados. Esto genera el SVG y el ICO de 16, 24, 32, 48, 64, 128 y 256 px.
 Actualizar el identificador de caché en las páginas Astro y en el herbario.
 
 El [herbario](../apps/storefront/public/images/botanical/acuarela/coleccion.html)
-reúne 15 láminas. Para cambiar una flor, editar `scripts/neni-watercolors.mjs`
+reúne 18 láminas. Para cambiar una flor, editar `scripts/neni-watercolors.mjs`
 y ejecutar `node scripts/neni-watercolors.mjs`. El generador también actualiza
 las láminas estáticas y sus proporciones en `brisa/plantas.css`, las curvas y
 uniones en `brisa/ramas.json` y las muestras de acuarela en `brisa/pigmentos.svg`.
@@ -36,7 +36,7 @@ La ilustración completa se conserva si el dispositivo no puede animarla. En la
 que cambiaron y la campánula lista para reutilizar.
 
 En pantallas de hasta 760 px las ramas laterales dejan paso a ilustraciones
-entre grupos de cuatro ramos. Al final de la página, la brisa recorre las ramas
+entre grupos de dos ramos. Al final de la página, la brisa recorre las ramas
 de toda la pradera y los cuatro tallos posteriores con las flores completas dentro
 de un marco de recorte fijo. Comprobar la respuesta al ratón y al tacto, el movimiento
 reducido y las ilustraciones al buscar y ordenar. Ejecutar
@@ -117,8 +117,8 @@ La implementación recomendada para el dashboard es esta.
 
 ## Estado actual del proyecto
 
-- Las 15 láminas en `apps/storefront/public/images/botanical/acuarela/` funcionan como SVG autónomos y admiten animación en la tienda y el herbario.
-- `plant-svg.js` dibuja ramas y flores en SVG. `botanical-wind.js` reserva Canvas2D para los pétalos sueltos, hasta dos por escena con puntero grueso y tres con puntero fino.
+- Las 18 láminas en `apps/storefront/public/images/botanical/acuarela/` funcionan como SVG autónomos y admiten animación en la tienda y el herbario.
+- `plant-svg.js` dibuja ramas y flores en SVG. `botanical-wind.js` reserva Canvas2D para los pétalos sueltos, hasta dos con puntero grueso y tres con puntero fino. Las hojas, pétalos y destellos ambientales se animan con la API de animaciones web.
 - El test scripts/neni-v3-smoke.test.mjs exige que atelier-bloom.svg tenga
   exactamente dos hojas. Esa restricción protege el diseño actual del hero,
   por lo que la expansión debería usar nuevas variantes o actualizar el test

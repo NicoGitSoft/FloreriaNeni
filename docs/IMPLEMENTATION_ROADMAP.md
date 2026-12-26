@@ -32,8 +32,8 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 - [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.
 - [x] El catálogo ocupa todo el ancho. En las pruebas a 1366 y 1920 px hubo cuatro columnas, a 2400 px seis y a 3500 px nueve. Las tarjetas mantienen su ancho al filtrar.
-- [x] [Auditoría de las acuarelas](AUDITORIA_ACUARELAS.md). La clemátide tiene dos flores de una especie. Las ramas de las 15 ilustraciones responden al ratón y al tacto. En la pradera se mueven las once flores dentro de un marco fijo.
-- [x] Sello con caligrafía curva, ranúnculo inclinado y favicons SVG e ICO derivados de la misma flor. [Herbario de 15 acuarelas](DISENO_BOTANICO_ACUARELA_INVESTIGACION.md) con enredaderas laterales y separadores entre ramos en móvil.
+- [x] [Auditoría de las acuarelas](AUDITORIA_ACUARELAS.md). La clemátide tiene dos flores de una especie. Las ramas de las 18 ilustraciones responden al desplazamiento, al ratón y al tacto. En la pradera se mueven las once flores dentro de un marco fijo.
+- [x] Sello con caligrafía curva, ranúnculo inclinado y favicons SVG e ICO derivados de la misma flor. [Herbario de 18 acuarelas](DISENO_BOTANICO_ACUARELA_INVESTIGACION.md) con enredaderas laterales y separadores entre ramos en móvil.
 - [x] Contacto por WhatsApp y correo, solicitudes personalizadas, condolencias y dedicatoria en el carrito.
 - [x] Galería del taller con integración opcional de Instagram y enlace directo al perfil.
 - [x] Confirmación de pedido, invitación personal por producto y moderación de reseñas en Medusa, probadas con transporte simulado.
@@ -83,7 +83,7 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 
 - [x] Galería automática por ramo, con navegación por mitades de la foto, flechas del teclado y miniaturas. El color sigue a la foto activa.
 - [x] Movimiento sutil de las fotografías al pasar el cursor.
-- [x] Brisa en todas las ramas de las 15 acuarelas y pétalos al pasar el cursor o el dedo. En la pradera se suma al movimiento ambiental y cada corola acompaña al tallo.
+- [x] Brisa en las 18 acuarelas al entrar por arriba y por abajo. Hojas, pétalos y destellos desde la portada hasta el pie. En la pradera se suma al movimiento ambiental y cada corola acompaña al tallo.
 - [x] Corolas más redondas con centros de manchas translúcidas.
 - [x] Comprobar en WebKit y Chromium el movimiento reducido, el tamaño de la ficha y el carrito.
 - [ ] Validar la fluidez en un iPhone físico con Safari y un Android de gama media.
@@ -93,14 +93,18 @@ Consulta la [guía de atención, reseñas y configuración](ATENCION_Y_RESENAS.m
 1. Pasar el cursor o el dedo sobre el ramillete. Las ramas ceden por turnos al viento y vuelven al reposo. Repetir en el catálogo. Al abrir una ficha debe detenerse la brisa.
 2. Abrir Pink Neni. La segunda foto aparece a los 5,5 segundos. Comparar el marco y los botones. Tocar la mitad izquierda para retroceder o la derecha para avanzar. Elegir una miniatura detiene el carrusel. Volver a tocar la miniatura activa lo reanuda.
 3. Con movimiento reducido, comprobar que la galería empieza en pausa y la portada se ve sin pétalos en movimiento.
-4. Al final del catálogo, abrir «El herbario de Neni» y volver a los ramos. En móvil, comprobar que hay una ilustración cada cuatro ramos.
+4. Al final del catálogo, abrir «El herbario de Neni» y volver a los ramos. En móvil, comprobar que hay una ilustración cada dos ramos.
 5. En el cierre, recorrer el borde en ambos sentidos. Comprobar que el gesto llega a todas las plantas, que las flores se desplazan sin separarse de sus tallos ni levantar el corte inferior y que luego vuelve la brisa suave. En el pie, comprobar que el sello «Florería Neni» vuelve al inicio y «Elegir un ramo» abre la colección.
 
 La prueba de la ficha se hizo en WebKit y Chromium con pantallas emuladas de 320 × 568, 393 × 750, 740 × 360 y 390 × 844. La altura se mantuvo estable al alternar fotos y Medusa respondió HTTP 200 al agregar al carrito de desarrollo. Sin pago.
 
 #### Auditoría del movimiento
 
-En la [auditoría de las 15 láminas](AUDITORIA_ACUARELAS.md) se comprobó la respuesta al ratón en Chromium y a eventos táctiles simulados en WebKit. Se verificaron las cinco capas de follaje en el cierre y la pausa al abrir la ficha. Falta comprobar dispositivos físicos.
+En `c121423` se comprobó el recorrido con desplazamiento vertical sin eventos de puntero en Chromium y WebKit. Las 18 láminas del herbario cambiaron la forma de sus tallos al entrar en pantalla. En el catálogo se probó la entrada desde ambos extremos, el reposo, la pausa del fondo con la ficha abierta y la preferencia de movimiento reducido.
+
+#### Referencia anterior al movimiento por desplazamiento
+
+En la [auditoría de las acuarelas](AUDITORIA_ACUARELAS.md) se comprobó la respuesta al ratón en Chromium y a eventos táctiles simulados en WebKit. Se verificaron las cinco capas de follaje en el cierre y la pausa al abrir la ficha. Falta comprobar dispositivos físicos.
 
 En `9608b27` las 15 láminas se animan con SVG. En la enredadera se comparó el mismo encuadre de 109 píxeles CSS de ancho y zoom de página de 3,9× en Chromium. Se verificó el movimiento de las 40 flores grandes en Chromium y WebKit con ratón o tacto emulado. La prueba incluye volver a la pradera después de cerrar una ficha y activar movimiento reducido.
 
