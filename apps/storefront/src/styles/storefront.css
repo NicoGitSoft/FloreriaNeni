@@ -1067,7 +1067,7 @@ body.neni-v3 .hero__action {
 body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2px); box-shadow: 0 12px 25px rgba(99,50,65,.16); }
 .hero__secondary { color: var(--neni-wine); font-size: .81rem; border-bottom: 1px solid rgba(117,61,74,.35); padding-bottom: .35rem; font-weight: 600; }
 .hero__secondary:hover { border-bottom-color: currentColor; }
-.hero__signature { display: block; margin-top: 3.2rem; color: #977a75; font: italic 1.35rem var(--neni-serif); }
+.hero__signature { display: block; margin-top: 3.2rem; color: #805a58; font: italic 1.35rem var(--neni-serif); }
 .hero__composition { z-index: 2; position: relative; align-self: stretch; display: flex; justify-content: center; align-items: center; min-width: 0; }
 .hero__photo-wrap { position: relative; width: min(100%,470px); aspect-ratio: 3 / 4; padding: 17px; background: rgba(255,252,246,.63); box-shadow: 23px 26px 70px rgba(77,61,55,.14); transform: rotate(2deg); }
 .hero__photo-wrap::before { content: ""; position: absolute; inset: -23px 19px 23px -19px; border: 1px solid rgba(138,100,90,.25); z-index: -1; }
@@ -1079,7 +1079,7 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
   position: absolute; z-index: -1; width: min(55%, 280px); height: auto; bottom: -4.5rem; left: -17%;
   pointer-events: none;
 }
-.hero__bottom-note { position: absolute; left: clamp(1.5rem,7vw,8.5rem); bottom: 2.2rem; color: #a1827a; font-size: .62rem; font-weight: 600; letter-spacing: .17em; }
+.hero__bottom-note { position: absolute; left: clamp(1.5rem,7vw,8.5rem); bottom: 2.2rem; color: #775856; font-size: .62rem; font-weight: 600; letter-spacing: .17em; }
 .hero__bottom-note span { font-size: 1.2rem; vertical-align: middle; margin-left: .7rem; }
 .manifesto-strip { min-height: 104px; display: flex; gap: clamp(1.2rem,4vw,4.5rem); justify-content: center; align-items: center; background: #ece1d7; color: #704955; border-top: 1px solid #e6d6cd; border-bottom: 1px solid #e6d6cd; }
 .manifesto-strip span { font: italic clamp(1.35rem,2.6vw,2.3rem) var(--neni-serif); }
@@ -1260,7 +1260,7 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   .section-heading__inner { display: block; }
   body.neni-v3 .section-heading__inner > p { max-width: 420px; }
   .story-block { grid-template-columns: 1fr; padding: 4rem 1.4rem; }
-  .story-block__visual { max-width: 450px; }
+  .story-block__visual { width: 92%; max-width: 450px; margin: 1.25rem auto 0; }
   .story-block__ornament { right: -.75rem; bottom: -4rem; width: min(23vw, 80px); }
   .footer__inner,.footer__bottom { flex-direction: column; text-align: center; gap: 1.6rem; }
   .footer__bottom { gap: .5rem; }

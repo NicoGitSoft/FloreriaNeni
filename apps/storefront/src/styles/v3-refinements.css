@@ -9,16 +9,21 @@ body.neni-v3 .brand img {
   object-fit: contain;
 }
 body.neni-v3 .site-header { min-height: 94px; }
+/* A continuous wash down the roll, including the gaps around short results.
+   Keep the middle paler for reading. Only the paper repeats, never the page. */
+body.neni-v3 main#contenido {
+  background:
+    linear-gradient(90deg, #fff9f11f, #fffaf477 45%, #fffcf654 68%, #fff9f11f),
+    url("/images/botanical/papel.webp") center top / max(100%, 590px) auto repeat-y,
+    var(--neni-floral-ivory);
+}
 body.neni-v3 .catalog {
   overflow-x: clip;
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse at 13% 16%, rgba(219,157,158,.16), transparent 30%),
-    radial-gradient(ellipse at 90% 45%, rgba(132,151,105,.14), transparent 35%),
-    radial-gradient(ellipse at 25% 80%, rgba(216,183,149,.18), transparent 34%),
-    #f8f2eb;
 }
+body.neni-v3 .manifesto-strip { background: #fff9f0a6; border-color: #b3806336; }
+body.neni-v3 .story-block { background: #fbf5ed57; }
 body.neni-v3 .catalog > .catalog-spray {
   position: absolute; z-index: 0; top: 0; right: 0;
   width: min(24vw, 300px); height: auto; opacity: .77;
@@ -104,7 +109,7 @@ body.neni-v3 .story-block__visual .story-peony {
   .petal-break::after { transform: scaleX(-1); }
   .petal-break [data-plant] { width: min(78%, 110px * var(--ratio)); flex-shrink: 0; }
   .hero-jasmine { width: clamp(86px, 23vw, 132px); }
-  body.neni-v3 .story-block__visual .story-peony { left: -7%; width: 29%; top: -14%; }
+  body.neni-v3 .story-block__visual .story-peony { left: -12%; width: min(24%, 94px); top: max(-16%, -74px); }
 }
 @media (max-width: 560px) {
   .herbarium-bouquet { width: min(95%, 320px); }
@@ -456,7 +461,7 @@ body.neni-v3 .product-card .product-card__media:hover { opacity: 1; }
   transform: translateY(-50%); width: clamp(128px, 15vw, 220px);
 }
 .story-branch, .story-garland, .story-block__ornament { z-index: -1; }
-.story-branch { position: absolute; width: 30%; bottom: -11%; right: -15%; }
+.story-branch { position: absolute; width: 25%; bottom: -10%; right: -18%; }
 .story-garland { position: absolute; width: min(50%, 270px); right: -5%; top: -12%; }
 body.neni-v3 .closing-note > .closing-garden, .footer-garden {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
@@ -487,8 +492,8 @@ body.neni-v3 .footer { position: relative; overflow: clip; }
   .manifesto-strip { padding-block: 3.7rem; }
   .manifesto-strip [data-plant] { width: min(35vw, 146px); top: 1%; }
   .manifesto-strip [data-mirror] { bottom: 1%; top: auto; }
-  .story-branch { right: -5%; width: 24%; }
-  .story-garland { right: 1%; top: -2.5rem; width: min(44%, 166px); }
+  .story-branch { right: -12%; width: 21%; }
+  .story-garland { right: 22%; top: -2rem; width: min(39%, 150px); }
   .closing-garden > span { width: min(26vw, 118px); }
   .footer-garden > span { width: min(16vw, 63px); top: 0; }
 }
@@ -496,10 +501,11 @@ body.neni-v3 .footer { position: relative; overflow: clip; }
   .hero-poppies { bottom: -.9rem; width: min(20vw, 83px); right: -3%; }
   body.neni-v3 .manifesto-strip { gap: 2.5vw; }
   body.neni-v3 .manifesto-strip span { font-size: min(5vw, 1.3rem); }
-  .watercolor-divider [data-plant] { width: 38vw; }
+  .watercolor-divider [data-plant] { width: min(38vw, 168px); }
   .hero__signature { max-width: 78%; }
+  .hero__eyebrow { max-width: 94%; }
 }
 @media (max-width: 355px) {
-  .hero-poppies { bottom: -1.45rem; width: 18vw; }
+  .hero-poppies { bottom: -2.4rem; width: 18vw; }
   .footer-garden > span { width: 14vw; }
 }
