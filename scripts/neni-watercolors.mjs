@@ -886,9 +886,13 @@ function climber(file, title, palette, jasmineVine) {
 climber("enredadera", "Enredadera de jazmines", silver, true)
 climber("clematide", "Clemátide violeta", ["teal", "sage", "indigo", "plum"], false)
 
-plate("guirnalda", "Guirnalda de durazno y jazmín", 850, 228, () =>
-  spray([399, 117], [250, 28], [60, 147], 12, 82, silver, true) +
-  frond([453, 119], [635, 206], [799, 85], 12, 89, silver) +
+plate("guirnalda", "Guirnalda de durazno y jazmín", 850, 228, () => {
+  // Point symmetry about (425, 114). Reuse every taper, pigment and inclination.
+  const firstLeaf = seed
+  const left = spray([399, 117], [250, 28], [60, 147], 12, 82, silver, true)
+  seed = firstLeaf
+  const right = frond([451, 111], [600, 200], [790, 81], 12, 82, silver, true)
+  return left + right +
   berries([427, 109], [227, 244], [125, 167], "honey") +
   berries([415, 128], [604, 5], [689, 54], "plum") +
   flecks(202, 110, 91) + flecks(639, 105, 94) +
@@ -896,7 +900,7 @@ plate("guirnalda", "Guirnalda de durazno y jazmín", 850, 228, () =>
   stem([418, 133], [476, 126], [545, 148], 2.6) +
   stem([418, 133], [421, 126], [419, 113], 3) +
   jasmine(308, 76, 13, 53) + jasmine(545, 148, -17, 58) +
-  flower(419, 113, 112, 8, "peonia", false),
-)
+  flower(419, 113, 112, 8, "peonia", false)
+})
 
 writeFileSync(new URL("plantas.css", layers), styles.join("\n") + "\n")
