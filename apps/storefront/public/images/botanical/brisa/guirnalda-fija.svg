@@ -412,6 +412,8 @@
 <g transform="translate(137.99 106.19) rotate(-164.42) scale(-0.31 0.51)"><use href="#leaf-teal"/></g>
 <g transform="translate(114.24 116.86) rotate(-78.85) scale(0.27 0.45)"><use href="#leaf-sage"/></g>
 <g transform="translate(60 147) rotate(-122.06) scale(0.24 0.43)"><use href="#leaf-sage"/></g>
+
+<!-- Vara de bayas desde (427 109). -->
 <path d="M427 109Q227 244 125 167" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
 <path d="M336.64 161.59Q329.94 189.7 319.89 200.1" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="319.89" cy="200.1" r="5.22" fill="url(#honey)" opacity="1"/><circle cx="319.89" cy="200.1" r="5.22" fill="url(#honey-fold)" opacity="1"/><circle cx="318.89" cy="198.1" r="1.67" fill="#fff7dc" opacity="0.66"/><path d="M297.35 178.13Q283.48 166.8 262.67 162.6" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
@@ -419,7 +421,9 @@
 <circle cx="240.63" cy="216.55" r="6.64" fill="url(#honey)" opacity="1"/><circle cx="240.63" cy="216.55" r="6.64" fill="url(#honey-fold)" opacity="1"/><circle cx="239.63" cy="214.55" r="2.12" fill="#fff7dc" opacity="0.66"/><path d="M226.54 194.4Q217.29 180.44 203.42 175.28" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="203.42" cy="175.28" r="7.19" fill="url(#honey)" opacity="1"/><circle cx="203.42" cy="175.28" r="7.19" fill="url(#honey-fold)" opacity="1"/><circle cx="202.42" cy="173.28" r="2.3" fill="#fff7dc" opacity="0.66"/><path d="M195.02 194.12Q186.52 205.05 173.77 209.1" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="173.77" cy="209.1" r="4.44" fill="url(#honey)" opacity="1"/><circle cx="173.77" cy="209.1" r="4.44" fill="url(#honey-fold)" opacity="1"/><circle cx="172.77" cy="207.1" r="1.42" fill="#fff7dc" opacity="0.66"/><path d="M166.09 188.23Q161.89 174.13 155.58 168.91" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="155.58" cy="168.91" r="7.6" fill="url(#honey)" opacity="1"/><circle cx="155.58" cy="168.91" r="7.6" fill="url(#honey-fold)" opacity="1"/><circle cx="154.58" cy="166.91" r="2.43" fill="#fff7dc" opacity="0.66"/><circle cx="125" cy="167" r="6.76" fill="url(#honey)" opacity="1"/><circle cx="125" cy="167" r="6.76" fill="url(#honey-fold)" opacity="1"/><circle cx="124" cy="165" r="2.16" fill="#fff7dc" opacity="0.66"/><path d="M415 128Q604 5 689 54" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
+<circle cx="155.58" cy="168.91" r="7.6" fill="url(#honey)" opacity="1"/><circle cx="155.58" cy="168.91" r="7.6" fill="url(#honey-fold)" opacity="1"/><circle cx="154.58" cy="166.91" r="2.43" fill="#fff7dc" opacity="0.66"/><circle cx="125" cy="167" r="6.76" fill="url(#honey)" opacity="1"/><circle cx="125" cy="167" r="6.76" fill="url(#honey-fold)" opacity="1"/><circle cx="124" cy="165" r="2.16" fill="#fff7dc" opacity="0.66"/>
+<!-- Vara de bayas desde (415 128). -->
+<path d="M415 128Q604 5 689 54" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
 <path d="M499.73 78.87Q506.16 50.54 515.82 40.07" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="515.82" cy="40.07" r="5.94" fill="url(#plum)" opacity="1"/><circle cx="515.82" cy="40.07" r="5.94" fill="url(#plum-fold)" opacity="1"/><circle cx="514.82" cy="38.07" r="1.9" fill="#fff7dc" opacity="0.66"/><path d="M536.08 62.35Q550.19 72.67 571.36 76.48" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="571.36" cy="76.48" r="4.8" fill="url(#plum)" opacity="1"/><circle cx="571.36" cy="76.48" r="4.8" fill="url(#plum-fold)" opacity="1"/><circle cx="570.36" cy="74.48" r="1.54" fill="#fff7dc" opacity="0.66"/><path d="M569.69 50.37Q576.94 29.38 587.83 21.62" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>

@@ -100,6 +100,8 @@
 <g transform="translate(174.85 178.99) rotate(81.73) scale(0.26 0.43)"><use href="#leaf-honey"/></g>
 <g transform="translate(186.28 154.41) rotate(-17.73) scale(-0.28 0.47)"><use href="#leaf-honey"/></g>
 <g transform="translate(211 116) rotate(37.83) scale(0.21 0.37)"><use href="#leaf-honey"/></g>
+
+<!-- Vara de bayas desde (75 289). -->
 <path d="M75 289Q155 158 133 114" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
 <path d="M107.52 231.13Q103.39 201.41 97.19 190.42" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="97.19" cy="190.42" r="4.8" fill="url(#plum)" opacity="1"/><circle cx="97.19" cy="190.42" r="4.8" fill="url(#plum-fold)" opacity="1"/><circle cx="96.19" cy="188.42" r="1.54" fill="#fff7dc" opacity="0.66"/><path d="M118.95 206.95Q133 196.39 154.08 192.49" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>

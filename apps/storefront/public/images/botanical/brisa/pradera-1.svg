@@ -599,6 +599,8 @@
 <g transform="translate(142.14 188.42) rotate(68.39) scale(0.64 0.54)"><use href="#leaf-plum"/></g>
 <g transform="translate(149.3 166.61) rotate(-25.8) scale(-0.62 0.52)"><use href="#leaf-indigo"/></g>
 <g transform="translate(158.68 128.52) rotate(11.08) scale(0.41 0.4)"><use href="#leaf-indigo"/></g>
+
+<!-- Vara de bayas desde (69 319). -->
 <path d="M69 319Q-45 209 -17 121" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
 <path d="M22.46 267.47Q6.01 261.28 -18.68 258.99" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="-18.68" cy="258.99" r="6.05" fill="url(#plum)" opacity="1"/><circle cx="-18.68" cy="258.99" r="6.05" fill="url(#plum-fold)" opacity="1"/><circle cx="-19.68" cy="256.99" r="1.93" fill="#fff7dc" opacity="0.66"/><path d="M5.96 243.67Q9.14 216.55 13.93 206.52" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
@@ -619,6 +621,8 @@
 <g transform="translate(244.7 261.92) rotate(43.94) scale(0.57 0.48)"><use href="#leaf-sage"/></g>
 <g transform="translate(242.04 239.88) rotate(-46.73) scale(-0.5 0.42)"><use href="#leaf-sage"/></g>
 <g transform="translate(231.16 193.73) rotate(-16.13) scale(0.41 0.4)"><use href="#leaf-sage"/></g>
+
+<!-- Vara de bayas desde (200 319). -->
 <path d="M200 319Q86 308 114 220" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
 <path d="M153.46 309.28Q137.75 320.15 114.18 324.17" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="114.18" cy="324.17" r="6.83" fill="url(#honey)" opacity="1"/><circle cx="114.18" cy="324.17" r="6.83" fill="url(#honey-fold)" opacity="1"/><circle cx="113.18" cy="322.17" r="2.19" fill="#fff7dc" opacity="0.66"/><path d="M136.96 301.49Q133.04 274.68 127.17 264.77" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
@@ -639,6 +643,8 @@
 <g transform="translate(357.94 175.09) rotate(37.62) scale(0.53 0.45)"><use href="#leaf-sage"/></g>
 <g transform="translate(359.84 150.74) rotate(-41.94) scale(-0.5 0.42)"><use href="#leaf-sage"/></g>
 <g transform="translate(358.39 108.04) rotate(-5.87) scale(0.41 0.4)"><use href="#leaf-sage"/></g>
+
+<!-- Vara de bayas desde (300 319). -->
 <path d="M300 319Q186 201 214 113" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
 <path d="M253.46 264.09Q237.1 257.09 212.57 254.5" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
 <circle cx="212.57" cy="254.5" r="4.38" fill="url(#honey)" opacity="1"/><circle cx="212.57" cy="254.5" r="4.38" fill="url(#honey-fold)" opacity="1"/><circle cx="211.57" cy="252.5" r="1.4" fill="#fff7dc" opacity="0.66"/><path d="M236.96 239Q240.47 212.01 245.74 202.03" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>

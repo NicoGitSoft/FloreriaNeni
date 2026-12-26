@@ -51,15 +51,6 @@
 <path d="M0-11Q0-32-16-47M0-33Q9-39 16-57M-4-59L-15-69" fill="none" stroke="#e9e7cc" stroke-width="1.15" opacity="0.68"/>
 </g>
 
-<radialGradient id="plum" cx=".48" cy=".98" r=".993">
-<stop stop-color="#321736"/><stop offset=".23" stop-color="#784164" stop-opacity=".87"/>
-<stop offset=".63" stop-color="#ae709e" stop-opacity=".47"/><stop offset=".95" stop-color="#f0ccdb" stop-opacity=".22"/>
-<stop offset="1" stop-color="#ae709e" stop-opacity=".52"/></radialGradient>
-<linearGradient id="plum-fold" x1="0" y1=".68" x2=".96" y2=".3">
-<stop stop-color="#784164" stop-opacity=".57"/><stop offset=".33" stop-color="#ae709e" stop-opacity=".1"/>
-<stop offset=".6" stop-color="#f0ccdb" stop-opacity=".76"/><stop offset="1" stop-color="#784164" stop-opacity=".55"/></linearGradient>
-<radialGradient id="plum-pool"><stop stop-color="#784164" stop-opacity=".65"/>
-<stop offset=".83" stop-color="#ae709e" stop-opacity=".24"/><stop offset="1" stop-color="#ae709e" stop-opacity="0"/></radialGradient>
 <radialGradient id="iris" cx=".48" cy=".98" r=".993">
 <stop stop-color="#301045"/><stop offset=".23" stop-color="#71379e" stop-opacity=".87"/>
 <stop offset=".63" stop-color="#c5a7e0" stop-opacity=".47"/><stop offset=".95" stop-color="#f5def1" stop-opacity=".22"/>
@@ -129,14 +120,15 @@
 <g transform="translate(269 377) rotate(65.51) scale(0.26 0.46)"><use href="#leaf-sage"/></g>
 <g transform="translate(66.44 405.28) rotate(-21) scale(-0.71 1.38)"><use href="#leaf-teal"/></g>
 <g transform="translate(55.94 272.7) rotate(-18) scale(-0.56 1.1)"><use href="#leaf-sage"/></g>
-<path d="M86.63 542.89Q167 529 252 504" fill="none" stroke="url(#stemWash)" stroke-width="1.4" opacity="1"/>
-<path d="M125.48 535.59Q135.71 511.26 151.05 502.27" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="151.05" cy="502.27" r="6.43" fill="url(#plum)" opacity="1"/><circle cx="151.05" cy="502.27" r="6.43" fill="url(#plum-fold)" opacity="1"/><circle cx="150.05" cy="500.27" r="2.06" fill="#fff7dc" opacity="0.66"/><path d="M144.28 531.63Q157.21 546.22 176.6 551.61" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="176.6" cy="551.61" r="6.31" fill="url(#plum)" opacity="1"/><circle cx="176.6" cy="551.61" r="6.31" fill="url(#plum-fold)" opacity="1"/><circle cx="175.6" cy="549.61" r="2.02" fill="#fff7dc" opacity="0.66"/><path d="M163.2 527.38Q171.19 507.29 183.17 499.86" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="183.17" cy="499.86" r="7.13" fill="url(#plum)" opacity="1"/><circle cx="183.17" cy="499.86" r="7.13" fill="url(#plum-fold)" opacity="1"/><circle cx="182.17" cy="497.86" r="2.28" fill="#fff7dc" opacity="0.66"/><path d="M182.25 522.84Q192.62 533.86 208.17 537.93" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="208.17" cy="537.93" r="5.57" fill="url(#plum)" opacity="1"/><circle cx="208.17" cy="537.93" r="5.57" fill="url(#plum-fold)" opacity="1"/><circle cx="207.17" cy="535.93" r="1.78" fill="#fff7dc" opacity="0.66"/><path d="M201.42 518Q207.3 502.35 216.13 496.57" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="216.13" cy="496.57" r="6.05" fill="url(#plum)" opacity="1"/><circle cx="216.13" cy="496.57" r="6.05" fill="url(#plum-fold)" opacity="1"/><circle cx="215.13" cy="494.57" r="1.93" fill="#fff7dc" opacity="0.66"/><path d="M220.71 512.87Q228.42 520.59 240 523.45" fill="none" stroke="url(#stemWash)" stroke-width="1.19" opacity="1"/>
-<circle cx="240" cy="523.45" r="6.37" fill="url(#plum)" opacity="1"/><circle cx="240" cy="523.45" r="6.37" fill="url(#plum-fold)" opacity="1"/><circle cx="239" cy="521.45" r="2.04" fill="#fff7dc" opacity="0.66"/><circle cx="252" cy="504" r="6.54" fill="url(#plum)" opacity="1"/><circle cx="252" cy="504" r="6.54" fill="url(#plum-fold)" opacity="1"/><circle cx="251" cy="502" r="2.09" fill="#fff7dc" opacity="0.66"/><circle cx="257.74" cy="289.57" r="2.45" fill="#804369" opacity="0.38"/><circle cx="185.6" cy="353.24" r="1.11" fill="#bd792d" opacity="0.38"/><circle cx="257.37" cy="319.79" r="1.91" fill="#bd792d" opacity="0.43"/><circle cx="185.15" cy="347.18" r="2.86" fill="#bd792d" opacity="0.28"/><circle cx="166.42" cy="312.86" r="1.77" fill="#804369" opacity="0.47"/><circle cx="258.27" cy="323.22" r="1.36" fill="#bd792d" opacity="0.32"/><circle cx="173.54" cy="274.88" r="2.32" fill="#bd792d" opacity="0.53"/><circle cx="188.41" cy="277.61" r="2.61" fill="#bd792d" opacity="0.63"/><circle cx="247.86" cy="256.15" r="3.04" fill="#804369" opacity="0.64"/><circle cx="213.39" cy="265.96" r="2.17" fill="#bd792d" opacity="0.4"/><circle cx="264.69" cy="335.03" r="2.86" fill="#bd792d" opacity="0.47"/><circle cx="164.46" cy="321.78" r="1.7" fill="#bd792d" opacity="0.67"/><circle cx="193.08" cy="306.22" r="3.17" fill="#804369" opacity="0.46"/><circle cx="207.38" cy="299.41" r="2.38" fill="#bd792d" opacity="0.75"/><circle cx="235.25" cy="283.37" r="3.17" fill="#bd792d" opacity="0.6"/><circle cx="215.22" cy="301.4" r="0.91" fill="#bd792d" opacity="0.78"/>
+<path d="M86.63 542.89Q190 517 217 468" fill="none" stroke="url(#stemWash)" stroke-width="2.16" opacity="1"/>
+
+<!-- Capullo en (217 468). -->
+<g transform="translate(217 468) rotate(33) scale(1 1)"><path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#iris)" opacity="1"/>
+<path d="M0 1C-14-5-18-20-5-39L0-49Q24-16 0 1Z" fill="url(#iris-fold)" opacity="0.76"/>
+<path d="M0 0Q9-25-2-44Q1-17-6-6Z" fill="#fff2d7" opacity="0.48"/>
+<path d="M0 2Q-13-6-14-23Q-6-13 0-8L12-20Q8-4 0 2" fill="url(#sage)" opacity="0.96"/>
+</g>
+<circle cx="226.76" cy="307.56" r="2.74" fill="#804369" opacity="0.47"/><circle cx="216.25" cy="309.23" r="2.35" fill="#bd792d" opacity="0.76"/><circle cx="205.57" cy="318" r="1.3" fill="#bd792d" opacity="0.38"/><circle cx="269.24" cy="261.25" r="1.27" fill="#bd792d" opacity="0.75"/><circle cx="235.79" cy="295.3" r="1.51" fill="#804369" opacity="0.38"/><circle cx="263.18" cy="335.23" r="0.83" fill="#bd792d" opacity="0.28"/><circle cx="228.86" cy="289.41" r="1.72" fill="#bd792d" opacity="0.76"/><circle cx="239.22" cy="271.8" r="1" fill="#bd792d" opacity="0.32"/><circle cx="190.88" cy="312.57" r="1.97" fill="#804369" opacity="0.4"/><circle cx="193.61" cy="324.82" r="2.42" fill="#bd792d" opacity="0.71"/><circle cx="172.15" cy="343.01" r="2.49" fill="#bd792d" opacity="0.53"/><circle cx="181.96" cy="306.03" r="1.38" fill="#bd792d" opacity="0.79"/><circle cx="251.03" cy="335.41" r="1.72" fill="#804369" opacity="0.27"/><circle cx="237.78" cy="286.5" r="2.63" fill="#bd792d" opacity="0.42"/><circle cx="222.22" cy="348.35" r="1.64" fill="#bd792d" opacity="0.5"/><circle cx="215.41" cy="314.94" r="3" fill="#bd792d" opacity="0.64"/>
 <!-- Flor: campánula. Unión con el tallo en (170 80). -->
 <g transform="translate(170 80) rotate(-6) scale(1.05 1.05)"><use href="#bell-iris"/></g>
 

@@ -365,7 +365,7 @@ function berries(start, control, end, color) {
       dot(x - 1, y - 2, r * 0.32, "#fff7dc", 0.66)
     )
   }
-  return stem(
+  return `\n<!-- Vara de bayas desde (${point(...start)}). -->\n` + stem(
     start,
     control,
     end,
@@ -529,7 +529,7 @@ plate(
       (at) =>
         frond(at(0.17), [143, 345], [68, 340], 5, 60, amber, true) +
         spray(at(0.31), [280, 343], [360, 311], 4, 68, amber, true) +
-        berries(at(0.11), [274, 405], [314, 377], "honey"),
+        berries([222, 521], [274, 405], [314, 377], "honey"),
     ) +
     flecks(337, 265, 67) +
     flecks(84, 284, 56) +
@@ -568,7 +568,7 @@ plate(
       3,
       (at) =>
         frond(at(0.21), [220, 303], [309, 253], 8, 70, silver, true) +
-        berries(at(0.1), [148, 310], [75, 277], "plum"),
+        berries([230, 465], [148, 310], [75, 277], "plum"),
     ) +
     flecks(133, 306, 63) +
     flower(182, 159, 155, 8, "cosmos"),
@@ -588,7 +588,7 @@ plate(
       (at) =>
         spray(at(0.12), [82, 427], [71, 322], 5, 74, silver, true) +
         stem(at(0.25), [270, 310], [335, 308], 2.6) +
-        berries(at(0.45), [130, 190], [99, 120], "honey") +
+        bud(at(0.45), [130, 190], [99, 148], -26, "plum") +
         stem(at(0.31), [186, 330], [117, 272], 2.6) +
         frond(at(0.09), [337, 462], [363, 376], 6, 72, silver),
     ) +
@@ -656,7 +656,7 @@ plate(
       (at) =>
         frond(at(0.09), [24, 317], [72, 222], 8, 78, silver, true) +
         spray(at(0.14), [278, 366], [296, 265], 7, 77, silver) +
-        berries(at(0.39), [80, 217], [55, 90], "plum") +
+        berries([194, 509], [42, 240], [55, 90], "plum") +
         lace(at(0.33), [224, 231], [277, 132]) +
         lace(at(1), [156, 124], [189, 44]),
     ) + flecks(232, 182, 77),
@@ -680,7 +680,7 @@ plate(
         frond(at(0.08), [179, 418], [269, 377], 6, 88, silver, true) +
         leaf(...at(0.2).slice(0, 2), -21, 138, -34, "teal") +
         leaf(...at(0.37).slice(0, 2), -18, 110, -27, "sage") +
-        berries(at(0.055), [167, 529], [252, 504], "plum"),
+        bud(at(0.055), [190, 517], [217, 468], 33, "iris"),
     ) +
     flecks(215, 299, 55) +
     bell(170, 80, -6, 1.05, "iris") +
@@ -816,8 +816,8 @@ plate("jazmin", "Jazmín de la mañana", 480, 380, () => stem([42, 24], [172, 61
     stem(at(.43), [185, 67], [175, 112], 3.1) +
     stem(at(.38), [106, 167], [192, 232], 3.2) +
     stem(at(.53), [232, 56], [306, 147], 2.5) +
-    berries(at(.34), [252, 174], [218, 291], "honey") +
-    berries(at(.82), [367, 100], [362, 208], "plum") +
+    bud(at(.34), [252, 174], [218, 266], 182, "porcelain") +
+    bud(at(.82), [366, 100], [375, 203], 158, "porcelain") +
     spray(at(.19), [125, 64], [82, 142], 4, 55, inkberry, true) +
     leaf(...at(1), 106, 46, "sage"),
   ) +
