@@ -8,8 +8,7 @@ const limited = device.connection?.saveData || device.deviceMemory <= 2 || devic
 
 function mount() {
   const visible = new Set()
-  const field = document.querySelector("[data-floral-scene]")
-  const wind = field && createWind(field, mobile.matches)
+  const fields = new Map()
   const header = document.querySelector(".site-header")
   let lastY = window.scrollY
   let lastDrift = lastY
@@ -58,11 +57,13 @@ function mount() {
       plants.forEach((_, el) => stop(el))
     } else {
       for (const el of visible) {
-        if (!plants.has(el)) start(el, entering?.has(el) ? [scrollDirection, .96] : undefined)
+        if (!fields.has(el) && !plants.has(el)) start(el, entering?.has(el) ? [scrollDirection, .96] : undefined)
       }
     }
-    if (motion.matches) wind?.dispose()
-    else wind?.setActive(!blocked)
+    for (const [field, wind] of fields) {
+      if (motion.matches || !visible.has(field)) wind.dispose()
+      else wind.setActive(!blocked, scrollDirection)
+    }
   }
 
   // Observe the exposed page below the sticky header in either direction.
@@ -80,13 +81,52 @@ function mount() {
     }
     sync(entering)
   }, { rootMargin: `-${header?.offsetHeight ?? 0}px 0px 0px` })
+
+  // Each section owns its backdrop. On long catalogs only the visible bands
+  // allocate petals. Resizing/filtering changes the count, not the scroll offset.
+  const bands = new Map()
+  function layout(scene) {
+    const list = bands.get(scene)
+    const count = Math.max(1, Math.round(scene.clientHeight / 820))
+    if (count === list.length) return
+    while (list.length > count) {
+      const field = list.pop()
+      observer.unobserve(field)
+      visible.delete(field)
+      fields.get(field).dispose()
+      fields.delete(field)
+      field.remove()
+    }
+    while (list.length < count) {
+      const field = document.createElement("div")
+      field.className = "wind-field"
+      field.setAttribute("aria-hidden", "true")
+      list.push(field)
+      scene.append(field)
+      fields.set(field, createWind(field, mobile.matches))
+      observer.observe(field)
+    }
+    list.forEach((field, i) => {
+      field.style.top = 100 * i / count + "%"
+      field.style.height = 100 / count + "%"
+    })
+  }
+  const resize = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const entry of entries) layout(entry.target)
+  })
+  document.querySelectorAll("[data-floral-scene]").forEach(scene => {
+    bands.set(scene, [])
+    if (resize) resize.observe(scene)
+    else layout(scene)
+  })
+
   window.addEventListener("scroll", () => {
     const y = window.scrollY
     if (y === lastY) return
     scrollDirection = y > lastY ? 1 : -1
     lastY = y
     if (!blocked && Math.abs(y - lastDrift) >= window.innerHeight * .3) {
-      wind?.drift(scrollDirection)
+      for (const field of visible) fields.get(field)?.drift(scrollDirection)
       lastDrift = y
     }
   }, { passive: true })
@@ -122,7 +162,7 @@ function mount() {
       dt < 220 ? previous.direction : x > window.innerWidth / 2 ? -1 : 1
     previous = { x, time, direction }
     const strength = .88 + Math.min(.4, Math.abs(dx) / Math.max(dt, 8) * .32)
-    wind?.stir(x, y, direction)
+    for (const field of visible) fields.get(field)?.stir(x, y, direction)
     let bedRect
     for (const [el, state] of plants) {
       const r = state.bed ? bedRect ??= state.bed.getBoundingClientRect() : el.getBoundingClientRect()

@@ -255,9 +255,9 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     translate() {}, clip() {}, fill() {}, stroke() {}, fillRect() {},
     createLinearGradient: stops, createRadialGradient: stops,
   }
-  function animate(frames) {
+  function animate(frames, timing) {
     const anim = {
-      frames, playState: "running",
+      frames, timing, node: this, playState: "running",
       play() { this.playState = "running" }, pause() { this.playState = "paused" },
       cancel() { this.playState = "idle" },
     }
@@ -269,6 +269,7 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     getBoundingClientRect: () => ({ left: 50, right: 120, top: 30, bottom: 100 }),
   }
   const field = {
+    style: {}, setAttribute() {},
     getBoundingClientRect: () => ({ left: 0, right: 1000, top: 0, bottom: 720 }),
     append(node) {
       if (node.className) calls.motes++
@@ -280,11 +281,13 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
   const document = {
     hidden: false,
     querySelector(selector) {
-      if (selector === "[data-floral-scene]" && !meadow) return field
       return selector === "dialog[open]" && calls.dialog ? {} : null
     },
-    querySelectorAll(selector) { return selector === "[data-plant]" ? [plant] : [] },
-    createElement() { return { style: {}, getContext() { return ctx }, animate } },
+    querySelectorAll(selector) {
+      if (selector === "[data-floral-scene]" && !meadow) return [{ clientHeight: 720, append() {} }]
+      return selector === "[data-plant]" ? [plant] : []
+    },
+    createElement(tag) { return tag === "div" ? field : { style: {}, getContext() { return ctx }, animate } },
     addEventListener(name, cb) { calls[name] = cb },
   }
   const window = {
@@ -317,7 +320,7 @@ function bootWind({ reduced = false, touch = false, meadow = false, cores = 8, s
     calls.raf = undefined
     fn(100)
   }
-  return { calls, document, motion, window, plant }
+  return { calls, document, motion, window, plant, field }
 }
 
 const gesture = { clientX: 80, clientY: 60, timeStamp: 40 }
@@ -325,7 +328,7 @@ const gesture = { clientX: 80, clientY: 60, timeStamp: 40 }
 test("a gesture reuses at most two touch petals or three mouse petals", () => {
   for (const touch of [true, false]) {
     const { calls, document } = bootWind({ touch })
-    const ambient = touch ? 14 : 25
+    const ambient = touch ? 11 : 19
     assert.equal(calls.motes, ambient)
     const count = touch ? 2 : 3
     assert.equal(calls.pixels, 0)
@@ -350,6 +353,30 @@ test("a gesture reuses at most two touch petals or three mouse petals", () => {
   }
 })
 
+test("local pollen grows independently behind the page and releases offscreen", () => {
+  const { calls, field } = bootWind()
+  const points = calls.animations.filter(a => a.node.className.includes("gleam"))
+  assert.equal(points.length, 10)
+  assert.equal(new Set(points.map(a => a.frames[1].offset)).size, points.length)
+  for (const { node, frames } of calls.animations) {
+    assert.match(node.style.top, /%$/)
+    assert.match(node.style.left, /%$/)
+    for (const { transform } of frames) assert.doesNotMatch(transform, /vh|vw/)
+    if (node.className.includes("gleam")) assert.ok(parseFloat(node.style.width) <= 3)
+  }
+  const css = source("apps/storefront/src/styles/v3-refinements.css")
+  const layer = css.match(/\.wind-field \{([^}]+)\}/)[1]
+  assert.match(layer, /position: absolute/)
+  assert.match(layer, /z-index: -/)
+  assert.match(layer, /pointer-events: none/)
+  assert.doesNotMatch(css, /neni-glimmer|\.gleam::/)
+  calls.intersection([{ target: field, isIntersecting: false }])
+  assert.equal(calls.motes, 0)
+  assert.ok(calls.animations.every(a => a.playState === "idle"))
+  calls.intersection([{ target: field, isIntersecting: true }])
+  assert.equal(calls.motes, 19)
+})
+
 test("entering from either edge stirs once and scrolling reuses the same ornaments", async () => {
   const { calls, window, plant } = bootWind()
   const enter = async () => {
@@ -364,13 +391,13 @@ test("entering from either edge stirs once and scrolling reuses the same ornamen
   await enter()
   assert.equal(calls.raf, undefined)
   assert.deepEqual(calls.gusts, [1])
-  assert.equal(calls.animations.length, 25)
+  assert.equal(calls.animations.length, 19)
   calls.intersection([{ target: plant, isIntersecting: false }])
   calls.animations[3].playState = "finished"
   scroll(700)
   await enter()
-  assert.equal(calls.motes, 25)
-  assert.equal(calls.animations.length, 26)
+  assert.equal(calls.motes, 19)
+  assert.equal(calls.animations.length, 20)
   calls.intersection([{ target: plant, isIntersecting: false }])
   scroll(10)
   await enter()

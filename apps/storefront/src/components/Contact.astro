@@ -12,7 +12,7 @@ const topics = [
   ["Consultar por un pedido", "Me gustaría consultar por mi pedido."],
 ]
 ---
-<section class="workshop" id="contacto" aria-labelledby="contact-title">
+<section class="workshop" data-floral-scene id="contacto" aria-labelledby="contact-title">
   <div class="inquiries">
     <span class="contact-blossom" data-plant="ramillete" aria-hidden="true"></span>
     <div>
@@ -109,7 +109,8 @@ const topics = [
 </script>
 
 <style>
-  .inquiries, .journal { position: relative; }
+  .inquiries, .journal { position: relative; isolation: isolate; }
+  .contact-blossom, .journal [data-plant] { z-index: -1; }
   .contact-blossom {
     position: absolute; right: -5.6vw; top: clamp(-95px,-6.6vw,-45px);
     width: clamp(122px, 15vw, 232px); transform: rotate(180deg);

@@ -997,15 +997,6 @@ body.neni-v3 {
     radial-gradient(ellipse 55% 22% at 2% 46%,rgba(182,193,165,.14), transparent 78%),
     radial-gradient(ellipse 37% 20% at 94% 80%,rgba(213,168,144,.13), transparent 78%);
 }
-body.neni-v3::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: .055;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.76' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.45'/%3E%3C/svg%3E");
-}
 body.neni-v3 :where(h1,h2,h3,p){ text-wrap: pretty; }
 body.neni-v3 :where(a,button):focus-visible { outline: 3px solid #a36a78; outline-offset: 4px; }
 body.neni-v3 button { font-family: inherit; }
@@ -1055,12 +1046,6 @@ body.neni-v3 .hero {
   padding: 4.3rem max(7vw, calc(50% - 688px)) 5.7rem;
   gap: clamp(2rem,5vw,6rem); overflow: clip;
 }
-.hero__wash { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero__wash {
-  z-index: 0;
-  background: radial-gradient(ellipse 45% 65% at 25% 25%, rgba(220,187,181,.31), transparent 75%),
-              radial-gradient(ellipse 48% 55% at 70% 90%, rgba(199,196,166,.21),transparent 84%);
-}
 .hero__copy { z-index: 2; position: relative; padding-bottom: 2rem; }
 body.neni-v3 .hero__eyebrow { display: flex; gap: .85rem; align-items: center; font-weight: 600; letter-spacing: .18em; font-size: .67rem; line-height: 1.9; }
 .eyebrow-rule { width: 34px; height: 1px; background: var(--neni-wine); flex: 0 0 auto; }
@@ -1091,7 +1076,7 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
 .hero__composition:has(.hero__photo--brand) .hero__photo-note { display: none; }
 .hero__photo-note { position: absolute; right: -2%; bottom: 9%; font-size: .64rem; letter-spacing: .18em; color: var(--neni-wine); writing-mode: vertical-rl; }
 .hero__illustration {
-  position: absolute; width: min(65%, 305px); height: auto; bottom: -3rem; left: -14%;
+  position: absolute; z-index: -1; width: min(55%, 280px); height: auto; bottom: -4.5rem; left: -17%;
   pointer-events: none;
 }
 .hero__bottom-note { position: absolute; left: clamp(1.5rem,7vw,8.5rem); bottom: 2.2rem; color: #a1827a; font-size: .62rem; font-weight: 600; letter-spacing: .17em; }
@@ -1269,7 +1254,7 @@ body.neni-v3 .checkout-submit { background: var(--neni-wine); border-radius: 3px
   body.neni-v3 .hero h1 { max-width: 580px; font-size: clamp(4.2rem,15vw,7rem); }
   body.neni-v3 .hero__copy > p { margin: 1.5rem 0; }
   .hero__photo-wrap { max-width: min(80%, 390px); }
-  .hero__illustration { left: -5%; bottom: -2.6rem; width: min(62%, 280px); }
+  .hero__illustration { left: -6%; bottom: -4.4rem; width: min(52%, 245px); }
   .hero__signature { margin-top: 2rem; }
   .hero__bottom-note { display: none; }
   .section-heading__inner { display: block; }
