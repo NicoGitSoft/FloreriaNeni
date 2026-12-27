@@ -44,9 +44,37 @@ El idioma inicial es español. Si el navegador ya tenía otra preferencia, elige
 
 Las fotos que subas con Medios en desarrollo viven en el almacenamiento de Medusa, fuera de Git. Respalda los archivos locales junto con PostgreSQL. Antes de una apertura pública conviene configurar almacenamiento persistente de objetos, retirar las promociones de ejemplo y separar las bases de laboratorio y producción.
 
+## Producción, compras y merma
+
+En la laptop abre [Producción e insumos](http://localhost:9000/app/produccion) en Medusa con tu cuenta del taller. Si ya tienes instalado el laboratorio anterior basta con actualizar la rama, levantar PostgreSQL y Redis, ejecutar `pnpm neni:insumos` y reiniciar `pnpm neni:dev`. Usa `pnpm neni:lab` si también quieres la campaña y las reseñas de ejemplo. No hay migración nueva para esta función.
+
+Se crean 45 materiales simulados en el inventario nativo de **Taller Neni**. La primera carga genera saldos aleatorios. Las siguientes respetan incluso los ceros. Los saldos de la nube y la laptop son independientes. El comando inicializa el laboratorio local con el catálogo ya preparado. No crea pedidos, modifica precios de venta ni vincula estos materiales a variantes comerciales.
+
+### Ensayo de cinco minutos
+
+1. En **Inventario**, busca «rosa roja» y abre **Editar**. Comprueba la caja de 25 y el precio de $21.000. Si quieres reproducir el ejemplo en una base de prueba, usa **Recontar stock** para dejar 34 varas sin reserva y 0 % de merma prevista. Un recuento indica el nuevo total físico.
+2. En **Planificar**, elige Love Bomb, pulsa **+ Otro ramo** y agrega 12 rosas. Con **Calcular lote** se suman las necesidades de ambos antes de redondear la compra. Abre **Ver receta asignada a cada ramo** para comprobar los colores y el envoltorio. Puedes imprimir la lista.
+3. En la fila de rosa roja necesitas 52 varas. Con 34 libres faltan 18. Debes comprar una caja por $21.000. Tras armar los dos ramos sobrarán 7. Las 52 varas usadas valen $43.680. Las 40 rosas rosadas, papeles y cintas se calculan aparte. El total dependerá de tus existencias.
+4. Pulsa **Recibir** solo cuando llegue la caja. Revisa la cantidad y el precio pagado por envase. El registro suma 25 y actualiza el precio de referencia. Si llegaron dos varas dañadas, registra una merma de dos e indica el motivo. Repite el cálculo. Ahora quedarían cinco rosas rojas.
+5. Si tienes todos los materiales y vas a armar el lote hoy, usa **Registrar preparación → Confirmar descuento de stock** una sola vez. Medusa vuelve a comprobar el saldo, las reservas y la temporada. Si otra persona editó el inventario, actualiza y recalcula. No se descuenta material por simular ni se cobra al cliente.
+6. En **Movimientos**, busca el material y comprueba entradas, mermas, ajustes y salidas. El historial de laboratorio conserva los últimos 100 movimientos por material, con hora de Santiago. Los cambios directos en otras pantallas de Medusa quedan fuera de esta bitácora.
+
+### Cómo interpretar el resultado
+
+- **Ramos posibles** indica cuántas unidades de cada receta se pueden armar por separado con el saldo libre, hasta 30. No sumes esas filas. Pueden competir por las mismas flores. Usa **Planificar** para una combinación concreta de hasta 30 unidades.
+- **Temporada** permite editar el mes inicial y final de cada material. Un intervalo de septiembre a marzo incluye diciembre y enero. En invierno prueba Borgoña y Ophelia. En enero compara el bloqueo de Borgoña con el cambio a lisianthus en Ophelia. La vitrina del laboratorio muestra solo el aviso de temporada y Medusa revisa la fecha solicitada al guardar el carrito. No se publican las recetas, saldos ni costos. La simulación estacional se desactiva en producción.
+- **Merma prevista** reduce el rendimiento esperado del próximo envase al entero inferior. De 25 varas con 10 % de merma se estiman 22 útiles. No se vuelve a aplicar al saldo físico. La **merma real** se registra por separado en la unidad indicada. Una unidad de wax es un sexto de mata y una de statice un octavo.
+- **Costo de materiales** usa el precio por envase dividido por su contenido y la cantidad usada. **Inversión en compras** calcula los envases completos que faltan. Se priorizan los materiales disponibles y se distribuyen las sustituciones permitidas. El resultado es una propuesta de armado, sin garantía de precio mínimo entre proveedores. Si hay insumos fuera de temporada, los importes son parciales y el registro queda bloqueado.
+- **Variaciones** se ajustan por lote en Musa, Der Kuss, Cucu Mix, Corona Real y Alegra. Para dos recetas con cantidades diferentes agrega dos líneas. La ficha base, los rangos y los materiales permitidos están en el [recetario interno](RECETAS_TALLER.md). Silvestre Atardecer está pendiente. Las cantidades sin confirmar están indicadas en las fichas.
+- La fecha elegida proyecta la temporada sobre las existencias actuales. No crea reservas, pedidos de compra ni compromisos de entrega. Los pedidos de clientes todavía se incorporan manualmente al lote. La pantalla **Taller** conserva el simulador de horarios y cupos independiente.
+
+### Rutina recomendada para el taller
+
+Al recibir flores, anota envase, costo y descarte. Separa el material por fecha y usa primero lo que perderá frescura antes. Antes de ir al mercado consolida todos los pedidos de la jornada y guarda la lista impresa. Tras armar, confirma las salidas una sola vez. Al cierre reconcilia el conteo físico y revisa por qué se perdió material. Ajusta la merma prevista con los últimos registros de compra de cada variedad. Antes de vender con reservas automáticas faltan el seguimiento por lote y caducidad, el enlace con pedidos confirmados, la capacidad de trabajo y el control de cupos.
+
 ## Simular una compra sin cobrar
 
-`pnpm neni:lab` es opcional. Requiere una base local, catálogo cargado y correos de pedidos desactivados. Repetirlo respeta la moderación y la promoción existentes. No crea usuarios, pedidos ni pagos. En una instalación fuera del plazo no se crea una campaña caducada.
+`pnpm neni:lab` es opcional. Requiere una base local, catálogo cargado y correos de pedidos desactivados. También ejecuta `pnpm neni:insumos`. Repetirlo conserva las existencias, el historial, la moderación y la promoción existentes. No crea usuarios, pedidos ni pagos. En una instalación fuera del plazo no se crea una campaña caducada.
 
 Agrega **Pink Neni** al carrito, escribe **AMOR10** en Código de descuento y pulsa Aplicar. El campo también aparece en Tu selección al continuar. Medusa devuelve $20.000, $2.000 de descuento y $18.000 CLP por los ramos. Puedes quitar el código y volver a aplicarlo antes de guardar.
 

@@ -24,7 +24,7 @@
 - [ ] Rebuild del Codespace para activar/verificar Node 22.22.0.
 - [ ] Una DB ya inicializada con el seed demo conserva esos datos; no se borra ni migra automáticamente.
 
-Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo real se repite con `pnpm neni:bootstrap`; los datos sintéticos se crean solo con `pnpm neni:bootstrap:inventory-demo`.
+Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo real se repite con `pnpm neni:bootstrap`; el inventario técnico se crea con `pnpm neni:bootstrap:inventory-demo`. El laboratorio de producción usa `pnpm neni:insumos` o `pnpm neni:lab`.
 
 ---
 
@@ -187,6 +187,9 @@ Sin pagos todavía.
 
 ## Fase 3 — Inventario
 
+- [x] [Producción e insumos en v3.1](LABORATORIO_COMERCIAL.md#producción-compras-y-merma). Medusa conserva 45 niveles de prueba, costos, formatos, temporadas y movimientos. El lote calcula faltantes, consumo y compra por envase para [16 recetas](RECETAS_TALLER.md).
+- [x] Merma real y prevista del laboratorio. Cálculo por saldos libres y registro explícito de preparación.
+
 Reutilizar la ubicación existente, sin crear otra:
 
 `Taller Neni`
@@ -208,11 +211,11 @@ Medusa expone `available_quantity` en sus niveles y `retrieveAvailableQuantity` 
 - [x] Guardar `required_quantity` en los links oficiales Variant ↔ Inventory Item; los componentes actuales son requeridos.
 - [x] Calcular `material_buildable_quantity` usando cantidades disponibles autoritativas de Medusa.
 - [x] Exponer `GET /store/neni/variants/:id/materials` exclusivamente para el producto/variant DEMO y componentes `demo_only`; sin costos/proveedores ni stock real.
-- [ ] Definir recetas productivas de los 11 productos con cantidades confirmadas por Denise.
+- [ ] Confirmar la receta de Silvestre Atardecer, las cantidades provisionales, precios y empaques reales.
 - [ ] UI Admin para editar BOM sin código.
-- [ ] Grupos de sustitución; hoy el BOM es exacto y no modela sustituciones.
+- [x] Sustituciones del taller para Ophelia, papeles, follajes y mixes. El kit técnico DEMO se mantiene separado.
 
-El modelo deja cada componente como link individual, lo que permite añadir más adelante grupos de sustitución sin inventar recetas ni ampliar ahora el módulo de producción. Minutos quedan para el Production Module. La futura consulta de receta/stock real debe ser Admin-authenticated o interna de Production/Availability, nunca una Store API pública con cantidades operativas.
+Los vínculos del kit DEMO son independientes de la planificación interna. El panel autenticado usa los niveles de Taller Neni. La tienda solo consulta qué diseños están fuera de temporada. Las reservas y los cupos de trabajo siguen pendientes.
 
 ---
 

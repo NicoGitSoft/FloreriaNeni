@@ -1,4 +1,5 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
+import { Link } from "react-router-dom"
 import { useState } from "react"
 import example from "../../../modules/production/example.json"
 import type { planDay } from "../../../modules/production/plan"
@@ -54,7 +55,7 @@ const Workshop = () => {
       @media print{.neni-plan .controls, .neni-plan button{display:none}}
     `}</style>
     <h1>Jornada del taller</h1>
-    <p>Simulación sin reservas ni cambios de inventario. El ejemplo usa costos y recetas ficticios.</p>
+    <p>Esta simulación de horarios usa datos ficticios. Para calcular compras y descontar existencias, abre <Link className="underline" to="/produccion">Producción e insumos</Link>.</p>
     <div className="controls">
       <p>Reemplaza el ejemplo con tus datos del día, sin nombres ni direcciones. Guarda una copia antes de salir.</p>
       <input type="file" aria-label="Cargar jornada" accept=".json" disabled={busy}

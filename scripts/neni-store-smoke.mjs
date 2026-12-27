@@ -16,6 +16,11 @@ async function store(path, body, expected = 200, method = body ? "POST" : "GET")
   return response.json()
 }
 
+const season = await store("neni/temporada")
+assert.deepEqual(Object.keys(season), ["unavailable"])
+assert.ok(Array.isArray(season.unavailable) && season.unavailable.every(handle => typeof handle === "string"))
+const privatePlan = await fetch("http://127.0.0.1:9000/admin/neni/produccion", { redirect: "error" })
+assert.equal(privatePlan.status, 401)
 assert.ok(Array.isArray((await store("neni/reviews")).ratings))
 assert.ok(Array.isArray((await store("neni/instagram")).photos))
 await store("neni/reviews", { rating: 5, status: "published" }, 400)

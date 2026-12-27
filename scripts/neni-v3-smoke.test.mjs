@@ -71,6 +71,15 @@ test("every customer page offers the ranunculus SVG and a multi-size ICO", () =>
   assert.deepEqual(sizes, [16, 24, 32, 48, 64, 128, 256])
 })
 
+test("editorial photos and workshop thumbnails use studio backgrounds", () => {
+  const home = source("apps/storefront/src/pages/index.astro")
+  const workshop = source("apps/storefront/src/components/Contact.astro")
+  assert.match(home, /estudio\/ophelia-1_IA\.webp/)
+  assert.match(home, /estudio\/rosas-rosadas-eucalipto-5u_IA\.webp/)
+  assert.match(workshop, /vitrina\/" \+ file \+ "_IA\.webp/)
+  assert.doesNotMatch(home + workshop, /\.jpeg/)
+})
+
 test("home static artwork references resolve to real public assets", () => {
   const home = source("apps/storefront/src/pages/index.astro")
   const all = [...home.matchAll(/(?:src|href)="(\/[^"]+)"/g)].map(match => match[1])

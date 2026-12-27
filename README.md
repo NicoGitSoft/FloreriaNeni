@@ -90,7 +90,9 @@ La tienda es estática y consulta a Medusa en el navegador. Prueba [Ophelia](htt
 
 ## Planificar compras y preparación
 
-En Admin abre **Taller**. Carga una copia del [ejemplo JSON](apps/backend/src/modules/production/example.json), ajusta las cantidades y pulsa **Planificar jornada**. Puedes guardar los datos de entrada e imprimir la lista. Las casillas son temporales y se reinician al recalcular. Evita nombres, teléfonos y direcciones en el archivo.
+En una base de desarrollo con el catálogo instalado, usa `pnpm neni:insumos` y entra en **Producción e insumos** de Medusa. Allí puedes calcular un lote, recibir compras, editar temporadas y registrar mermas con el inventario del laboratorio. Consulta la [guía práctica](docs/LABORATORIO_COMERCIAL.md#producción-compras-y-merma) y las [16 recetas del taller](docs/RECETAS_TALLER.md).
+
+Para simular horarios de forma independiente, abre **Taller**. Carga una copia del [ejemplo JSON](apps/backend/src/modules/production/example.json), ajusta las cantidades y pulsa **Planificar jornada**. Puedes guardar los datos de entrada e imprimir la lista. Las casillas son temporales y se reinician al recalcular. Evita nombres, teléfonos y direcciones en el archivo.
 
 También puedes usar la terminal sin levantar la tienda ni la base.
 

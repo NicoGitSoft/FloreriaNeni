@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 
 const actions = [
+  ["/produccion", "Producción e insumos", "En el laboratorio, ejecuta pnpm neni:insumos una vez. En Inventario revisa saldos, precio por envase, merma y meses de temporada. En Producción elige fecha, ramos y cantidades para calcular un lote. Revisa la lista de compras, registra las recepciones y recalcula antes de descontar lo preparado. Las simulaciones no reservan materiales."],
+  ["/produccion", "Prueba de abastecimiento", "En Planificar combina un Love Bomb y un ramo de 12 rosas. Necesitarás 52 rosas rojas y 40 rosadas, además del envoltorio. Abre la receta asignada. Si falta material, la tabla separa el consumo del costo de los envases completos. En Ramos posibles consulta la capacidad de cada diseño por separado."],
   ["/products", "Ramos y fotografías", "Entra en un producto y edita la sección Medios. Sube fotos, ordénalas y marca la portada. En Fotografías de Neni puedes alternar entre originales y estudio cuando haya dos versiones. Para crear un ramo, indica su precio en CLP, variante, inventario y canal Neni Web antes de publicar."],
   ["/promotions", "Cupones y preventa", "Elige un código y el porcentaje. Asocia una campaña con fecha de cierre para limitar la preventa. El cliente ingresa su cupón en el carrito o junto al resumen de compra."],
   ["/resenas", "Opiniones de clientes", "Revisa los comentarios pendientes. Puedes publicar u ocultar opiniones en cualquier momento. Las opiniones de demostración están identificadas."],
@@ -29,7 +31,7 @@ const Guide = () => {
     <button type="button" className="my-3 text-ui-fg-interactive" onClick={() => void i18n.changeLanguage("es")}>
       Usar Medusa en español
     </button>
-    {actions.map(([url, title, text]) => <div key={url} className="border-t py-4">
+    {actions.map(([url, title, text]) => <div key={title} className="border-t py-4">
       <Link to={url} className="text-ui-fg-interactive font-medium">{title} →</Link>
       <p className="mt-2 text-ui-fg-subtle">{text}</p>
     </div>)}

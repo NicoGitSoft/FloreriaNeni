@@ -1,19 +1,19 @@
 import type { ExecArgs } from "@medusajs/framework/types"
-import { Modules } from "@medusajs/framework/utils"
+import { MedusaError, Modules } from "@medusajs/framework/utils"
 import { createInventoryItemsWorkflow, createInventoryLevelsWorkflow } from "@medusajs/medusa/core-flows"
 import { keys, sku, supplies } from "../modules/production/recetario"
 
 export default async function seedTaller({ container }: ExecArgs) {
   if (process.env.NODE_ENV === "production" || !process.env.DATABASE_URL ||
     !["localhost", "127.0.0.1", "[::1]"].includes(new URL(process.env.DATABASE_URL).hostname)) {
-    throw new Error("El inventario de ejemplo requiere una base local de desarrollo.")
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, "El inventario de ejemplo requiere una base local de desarrollo.")
   }
   const locations = await container.resolve(Modules.STOCK_LOCATION).listStockLocations({ name: "Taller Neni" })
-  if (locations.length !== 1) throw new Error("Prepara el catálogo con pnpm neni:bootstrap.")
+  if (locations.length !== 1) throw new MedusaError(MedusaError.Types.INVALID_DATA, "Prepara el catálogo con pnpm neni:bootstrap.")
   const location_id = locations[0].id
   const inventory = container.resolve(Modules.INVENTORY)
   const existing = await inventory.listInventoryItems({ sku: keys.map(sku) }, { take: keys.length })
-  if (existing.some(x => x.metadata?.neni_taller !== "lab-1")) throw new Error("Algún SKU de prueba ya pertenece a otro inventario.")
+  if (existing.some(x => x.metadata?.neni_taller !== "lab-1")) throw new MedusaError(MedusaError.Types.INVALID_DATA, "Algún SKU de prueba ya pertenece a otro inventario.")
   const fresh = keys.filter(k => !existing.some(x => x.sku === sku(k)))
   if (fresh.length) {
     const { result } = await createInventoryItemsWorkflow(container).run({ input: {

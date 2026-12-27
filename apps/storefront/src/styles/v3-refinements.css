@@ -85,7 +85,7 @@ body.neni-v3 .catalog {
   pointer-events: none; opacity: .9;
 }
 body.neni-v3 .story-block__visual .story-peony {
-  position: absolute; width: 36%; height: auto; left: -22%; top: -14%;
+  position: absolute; width: 36%; height: auto; left: -15%; top: -12%;
   box-shadow: none; pointer-events: none; transform: rotate(-18deg); z-index: 1;
 }
 @media (max-width: 1199px) {
@@ -109,7 +109,7 @@ body.neni-v3 .story-block__visual .story-peony {
   .petal-break::after { transform: scaleX(-1); }
   .petal-break [data-plant] { width: min(78%, 110px * var(--ratio)); flex-shrink: 0; }
   .hero-jasmine { width: clamp(86px, 23vw, 132px); }
-  body.neni-v3 .story-block__visual .story-peony { left: -12%; width: min(24%, 94px); top: max(-16%, -74px); }
+  body.neni-v3 .story-block__visual .story-peony { left: -9%; width: min(30%, 116px); top: max(-10%, -46px); }
 }
 @media (max-width: 560px) {
   .herbarium-bouquet { width: min(95%, 320px); }
