@@ -3,30 +3,11 @@ import { BouquetReviews, Score } from "./BouquetReviews"
 import { whatsapp } from "../lib/contact"
 import { fallbackTone, toneFromImage, type FloralTone } from "../lib/floralPalette"
 import {
-  formatCLP, getProductImage, getProductPrice, getProductVariantId,
+  formatCLP, productPhotos, getProductImage, getProductPrice, getProductVariantId,
   getProducts, getRatings, type ProductRating, type MedusaProduct,
 } from "../lib/medusa"
 import { useBouquetGallery } from "./useBouquetGallery"
 import { useCart } from "./CartContext"
-
-const localPhotoCounts = new Map([
-  ["alegra", 3], ["cucu-mix", 5], ["girasoles", 2],
-  ["jardin-mix", 3], ["ophelia", 3], ["pink-neni", 2],
-])
-
-function productPhotos(product: MedusaProduct) {
-  const primary = getProductImage(product)
-  const photos = new Set<string>()
-  if (primary) photos.add(primary)
-  if (product.metadata?.image_2) photos.add(product.metadata.image_2)
-  // Supplement local photo sets only. Keep the Medusa cover and alternate first.
-  const name = primary?.match(/^\/images\/products\/([a-z-]+)-\d\.jpeg$/)?.[1]
-  if (name) {
-    const count = localPhotoCounts.get(name) ?? 0
-    for (let i = 1; i <= count; i++) photos.add(`/images/products/${name}-${i}.jpeg`)
-  }
-  return [...photos]
-}
 
 const herbarium = "/images/botanical/acuarela/"
 const dividers = ["azahar", "malvas", "guirnalda", "amapolas", "jazmin", "nomeolvides", "glicina", "ramillete"]
@@ -252,7 +233,11 @@ export default function ProductGrid() {
             </div>
             <div className="neni-quick-dialog__content">
               <div className="neni-quick-dialog__gallery">
-                <div className="neni-quick-dialog__frame">
+                <div className="neni-quick-dialog__frame"
+                  data-studio={quickImages[gallery.index]?.includes("/images/products/estudio/") || undefined}>
+                  {quickImages[gallery.index] && <div className="gallery-light" aria-hidden="true">
+                    <div style={{ backgroundImage: `url(${JSON.stringify(quickImages[gallery.index])})` }} />
+                  </div>}
                   {quickImages.map((image, index) => (
                     <img key={image} src={image} aria-hidden={index !== gallery.index}
                       alt={`${selected.title}, fotografía ${index + 1} de ${quickImages.length}`}

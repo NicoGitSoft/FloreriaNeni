@@ -1,3 +1,5 @@
+import { galleryPhotos } from "./productPhotos"
+
 const backendUrl =
   (
     import.meta.env.PUBLIC_MEDUSA_BACKEND_URL ??
@@ -152,6 +154,7 @@ export type NeniProductMetadata = {
 
   image_1?: string
   image_2?: string
+  fotos_originales?: boolean | string
 }
 
 export type MedusaProduct = {
@@ -161,6 +164,7 @@ export type MedusaProduct = {
 
   description?: string | null
   thumbnail?: string | null
+  images?: { url: string; rank?: number }[] | null
 
   metadata?:
     NeniProductMetadata | null
@@ -180,7 +184,7 @@ Promise<MedusaProduct[]> {
       country_code: "cl",
 
       fields:
-        "*variants.calculated_price,+metadata",
+        "*variants.calculated_price,+metadata,*images",
     })
 
   const data =
@@ -203,14 +207,12 @@ export function getProductPrice(
     ?.calculated_amount
 }
 
-export function getProductImage(
-  product: MedusaProduct
-): string | undefined {
-  return (
-    product.metadata?.image_1 ??
-    product.thumbnail ??
-    undefined
-  )
+export function productPhotos(product: MedusaProduct) {
+  return galleryPhotos(product, backendUrl)
+}
+
+export function getProductImage(product: MedusaProduct): string | undefined {
+  return productPhotos(product)[0]
 }
 
 export function getProductVariantId(

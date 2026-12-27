@@ -1,3 +1,4 @@
+import { galleryPhotos } from "../apps/storefront/src/lib/productPhotos.ts"
 import test from "node:test"
 import { setImmediate } from "node:timers/promises"
 import { createBranches } from "../apps/storefront/public/js/branch-motion.js"
@@ -13,6 +14,23 @@ const source = file => readFileSync(resolve(root, file), "utf8")
 // Load both browser modules in the same isolated fake DOM.
 const wind = source("apps/storefront/public/js/botanical-wind.js").replace("export function", "function") +
   "\n" + source("apps/storefront/public/js/floral-scenes.js").replace(/^import .*$/gm, "")
+
+test("studio photos preserve originals and native Medusa media take priority", () => {
+  const base = "/images/products/"
+  const metadata = { image_1: base + "girasoles-1.jpeg", image_2: base + "girasoles-2.jpeg" }
+  const photos = (product = {}) => galleryPhotos({ metadata, ...product }, "https://tienda.test")
+  assert.deepEqual(photos(), [1, 2].map(i => base + "estudio/girasoles-" + i + "_IA.webp"))
+  for (const file of readdirSync(resolve(root, "apps/storefront/public" + base + "estudio"))) {
+    const original = base + file.replace("_IA.webp", ".jpeg")
+    assert.ok(existsSync(resolve(root, "apps/storefront/public" + original)))
+    assert.equal(photos({ metadata: { image_1: original } })[0], base + "estudio/" + file)
+  }
+  assert.deepEqual(photos({ metadata: { ...metadata, fotos_originales: "true" } }), Object.values(metadata))
+  const images = [{ url: "/static/3.jpg", rank: 2 }, { url: "http://localhost:9000/static/2.jpg", rank: 1 }]
+  assert.deepEqual(photos({ thumbnail: "/static/3.jpg", images }), ["https://tienda.test/static/3.jpg", "https://tienda.test/static/2.jpg"])
+  assert.equal(photos({ images })[0], "https://tienda.test/static/2.jpg")
+  assert.deepEqual(photos({ images: [{ url: metadata.image_1 }] }), [metadata.image_1])
+})
 
 test("every customer page offers the ranunculus SVG and a multi-size ICO", () => {
   for (const page of ["index", "checkout", "opinar"]) {
