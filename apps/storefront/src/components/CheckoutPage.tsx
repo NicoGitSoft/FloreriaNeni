@@ -5,6 +5,7 @@ import {
 } from "react"
 
 import "../styles/commerce.css"
+import { Coupon } from "./Coupon"
 import { CartProvider, useCart } from "./CartContext"
 import {
   formatCLP,
@@ -22,6 +23,8 @@ type CheckoutFields = {
   fulfillment_method: "pickup" | "delivery"
   gift_message: string
   requested_date: string
+  recipient_name: string
+  recipient_phone: string
   address_1: string
   address_2: string
   city: string
@@ -37,6 +40,8 @@ const emptyFields: CheckoutFields = {
   fulfillment_method: "pickup",
   gift_message: "",
   requested_date: "",
+  recipient_name: "",
+  recipient_phone: "",
   address_1: "",
   address_2: "",
   city: "",
@@ -56,6 +61,8 @@ function fieldsFromCart(cart: MedusaCart): CheckoutFields {
     fulfillment_method: saved?.fulfillment_method ?? "pickup",
     gift_message: saved?.gift_message ?? "",
     requested_date: saved?.requested_date ?? "",
+    recipient_name: saved?.recipient_name ?? "",
+    recipient_phone: saved?.recipient_phone ?? "",
     address_1: address?.address_1 ?? "",
     address_2: address?.address_2 ?? "",
     city: address?.city ?? "",
@@ -65,7 +72,7 @@ function fieldsFromCart(cart: MedusaCart): CheckoutFields {
 }
 
 function CheckoutForm() {
-  const { cart, loading, error: restoreError, refreshCart, replaceCart } = useCart()
+  const { cart, busy, loading, error: restoreError, refreshCart, replaceCart } = useCart()
   const [fields, setFields] = useState(emptyFields)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -75,7 +82,8 @@ function CheckoutForm() {
     if (cart) {
       setFields(fieldsFromCart(cart))
     }
-  }, [cart])
+  // A promotion refreshes this same cart. Keep any unsaved delivery and card fields.
+  }, [cart?.id])
 
   function updateField<Key extends keyof CheckoutFields>(
     key: Key,
@@ -88,7 +96,7 @@ function CheckoutForm() {
 
   async function submitCheckout(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!cart) {
+    if (!cart || busy || saving) {
       return
     }
 
@@ -107,6 +115,8 @@ function CheckoutForm() {
       ...(fields.fulfillment_method === "delivery"
         ? {
             delivery_address: {
+              recipient_name: fields.recipient_name.trim() || undefined,
+              recipient_phone: fields.recipient_phone.trim() || undefined,
               address_1: fields.address_1,
               address_2: fields.address_2,
               city: fields.city,
@@ -250,6 +260,19 @@ function CheckoutForm() {
 
             {fields.fulfillment_method === "delivery" && (
               <div className="checkout-delivery-fields">
+                <p className="checkout-note">Si es un regalo, indica quién lo recibe. Si dejas estos campos vacíos, usaremos tus datos de contacto.</p>
+                <div className="checkout-fields checkout-fields--two">
+                  <label>
+                    Nombre de quien recibe
+                    <input name="recipient_name" autoComplete="shipping name" maxLength={150}
+                      value={fields.recipient_name} onChange={event => updateField("recipient_name", event.target.value)} />
+                  </label>
+                  <label>
+                    Teléfono de quien recibe
+                    <input name="recipient_phone" autoComplete="shipping tel" type="tel" maxLength={24}
+                      value={fields.recipient_phone} onChange={event => updateField("recipient_phone", event.target.value)} />
+                  </label>
+                </div>
                 <label>
                   Dirección
                   <input
@@ -346,12 +369,16 @@ function CheckoutForm() {
           {saved && (
             <div className="checkout-success" role="status">
               <strong>Datos guardados en tu carrito.</strong>
+              <p>{fields.requested_date.split("-").reverse().join("/")} · {fields.fulfillment_method === "delivery"
+                ? [fields.recipient_name || fields.first_name, fields.address_1, fields.address_2, fields.city].filter(Boolean).join(", ")
+                : "Retiro en el taller"}</p>
+              {fields.gift_message.trim() && <p className="saved-card">«{fields.gift_message.trim()}»</p>}
               <p>Todavía no se ha enviado un pedido al taller ni se ha reservado una fecha.</p>
             </div>
           )}
 
           <p className="checkout-note">Por ahora puedes guardar tus datos. Los pedidos y pagos en línea aún no están habilitados.</p>
-          <button className="checkout-submit" disabled={saving} type="submit">
+          <button className="checkout-submit" disabled={saving || busy} type="submit">
             {saving ? "Guardando tus datos..." : "Guardar datos"}
           </button>
         </form>
@@ -365,13 +392,14 @@ function CheckoutForm() {
                   <strong>{item.product_title ?? item.title ?? "Ramo Neni"}</strong>
                   <small>{item.quantity} {item.quantity === 1 ? "unidad" : "unidades"}</small>
                 </div>
-                <span>{formatCLP(item.total ?? (item.unit_price === undefined ? undefined : item.unit_price * item.quantity))}</span>
+                <span>{formatCLP(item.unit_price === undefined ? item.total : item.unit_price * item.quantity)}</span>
               </article>
             ))}
           </div>
+          <Coupon disabled={saving} />
           <div className="checkout-order__subtotal">
-            <span>Subtotal</span>
-            <strong>{formatCLP(cart.subtotal ?? cart.total)}</strong>
+            <span>Total de ramos</span>
+            <strong>{formatCLP(cart.total)}</strong>
           </div>
           <p>Valores en pesos chilenos. El despacho se cotiza por separado.</p>
         </aside>

@@ -86,3 +86,42 @@
 .bouquet-reviews summary { padding-block: .65rem; cursor: pointer; }
 .bouquet-reviews blockquote { margin: 1rem 0; border-left: 2px solid var(--flower-frame); padding-left: 1rem; overflow-wrap: anywhere; }
 .bouquet-reviews blockquote p { white-space: pre-wrap; }
+
+.neni-coupon {
+  margin-block: 1.25rem .5rem;
+  font: 500 .9rem/1.5 var(--neni-sans);
+  color: var(--neni-wine);
+  overflow-wrap: anywhere;
+}
+.coupon-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  margin: .45rem 0;
+}
+.coupon-row input {
+  color: var(--neni-graphite);
+  font: inherit;
+  font-size: 1rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  min-height: 44px;
+  flex: 1;
+  min-width: 0;
+  border-radius: 0;
+}
+.coupon-row button {
+  font: inherit;
+  color: var(--neni-wine);
+  border: 1px solid var(--neni-border);
+  background: var(--neni-paper);
+  border-radius: 2px 16px;
+  padding: .45rem .85rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+.coupon-row button:enabled:hover { background: var(--neni-wine); color: white; }
+.coupon-row button:disabled { opacity: .65; cursor: default; }
+.saved-card { white-space: pre-wrap; overflow-wrap: anywhere; font-style: italic; }

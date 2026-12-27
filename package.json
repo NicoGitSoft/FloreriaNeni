@@ -17,6 +17,7 @@
     "catalog:seed": "pnpm neni:bootstrap",
     "neni:bootstrap": "pnpm --filter @dtc/backend exec medusa exec ./src/scripts/prepare-search-indexes.ts && pnpm --filter @dtc/backend exec medusa exec ./src/scripts/seed-catalogo-neni.ts",
     "neni:bootstrap:inventory-demo": "pnpm --filter @dtc/backend exec medusa exec ./src/scripts/seed-inventory-bom-demo.ts",
+    "neni:lab": "pnpm --filter @dtc/backend exec medusa exec ./src/scripts/seed-neni-lab.ts",
     "neni:setup": "bash scripts/neni-setup.sh",
     "neni:dev": "pnpm --filter @dtc/backend --filter @neni/storefront --parallel --stream dev",
     "neni:check": "bash scripts/neni-check.sh",

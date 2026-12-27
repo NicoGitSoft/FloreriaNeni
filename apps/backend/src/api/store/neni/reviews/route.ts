@@ -8,6 +8,9 @@ export async function GET(req: MedusaStoreRequest, res: MedusaResponse) {
   const published = db("neni_review").whereIn("channel_id", channels)
     .where({ status: "published" }).whereNull("deleted_at")
 
+  if (process.env.NODE_ENV === "production") {
+    published.whereNot("order_id", "like", "demo-neni-%")
+  }
   const productId = req.query.product_id
   if (typeof productId === "string" && productId.length <= 100) {
     const reviews = await published.where("product_id", productId)
@@ -16,9 +19,10 @@ export async function GET(req: MedusaStoreRequest, res: MedusaResponse) {
   }
 
   const ratings = await published.select("product_id").groupBy("product_id")
+    .select(db.raw("bool_or(order_id like ?) as demo", ["demo-neni-%"]))
     .avg("rating as average").count("* as count")
   return res.json({ ratings: ratings.map(row => ({
-    product_id: row.product_id, average: Number(row.average), count: Number(row.count),
+    product_id: row.product_id, average: Number(row.average), count: Number(row.count), demo: row.demo,
   })) })
 }
 

@@ -69,15 +69,15 @@ export async function POST(
     }
 
     shippingAddress = {
-      first_name: checkout.first_name,
-      last_name: checkout.last_name,
+      first_name: address.recipient_name ?? checkout.first_name,
+      last_name: address.recipient_name ? "" : checkout.last_name,
       address_1: address.address_1,
       address_2: address.address_2,
       city: address.city,
       province: address.province,
       postal_code: address.postal_code,
       country_code: "cl",
-      phone: checkout.phone,
+      phone: address.recipient_phone ?? checkout.phone,
     }
   }
 
@@ -90,6 +90,8 @@ export async function POST(
         ...(cart.metadata ?? {}),
         neni_checkout: {
           fulfillment_method: checkout.fulfillment_method,
+          recipient_name: checkout.delivery_address?.recipient_name ?? "",
+          recipient_phone: checkout.delivery_address?.recipient_phone ?? "",
           gift_message: checkout.gift_message ?? "",
           requested_date: checkout.requested_date,
           first_name: checkout.first_name,

@@ -1,8 +1,15 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 
+const phoneSchema = z.string().trim().max(24).refine(
+  (value) => /^\+?[0-9 ()-]+$/.test(value) && /^\d{8,15}$/.test(value.replace(/\D/g, "")),
+  "Ingresa un teléfono válido."
+)
+
 const deliveryAddressSchema = z
   .object({
+    recipient_name: z.string().trim().max(150).optional(),
+    recipient_phone: phoneSchema.optional(),
     address_1: z.string().trim().min(1, "Ingresa la dirección.").max(255),
     address_2: z.string().trim().max(255).optional(),
     city: z.string().trim().min(1, "Ingresa la comuna.").max(100),
@@ -17,15 +24,7 @@ export const checkoutRequestSchema = z
     first_name: z.string().trim().min(1, "Ingresa tu nombre.").max(100),
     last_name: z.string().trim().min(1, "Ingresa tu apellido.").max(100),
     email: z.string().trim().email("Ingresa un email válido.").max(254),
-    phone: z
-      .string()
-      .trim()
-      .min(8, "Ingresa un teléfono válido.")
-      .max(24, "Ingresa un teléfono válido.")
-      .refine(
-        (value) => /^\+?[0-9 ()-]+$/.test(value) && /^\d{8,15}$/.test(value.replace(/\D/g, "")),
-        "Ingresa un teléfono válido."
-      ),
+    phone: phoneSchema,
     fulfillment_method: z.enum(["pickup", "delivery"]),
     gift_message: z.string().trim().max(400, "La dedicatoria admite hasta 400 caracteres.").optional(),
     requested_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Elige una fecha válida."),
@@ -137,6 +136,8 @@ export function validateCheckoutInput(
   }
 
   const normalizedAddress: NonNullable<CheckoutRequest["delivery_address"]> = {
+    ...(delivery_address.recipient_name && { recipient_name: delivery_address.recipient_name }),
+    ...(delivery_address.recipient_phone && { recipient_phone: delivery_address.recipient_phone }),
     address_1: delivery_address.address_1,
     city: delivery_address.city,
     ...(normalizeOptionalField(delivery_address.address_2)

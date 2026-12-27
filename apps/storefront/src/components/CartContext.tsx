@@ -10,6 +10,7 @@ import {
 import {
   StoreError,
   addCartItem,
+  changeCoupon,
   createCart,
   getCart,
   removeCartItem,
@@ -30,6 +31,7 @@ type CartContextValue = {
 
   itemCount: number
 
+  setCoupon: (code: string, remove: boolean) => Promise<void>
   refreshCart: () => Promise<MedusaCart | null>
   replaceCart: (cart: MedusaCart) => void
 
@@ -250,6 +252,20 @@ export function CartProvider({
     }
   }
 
+  async function setCoupon(code: string, remove: boolean) {
+    if (!cart || busy) return
+    setBusy(true)
+    try {
+      const updated = await changeCoupon(cart.id, code, remove)
+      setCart(updated)
+      if (!remove && !updated.promotions?.some(p => p.code === code)) {
+        throw new StoreError(400, "Cupón no aplicable.")
+      }
+    } finally {
+      setBusy(false)
+    }
+  }
+
   async function refreshCart(): Promise<MedusaCart | null> {
     if (!cart) {
       return null
@@ -286,6 +302,7 @@ export function CartProvider({
         error,
 
         itemCount,
+        setCoupon,
         refreshCart,
         replaceCart: setCart,
 

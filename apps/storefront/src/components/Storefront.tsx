@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { CartProvider, useCart } from "./CartContext"
+import { Coupon } from "./Coupon"
 import ProductGrid from "./ProductGrid"
 import { formatCLP } from "../lib/medusa"
 
@@ -55,7 +56,7 @@ function CartExperience() {
                   <article key={item.id} className="cart-item">
                     <div>
                       <strong>{item.product_title ?? item.title ?? "Ramo Neni"}</strong>
-                      <small>{formatCLP(item.total ?? (item.unit_price ?? 0) * item.quantity)}</small>
+                      <small>{formatCLP(item.unit_price === undefined ? item.total : item.unit_price * item.quantity)}</small>
                     </div>
                     <div className="cart-item__quantity">
                       <button type="button" disabled={busy} aria-label={`Quitar una unidad de ${item.product_title ?? item.title ?? "ramo"}`}
@@ -71,13 +72,14 @@ function CartExperience() {
                 ))}
               </div>
           )}
+          <Coupon key={cart?.id} />
           {error && <p role="alert" className="cart-summary__error">{error}</p>}
         </div>
         {Boolean(cart?.items?.length) && (
           <div className="neni-cart-dialog__footer">
-            <div className="cart-summary__total"><span>Subtotal</span><strong>{formatCLP(cart?.subtotal ?? cart?.total)}</strong></div>
+            <div className="cart-summary__total"><span>Total de ramos</span><strong>{formatCLP(cart?.total)}</strong></div>
             <p className="checkout-note">El despacho se confirma al completar tus datos.</p>
-            <a className="cart-summary__checkout" href="/checkout">Continuar con mi pedido ↗</a>
+            <a className="cart-summary__checkout" aria-disabled={busy} href={busy ? undefined : "/checkout"}>Continuar con mi pedido <span className="link-arrow" aria-hidden="true" /></a>
           </div>
         )}
       </dialog>

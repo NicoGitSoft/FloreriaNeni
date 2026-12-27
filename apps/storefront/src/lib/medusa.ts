@@ -247,6 +247,8 @@ export type NeniCheckoutMetadata = {
   fulfillment_method?: "pickup" | "delivery"
   requested_date?: string
   gift_message?: string
+  recipient_name?: string
+  recipient_phone?: string
   first_name?: string
   last_name?: string
   phone?: string
@@ -278,6 +280,9 @@ export type MedusaCart = {
 
   items?: MedusaCartLineItem[]
 
+  promotions?: { code: string; is_automatic: boolean }[]
+  original_total?: number
+  discount_total?: number
   subtotal?: number
   total?: number
 }
@@ -291,6 +296,8 @@ export type NeniCheckoutInput = {
   requested_date: string
   gift_message?: string
   delivery_address?: {
+    recipient_name?: string
+    recipient_phone?: string
     address_1: string
     address_2?: string
     city: string
@@ -345,6 +352,14 @@ export async function getCart(
     )
 
   return data.cart
+}
+
+export async function changeCoupon(cartId: string, code: string, remove: boolean) {
+  const { cart } = await medusaFetch<{ cart: MedusaCart }>(
+    `/store/carts/${encodeURIComponent(cartId)}/promotions`,
+    { method: remove ? "DELETE" : "POST", body: { promo_codes: [code] } }
+  )
+  return cart
 }
 
 export async function saveNeniCheckout(
@@ -444,7 +459,7 @@ export function getInstagramPhotos() {
   return medusaFetch<{ photos: { url: string; image: string }[] }>("/store/neni/instagram")
 }
 
-export type ProductRating = { product_id: string; count: number; average: number }
+export type ProductRating = { demo?: boolean; product_id: string; count: number; average: number }
 export type Review = { rating: number; comment: string }
 
 export function getRatings() {

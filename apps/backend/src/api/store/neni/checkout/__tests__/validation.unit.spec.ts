@@ -38,6 +38,15 @@ describe("Neni checkout input validation", () => {
     expect(() => validate({ ...deliveryCheckout, gift_message: "a".repeat(401) })).toThrow(MedusaError)
   })
 
+  it("keeps the recipient separate from the buyer and validates their phone", () => {
+    const address = { ...deliveryCheckout.delivery_address, recipient_name: "  Luz Díaz ", recipient_phone: "+56900000000" }
+    const data = validate({ ...deliveryCheckout, delivery_address: address })
+    expect(data.delivery_address?.recipient_name).toBe("Luz Díaz")
+    expect(data.phone).toBe(deliveryCheckout.phone)
+    expect(() => validate({ ...deliveryCheckout, delivery_address: { ...address, recipient_phone: "abc" } })).toThrow(MedusaError)
+    expect(validate({ ...pickupCheckout, delivery_address: address }).delivery_address).toBeUndefined()
+  })
+
   it("rejects an empty cart", () => {
     expect(() => validate(pickupCheckout, false)).toThrow(MedusaError)
   })
