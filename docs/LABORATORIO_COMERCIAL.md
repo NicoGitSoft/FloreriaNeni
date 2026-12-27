@@ -36,7 +36,7 @@ unset CLAVE
 
 El idioma inicial es español. Si el navegador ya tenía otra preferencia, elige **Guía del taller → Usar Medusa en español**. Algunas cadenas propias de Medusa y nombres de opciones de datos pueden aparecer en inglés.
 
-1. **Cambiar el fondo de un ramo incluido.** Abre Productos, selecciona Girasoles, Tulipanes o una de las dos opciones de cinco rosas y baja a Fotografías de Neni. Alterna entre Mostrar las fotos originales y Volver a las fotos de estudio IA. Recarga la tienda. El ajuste se guarda en `metadata.fotos_originales`.
+1. **Cambiar el fondo de un ramo incluido.** Abre Productos, selecciona cualquiera de los 17 ramos incluidos y baja a Fotografías de Neni. Alterna entre Mostrar las fotos originales y Volver a las fotos de estudio IA. Recarga la tienda. El ajuste se guarda en `metadata.fotos_originales`.
 2. **Subir fotos propias.** En el producto, abre Medios y edita la galería. Sube las imágenes, ordena, elige la portada y guarda. La tienda muestra la portada una vez y las demás según su orden. Una galería o portada de Medusa reemplaza la selección incluida completa. Para volver a esa selección quita la portada y las imágenes asociadas al producto, previa copia de tus archivos. No necesitas ejecutar IA ni recompilar.
 3. **Crear otro ramo.** En Productos, crea un borrador con título, descripción, identificador único, fotos y una variante con precio en CLP. Revisa existencias, perfil de envío y canal de venta **Neni Web**. Publica y recarga la tienda. Por ahora la tarjeta vende la primera variante y la consulta trae hasta 100 productos. Para más tamaños, usa ramos separados hasta incorporar el selector. Cargar una ficha tampoco define la receta del taller ni reserva materiales.
 4. **Moderar.** En Reseñas → Publicadas verás los ejemplos de Usuario 1 en Pink Neni, Usuario 2 en Girasoles y Usuario 3 en Tulipanes. Puedes ocultarlos o recuperarlos desde Ocultas. Tanto los puntajes como los comentarios muestran la condición de prueba. El endpoint público excluye las filas de ejemplo en producción.
@@ -68,17 +68,17 @@ Con el backend activo, `pnpm neni:test:store --lab` prueba aplicación y retiro 
 
 ## Criterio fotográfico
 
-Se revisaron las 29 fotos originales de los 17 ramos. Las cinco copias WebP sin pérdida están en [products/estudio](../apps/storefront/public/images/products/estudio). Los JPEG originales se conservan en la carpeta superior.
+Se conservaron los JPEG originales de los 17 ramos. Cada una de las 29 tomas tiene dos copias con el sufijo `_IA.webp`.
 
-| Tomas | Decisión |
-| --- | --- |
-| Girasoles 1 y 2 | Sustituir la pared, piso, zócalo y objetos ajenos. Centrar el ramo y conservar el lazo y los tallos. |
-| Rosas rojas de cinco varas | Limpiar marcas en la pared. Mantener un marco cuadrado para respetar el brazo que llega al borde. |
-| Rosas rosadas con eucalipto y Tulipanes | Aclarar la pared y extender los costados. En Tulipanes también se prolongó la manga en el margen nuevo. |
-| Borgoña y Pink Neni 2 | Conservar por ahora. El follaje fino y las transparencias del envoltorio hacen más delicada la separación. |
-| Alegra 2 y 3, Cucu Mix 1, 4 y 5, Jardín Mix 1 a 3 | Conservar la escala y la luz de exteriores. |
-| 12 Rosas, Alegra 1, Camille, Corona Real, Cucu Mix 2 y 3, Der Kuss, Love Bomb, Musa, Ophelia 1 a 3, Pink Neni 1 y Silvestre Atardecer | Conservar los fondos ya compuestos. |
+- [Estudio](../apps/storefront/public/images/products/estudio) contiene los archivos WebP sin pérdida para la foto seleccionada.
+- [Vitrina](../apps/storefront/public/images/products/vitrina) contiene copias más livianas para las tarjetas, las miniaturas y las vistas previas.
 
-Se generó una sola placa vacía de estudio con luz lateral difusa, tonos marfil y durazno y una sombra suave fuera del producto. Se combinó una segmentación U²-Net pequeña con máscaras de protección revisadas a mano. El montaje conserva las muestras RGB del original en el interior protegido. La verificación tras decodificar los cinco WebP comparó 1.361.766 píxeles de esa zona. El borde suavizado de la máscara no forma parte de esa cifra. Es una comprobación del montaje, no una garantía de segmentación perfecta.
+Para las copias de estudio se generaron fondos vacíos en tonos marfil, rosa y durazno con luz lateral. Se separó cada ramo con BiRefNet y se revisaron las máscaras a mano. Se mantuvieron los brazos, envoltorios y lazos visibles y se prolongaron algunos bordes que terminaban en el límite de la toma. Se retiraron la calle de Cucu Mix y Jardín Mix, el texto de octubre de Pink Neni y el de diciembre de Alegra, entre otros fondos.
 
-La galería usa el margen extra de las tomas de estudio. Las fotos verticales que se suban en el futuro se presentan enteras en la ficha, con una extensión desenfocada de su propia foto detrás. Para que también luzcan bien en la tarjeta, deja aire por los cuatro lados y centra las flores al fotografiar.
+Se compararon los valores RGB de 12.746.875 píxeles opacos de las máscaras dentro del encuadre con los JPEG decodificados. Coincidieron en los 29 archivos de estudio. La comprobación excluye los bordes suavizados, los laterales añadidos y las copias comprimidas de vitrina.
+
+### Cómo encuadrar una foto nueva
+
+La ficha mantiene el mismo marco al cambiar de foto. Se centra la imagen y se recorta el excedente de los bordes para llenar el espacio. Cada copia de estudio tiene un encuadre individual que sitúa las flores en el centro y reserva espacio lateral para pantallas de distintas proporciones. En algunas tomas largas se ve menos tallo.
+
+Al subir fotos desde Medusa, las imágenes propias tienen prioridad. La tienda aplica el encuadre automáticamente y conserva el fondo de la foto que subiste. Para lograr un resultado similar, prepara un lienzo de 1320 × 1000 px, centra la cabeza del ramo, deja margen en los cuatro lados y comprueba el recorte cuadrado. Revisa también la primera foto en el catálogo. El selector de originales permite recuperar el fondo y los textos anteriores de los productos incluidos.

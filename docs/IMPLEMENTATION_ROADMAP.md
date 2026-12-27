@@ -30,7 +30,7 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 ## Tienda, atención y posventa
 
-- [x] [Laboratorio comercial v3.1](LABORATORIO_COMERCIAL.md) con cinco copias de estudio, galería administrable, español, campaña de preventa, opiniones de ejemplo y consulta del carrito simulado con destinatario y tarjeta.
+- [x] [Laboratorio comercial v3.1](LABORATORIO_COMERCIAL.md) con 29 fotos de estudio y sus versiones livianas, galería administrable, español, campaña de preventa, opiniones de ejemplo y consulta del carrito simulado con destinatario y tarjeta.
 - [ ] Incorporar selección de variantes y paginación, almacenamiento persistente de fotografías y cálculo de flores por receta sobre pedidos confirmados.
 
 - [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.

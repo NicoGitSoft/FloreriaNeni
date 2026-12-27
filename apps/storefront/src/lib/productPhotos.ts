@@ -5,10 +5,22 @@ const localPhotoCounts = new Map([
   ["jardin-mix", 3], ["ophelia", 3], ["pink-neni", 2],
 ])
 
-const studio = new Map(
-  ["girasoles-1", "girasoles-2", "rosas-rojas-5u", "rosas-rosadas-eucalipto-5u", "tulipanes"]
-    .map(name => [`/images/products/${name}.jpeg`, `/images/products/estudio/${name}_IA.webp`])
+// Only known seed photographs have a matching studio master and lightweight preview.
+const studio = new Map<string, string>()
+const singles = [
+  "12-rosas", "borgona", "camille", "corona-real", "der-kuss", "love-bomb", "musa",
+  "rosas-rojas-5u", "rosas-rosadas-eucalipto-5u", "silvestre-atardecer", "tulipanes",
+]
+const series = Array.from(localPhotoCounts, ([name, count]) =>
+  Array.from({ length: count }, (_, i) => name + "-" + (i + 1))
 )
+for (const name of [...singles, ...series.flat()]) {
+  studio.set(`/images/products/${name}.jpeg`, `/images/products/estudio/${name}_IA.webp`)
+}
+
+export function previewPhoto(url: string) {
+  return url.replace(/^\/images\/products\/estudio\//, "/images/products/vitrina/")
+}
 
 // Medusa Local File may report localhost even when opened via a phone or proxy.
 function mediaUrl(url: string, backend: string) {

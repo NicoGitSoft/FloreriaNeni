@@ -12,7 +12,7 @@ const FotosNeni = ({ data }: { data: Product }) => {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   const manual = Boolean(data.thumbnail || data.images?.length)
-  const studio = /\/products\/(girasoles-1|rosas-rojas-5u|rosas-rosadas-eucalipto-5u|tulipanes)\.jpeg$/.test(String(data.metadata?.image_1))
+  const studio = /^\/images\/products\/[a-z0-9-]+\.jpeg$/.test(String(data.metadata?.image_1))
   const original = String(data.metadata?.fotos_originales) === "true"
 
   async function switchPhotos() {

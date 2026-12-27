@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react"
 import { BouquetReviews, Score } from "./BouquetReviews"
+import { previewPhoto } from "../lib/productPhotos"
 import { whatsapp } from "../lib/contact"
 import { fallbackTone, toneFromImage, type FloralTone } from "../lib/floralPalette"
 import {
@@ -165,9 +166,9 @@ export default function ProductGrid() {
                   <button type="button" className="product-card__media"
                     aria-haspopup="dialog" aria-label={`Ver detalles de ${product.title}`}
                     onClick={event => openProduct(product, event.currentTarget)}>
-                    {image && <img src={image} alt={product.title} loading="lazy" decoding="async"
+                    {image && <img src={previewPhoto(image)} alt={product.title} loading="lazy" decoding="async"
                       onLoad={event => captureTone(image, event.currentTarget)} />}
-                    {secondary && <img className="product-card__secondary" src={secondary}
+                    {secondary && <img className="product-card__secondary" src={previewPhoto(secondary)}
                       alt="" loading="lazy" decoding="async"
                       onError={event => { event.currentTarget.style.display = "none" }} />}
                     <span className="product-card__edition">{products.indexOf(product) < 3 ? "DESTACADO DEL TALLER" : "HECHO A MANO"}</span>
@@ -233,13 +234,9 @@ export default function ProductGrid() {
             </div>
             <div className="neni-quick-dialog__content">
               <div className="neni-quick-dialog__gallery">
-                <div className="neni-quick-dialog__frame"
-                  data-studio={quickImages[gallery.index]?.includes("/images/products/estudio/") || undefined}>
-                  {quickImages[gallery.index] && <div className="gallery-light" aria-hidden="true">
-                    <div style={{ backgroundImage: `url(${JSON.stringify(quickImages[gallery.index])})` }} />
-                  </div>}
+                <div className="neni-quick-dialog__frame">
                   {quickImages.map((image, index) => (
-                    <img key={image} src={image} aria-hidden={index !== gallery.index}
+                    <img key={image} src={index === gallery.index ? image : previewPhoto(image)} aria-hidden={index !== gallery.index}
                       alt={`${selected.title}, fotografía ${index + 1} de ${quickImages.length}`}
                       onLoad={event => captureTone(image, event.currentTarget)} />
                   ))}
@@ -260,7 +257,7 @@ export default function ProductGrid() {
                           ? (gallery.playing ? "Pausar fotografías" : "Reanudar fotografías")
                           : `Ver fotografía ${index + 1} de ${quickImages.length}`}
                         onClick={() => gallery.select(index)}>
-                        <img src={image} alt="" loading="lazy" />
+                        <img src={previewPhoto(image)} alt="" loading="lazy" />
                       </button>
                     ))}
                   </div>

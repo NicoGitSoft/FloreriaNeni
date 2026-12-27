@@ -1069,7 +1069,7 @@ body.neni-v3 .hero__action:hover { background: #62333f; transform: translateY(-2
 .hero__secondary:hover { border-bottom-color: currentColor; }
 .hero__signature { display: block; margin-top: 3.2rem; color: #805a58; font: italic 1.35rem var(--neni-serif); }
 .hero__composition { z-index: 2; position: relative; align-self: stretch; display: flex; justify-content: center; align-items: center; min-width: 0; }
-.hero__photo-wrap { position: relative; width: min(100%,470px); aspect-ratio: 3 / 4; padding: 17px; background: rgba(255,252,246,.63); box-shadow: 23px 26px 70px rgba(77,61,55,.14); transform: rotate(2deg); }
+.hero__photo-wrap { position: relative; width: min(100%,470px); aspect-ratio: 9 / 10; padding: 17px; background: rgba(255,252,246,.63); box-shadow: 23px 26px 70px rgba(77,61,55,.14); transform: rotate(2deg); }
 .hero__photo-wrap::before { content: ""; position: absolute; inset: -23px 19px 23px -19px; border: 1px solid rgba(138,100,90,.25); z-index: -1; }
 .hero__photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero__photo--brand { object-fit: contain; background: var(--neni-paper); padding: 12%; }
@@ -1151,7 +1151,7 @@ body.neni-v3 .product-card__footer button:hover { background: var(--neni-green);
 .catalog-feedback { padding: 2rem; border: 1px solid var(--neni-border); background: var(--neni-paper); line-height: 1.8; }
 .catalog-feedback[role="alert"] { color: var(--neni-wine); }
 .story-block { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,8vw,9rem); align-items: center; position: relative; background: #eee4dc; padding: clamp(4rem,7vw,8rem) clamp(1.5rem,9vw,10rem); }
-.story-block__visual { position: relative; width: 100%; max-width: 570px; aspect-ratio: 4/5; }
+.story-block__visual { position: relative; width: 100%; max-width: 570px; aspect-ratio: 9/10; }
 .story-block__visual img { width: 100%; height: 100%; object-fit: cover; box-shadow: 24px 24px 0 rgba(255,251,244,.68); }
 .story-block__image-caption { position: absolute; left: -1.2rem; bottom: 2rem; padding: .9rem 1.2rem; background: rgba(250,247,241,.9); color: var(--neni-wine); font-size: .62rem; font-weight: 700; letter-spacing: .13em; }
 .story-block__text { position: relative; padding: 2rem 0; }

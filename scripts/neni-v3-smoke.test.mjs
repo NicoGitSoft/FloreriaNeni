@@ -1,4 +1,4 @@
-import { galleryPhotos } from "../apps/storefront/src/lib/productPhotos.ts"
+import { galleryPhotos, previewPhoto } from "../apps/storefront/src/lib/productPhotos.ts"
 import test from "node:test"
 import { setImmediate } from "node:timers/promises"
 import { createBranches } from "../apps/storefront/public/js/branch-motion.js"
@@ -20,11 +20,27 @@ test("studio photos preserve originals and native Medusa media take priority", (
   const metadata = { image_1: base + "girasoles-1.jpeg", image_2: base + "girasoles-2.jpeg" }
   const photos = (product = {}) => galleryPhotos({ metadata, ...product }, "https://tienda.test")
   assert.deepEqual(photos(), [1, 2].map(i => base + "estudio/girasoles-" + i + "_IA.webp"))
-  for (const file of readdirSync(resolve(root, "apps/storefront/public" + base + "estudio"))) {
+  const directory = resolve(root, "apps/storefront/public" + base)
+  const originals = readdirSync(directory).filter(file => file.endsWith(".jpeg"))
+  const masters = readdirSync(resolve(directory, "estudio"))
+  assert.deepEqual(masters.sort(), originals.map(file => file.replace(".jpeg", "_IA.webp")).sort())
+  for (const file of masters) {
     const original = base + file.replace("_IA.webp", ".jpeg")
     assert.ok(existsSync(resolve(root, "apps/storefront/public" + original)))
-    assert.equal(photos({ metadata: { image_1: original } })[0], base + "estudio/" + file)
+    const photo = photos({ metadata: { image_1: original } })[0]
+    assert.equal(photo, base + "estudio/" + file)
+    assert.equal(previewPhoto(photo), base + "vitrina/" + file)
+    assert.ok(existsSync(resolve(root, "apps/storefront/public" + previewPhoto(photo))))
+    const bytes = readFileSync(resolve(directory, "estudio", file))
+    assert.equal(bytes.toString("ascii", 12, 16), "VP8L")
+    const dimensions = bytes.readUInt32LE(21)
+    const width = 1 + (dimensions & 0x3fff)
+    const height = 1 + ((dimensions >>> 14) & 0x3fff)
+    assert.ok(width / height > 1.3, file + " requires lateral bleed")
   }
+  assert.equal(previewPhoto("https://example.test/real.jpeg"), "https://example.test/real.jpeg")
+  assert.deepEqual(photos({ metadata: { image_1: base + "cucu-mix-1.jpeg" } }),
+    [1, 2, 3, 4, 5].map(i => base + "estudio/cucu-mix-" + i + "_IA.webp"))
   assert.deepEqual(photos({ metadata: { ...metadata, fotos_originales: "true" } }), Object.values(metadata))
   const images = [{ url: "/static/3.jpg", rank: 2 }, { url: "http://localhost:9000/static/2.jpg", rank: 1 }]
   assert.deepEqual(photos({ thumbnail: "/static/3.jpg", images }), ["https://tienda.test/static/3.jpg", "https://tienda.test/static/2.jpg"])
