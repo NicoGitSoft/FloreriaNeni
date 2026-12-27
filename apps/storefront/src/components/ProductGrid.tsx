@@ -5,7 +5,7 @@ import { whatsapp } from "../lib/contact"
 import { fallbackTone, toneFromImage, type FloralTone } from "../lib/floralPalette"
 import {
   formatCLP, productPhotos, getProductImage, getProductPrice, getProductVariantId,
-  getProducts, getRatings, type ProductRating, type MedusaProduct,
+  getProducts, getRatings, getSeason, type ProductRating, type MedusaProduct,
 } from "../lib/medusa"
 import { useBouquetGallery } from "./useBouquetGallery"
 import { useCart } from "./CartContext"
@@ -35,6 +35,7 @@ function searchable(text: string) {
 export default function ProductGrid() {
   const [search, setSearch] = useState("")
   const [order, setOrder] = useState("original")
+  const [closed, setClosed] = useState<string[]>([])
   const [ratings, setRatings] = useState(new Map<string, ProductRating>())
   const [products, setProducts] = useState<MedusaProduct[]>([])
   const [loading, setLoading] = useState(true)
@@ -49,6 +50,9 @@ export default function ProductGrid() {
 
   useEffect(() => {
     let active = true
+    getSeason().then(data => {
+      if (active) setClosed(data.unavailable)
+    }).catch(() => { /* Checkout revalidates the requested date. */ })
     getRatings().then(({ ratings }) => {
       if (active) setRatings(new Map(ratings.map(score => [score.product_id, score])))
     }).catch(() => { /* The catalog remains usable when ratings are unavailable. */ })
@@ -158,6 +162,7 @@ export default function ProductGrid() {
           const [image, secondary] = productPhotos(product)
           const score = ratings.get(product.id)
           const price = getProductPrice(product)
+          const offSeason = closed.includes(product.handle)
           const variantId = getProductVariantId(product)
           return (
             <Fragment key={product.id}>
@@ -182,9 +187,9 @@ export default function ProductGrid() {
                   {product.description && <p className="product-card__description">{product.description}</p>}
                   <div className="product-card__footer">
                     <strong>{price === undefined ? "Consultar" : formatCLP(price)}</strong>
-                    <button type="button" disabled={!variantId || busy}
+                    <button type="button" disabled={offSeason || !variantId || busy}
                       onClick={() => { if (variantId) void addItem(variantId, 1) }}>
-                      {busy ? "Agregando…" : "Agregar +"}
+                      {offSeason ? "Fuera de temporada" : busy ? "Agregando…" : "Agregar +"}
                     </button>
                   </div>
                 </div>
@@ -269,10 +274,10 @@ export default function ProductGrid() {
                 {selected.description && <p>{selected.description}</p>}
                 {selectedScore && <BouquetReviews key={selected.id} score={selectedScore} />}
                 <strong>{formatCLP(selectedPrice)}{selectedPrice !== undefined && <small> CLP</small>}</strong>
-                <button type="button" disabled={!getProductVariantId(selected) || busy} onClick={() => {
+                <button type="button" disabled={closed.includes(selected.handle) || !getProductVariantId(selected) || busy} onClick={() => {
                   const variant = getProductVariantId(selected)
                   if (variant) void addItem(variant, 1)
-                }}>{busy ? "Agregando…" : "Agregar al carrito +"}</button>
+                }}>{closed.includes(selected.handle) ? "Fuera de temporada" : busy ? "Agregando…" : "Agregar al carrito +"}</button>
                 <a className="ask-workshop" href={whatsapp(`Hola, Neni. Me gustaría consultar por el ramo ${selected.title}.`)}
                   target="_blank" rel="noopener noreferrer">Consultar este ramo por WhatsApp</a>
               </div>

@@ -462,6 +462,10 @@ export function getInstagramPhotos() {
 export type ProductRating = { demo?: boolean; product_id: string; count: number; average: number }
 export type Review = { rating: number; comment: string }
 
+export function getSeason() {
+  return medusaFetch<{ unavailable: string[] }>("/store/neni/temporada")
+}
+
 export function getRatings() {
   return medusaFetch<{ ratings: ProductRating[] }>("/store/neni/reviews")
 }

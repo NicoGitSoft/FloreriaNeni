@@ -8,6 +8,7 @@ import {
   MedusaError,
   Modules,
 } from "@medusajs/framework/utils"
+import { unavailable } from "../../../../modules/production/temporada"
 import { updateCartWorkflow } from "@medusajs/medusa/core-flows"
 
 import {
@@ -33,6 +34,11 @@ export async function POST(
     cartSalesChannelId: cart.sales_channel_id,
     allowedSalesChannelIds: req.publishable_key_context?.sales_channel_ids ?? [],
   })
+
+  const closed = await unavailable(req.scope, checkout.requested_date)
+  if (cart.items?.some(item => item.product_handle && closed.includes(item.product_handle))) {
+    throw new MedusaError(MedusaError.Types.INVALID_DATA, "Hay un ramo fuera de temporada para la fecha elegida.")
+  }
 
   if (cart.currency_code !== "clp") {
     throw new MedusaError(MedusaError.Types.INVALID_DATA, "El carrito debe estar en pesos chilenos.")
