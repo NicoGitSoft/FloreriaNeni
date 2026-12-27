@@ -159,6 +159,8 @@ Decisión confirmada parcialmente:
 
 ## 3. Recetas de cada ramo
 
+Las [16 fichas de Denise y los precios de compra](RECETAS_TALLER.md) sustituyen los ejemplos anteriores para el cálculo del taller. Silvestre Atardecer sigue pendiente.
+
 Cada producto debe tener una receta editable por Denise.
 
 Una receta contiene:
