@@ -21,6 +21,8 @@ pnpm neni:dev
 
 Usa `neni:setup` únicamente en desarrollo. Genera archivos de entorno, reescribe conexiones y CORS locales, arranca PostgreSQL y Redis, migra, prepara el índice y completa el catálogo. Conserva los volúmenes y sus credenciales juntos. En una instalación existente, respalda antes de migrar.
 
+Para probar galerías, cupones, reseñas y el carrito con destinatario consulta la [guía del laboratorio comercial](docs/LABORATORIO_COMERCIAL.md).
+
 Para crear el primer administrador local desde otra terminal, usa un correo propio y una contraseña única.
 
 ```bash

@@ -72,6 +72,17 @@ module.exports = defineConfig({
   ...(enableRedisModules ? { featureFlags: { caching: true } } : {}),
   modules: [
     { resolve: './src/modules/reviews' },
+    // In development, the phone and dashboard must both reach the configured media origin.
+    ...(process.env.NODE_ENV !== 'production' && process.env.MEDUSA_BACKEND_URL ? [{
+      resolve: '@medusajs/medusa/file',
+      options: {
+        providers: [{
+          resolve: '@medusajs/medusa/file-local',
+          id: 'local',
+          options: { backend_url: process.env.MEDUSA_BACKEND_URL.replace(/\/$/, '') + '/static' },
+        }],
+      },
+    }] : []),
     ...(process.env.NENI_ORDER_EMAILS === 'true' ? [{
       resolve: '@medusajs/medusa/notification',
       options: {

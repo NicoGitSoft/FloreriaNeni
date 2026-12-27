@@ -30,6 +30,9 @@ Para un entorno nuevo: `pnpm neni:setup`, luego `pnpm neni:dev`. El catálogo re
 
 ## Tienda, atención y posventa
 
+- [x] [Laboratorio comercial v3.1](LABORATORIO_COMERCIAL.md) con cinco copias de estudio, galería administrable, español, campaña de preventa, opiniones de ejemplo y consulta del carrito simulado con destinatario y tarjeta.
+- [ ] Incorporar selección de variantes y paginación, almacenamiento persistente de fotografías y cálculo de flores por receta sobre pedidos confirmados.
+
 - [x] Sello de Florería Neni, búsqueda por flor y orden por precio o nombre.
 - [x] El catálogo ocupa todo el ancho. En las pruebas a 1366 y 1920 px hubo cuatro columnas, a 2400 px seis y a 3500 px nueve. Las tarjetas mantienen su ancho al filtrar.
 - [x] [Auditoría de las acuarelas](AUDITORIA_ACUARELAS.md). La clemátide tiene dos flores de una especie. Las ramas de las 18 ilustraciones responden al desplazamiento, al ratón y al tacto. En la pradera se mueven las once flores dentro de un marco fijo.
