@@ -436,12 +436,12 @@ body.neni-v3 .neni-quick-dialog__thumbnails button:hover { transform: translateY
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .hero__photo-wrap, .product-card__visual, .story-block__visual img {
+  .hero__photo-wrap, .product-card__visual, .story-block__visual {
     transform-origin: 50% 85%;
     transition: rotate 1.15s cubic-bezier(.22, 1.55, .38, 1), translate .85s ease;
   }
   .hero__photo-wrap:hover { rotate: -2.8deg; translate: -3px -5px; }
-  .product-card__visual:hover, .story-block__visual:hover img { rotate: -1.35deg; translate: -2px -4px; }
+  .product-card__visual:hover, .story-block__visual:hover { rotate: -1.35deg; translate: -2px -4px; }
   .product-card:nth-child(even) .product-card__visual:hover { rotate: 1.35deg; translate: 2px -4px; }
 }
 
@@ -477,8 +477,13 @@ body.neni-v3 .product-card .product-card__media:hover { opacity: 1; }
   position: absolute; right: 3%; top: 50%;
   transform: translateY(-50%); width: clamp(128px, 15vw, 220px);
 }
-.story-branch, .story-garland, .story-block__ornament { z-index: -1; }
-.story-branch { position: absolute; width: 25%; bottom: -10%; right: -18%; }
+.story-garland { z-index: -1; }
+.story-branch {
+  position: absolute; right: 0; bottom: 0; width: 25%;
+  z-index: 1; pointer-events: none;
+  /* Bruma's stems meet at (194, 509) in its 360 × 530 viewBox. */
+  translate: calc(100% * 166 / 360) calc(100% * 21 / 530);
+}
 .story-garland { position: absolute; width: min(50%, 270px); right: -5%; top: -12%; }
 body.neni-v3 .closing-note > .closing-garden, .footer-garden {
   position: absolute; inset: 0; pointer-events: none; z-index: 0;
@@ -509,7 +514,7 @@ body.neni-v3 .footer { position: relative; overflow: clip; }
   .manifesto-strip { padding-block: 3.7rem; }
   .manifesto-strip [data-plant] { width: min(35vw, 146px); top: 1%; }
   .manifesto-strip [data-mirror] { bottom: 1%; top: auto; }
-  .story-branch { right: -12%; width: 21%; }
+  .story-branch { width: 21%; }
   .story-garland { right: 22%; top: -2rem; width: min(39%, 150px); }
   .closing-garden > span { width: min(26vw, 118px); }
   .footer-garden > span { width: min(16vw, 63px); top: 0; }
