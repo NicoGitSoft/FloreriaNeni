@@ -36,6 +36,7 @@ infra/dev/.env
 node_modules/
 .medusa/
 dist/
+dist-vitrina/
 
 # Archivos comprimidos y respaldos locales
 *.zip
@@ -44,3 +45,4 @@ dist/
 # Operación local del taller
 /jornadas/
 *.dump
+*.tar.age

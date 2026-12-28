@@ -7,6 +7,8 @@ if [ "$(id -u)" -ne 0 ]; then
   exit 1
 fi
 
+: "${NENI_SSH_FROM:?Indica la IP o red de administración}"
+
 echo "1/5 -> Creando Swap de 2 GB si no existe..."
 if [ ! -e /swapfile ]; then
   fallocate -l 2G /swapfile
@@ -21,18 +23,13 @@ apt-get update
 apt-get install -y ufw fail2ban unattended-upgrades curl ca-certificates
 dpkg-reconfigure -f noninteractive unattended-upgrades
 
-echo "3/5 -> Configurando Firewall UFW (SSH + HTTPS exclusivo desde Cloudflare)..."
+echo "3/5 -> Configurando UFW para Cloudflare Tunnel sin abrir puertos web..."
 ufw default deny incoming
 ufw default allow outgoing
-ufw allow OpenSSH
-
-for ip in $(curl -fsSL https://www.cloudflare.com/ips-v4); do
-  ufw allow proto tcp from "$ip" to any port 443 comment 'Cloudflare IPv4 HTTPS'
-done
-for ip in $(curl -fsSL https://www.cloudflare.com/ips-v6); do
-  ufw allow proto tcp from "$ip" to any port 443 comment 'Cloudflare IPv6 HTTPS'
-done
-ufw --force enable
+ufw allow proto tcp from "$NENI_SSH_FROM" to any port "${NENI_SSH_PORT:-22}"
+ufw show added
+echo "Comprueba que tu acceso SSH actual esté permitido antes de activar UFW."
+ufw enable
 
 echo "4/5 -> Activando Fail2ban..."
 systemctl enable --now fail2ban
@@ -59,4 +56,4 @@ find "$DIR" -type f -name 'neni_*.dump' -mtime +14 -delete
 CRON
 chmod +x /etc/cron.daily/neni-pg-backup
 
-echo "VM endurecida y respaldos configurados."
+echo "Revisa ufw status y las reglas previas. El cron solo cubre PostgreSQL local. Configura la copia externa cifrada de datos y fotos."

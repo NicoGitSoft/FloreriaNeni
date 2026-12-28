@@ -3,6 +3,12 @@
 **/node_modules
 **/.medusa
 **/dist
+**/dist-vitrina
+**/.turbo
+**/.pnpm-store
+apps/backend/static
+**/*.age
+**/*.tar*
 **/.astro
 **/coverage
 **/*.log

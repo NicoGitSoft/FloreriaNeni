@@ -1,3 +1,4 @@
+name: prod
 services:
   postgres:
     image: postgres:15-alpine
@@ -50,17 +51,22 @@ services:
       NENI_BEHIND_CADDY: "true"
       NENI_ENABLE_REDIS_MODULES: "true"
       NENI_SKIP_STOREFRONT_ENV_WRITE: "true"
+      NENI_LOCAL_MEDIA: "true"
       MEDUSA_WORKER_MODE: shared
       MEDUSA_BACKEND_URL: https://${API_DOMAIN:?Falta API_DOMAIN}
-      DATABASE_URL: postgres://${POSTGRES_USER:?Falta POSTGRES_USER}:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Falta POSTGRES_DB}
+      MEDUSA_ADMIN_URL: https://${ADMIN_DOMAIN:?Falta ADMIN_DOMAIN}
+      DATABASE_URL: postgres://${POSTGRES_USER:?Falta POSTGRES_USER}:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Falta POSTGRES_DB}?ssl_mode=disable
       REDIS_URL: redis://:${REDIS_PASSWORD:?Falta REDIS_PASSWORD}@redis:6379
       STORE_CORS: https://${STORE_DOMAIN:?Falta STORE_DOMAIN},https://www.${STORE_DOMAIN:?Falta STORE_DOMAIN}
-      ADMIN_CORS: https://${API_DOMAIN:?Falta API_DOMAIN}
-      AUTH_CORS: https://${STORE_DOMAIN:?Falta STORE_DOMAIN},https://www.${STORE_DOMAIN:?Falta STORE_DOMAIN},https://${API_DOMAIN:?Falta API_DOMAIN}
+      ADMIN_CORS: https://${ADMIN_DOMAIN:?Falta ADMIN_DOMAIN}
+      AUTH_CORS: https://${ADMIN_DOMAIN:?Falta ADMIN_DOMAIN}
       JWT_SECRET: ${JWT_SECRET:?Falta JWT_SECRET}
       COOKIE_SECRET: ${COOKIE_SECRET:?Falta COOKIE_SECRET}
+    volumes:
+      - neni_media_prod:/app/apps/backend/.medusa/server/static
     networks:
       - neni_internal
+      - neni_api
     deploy:
       resources:
         limits:
@@ -71,25 +77,42 @@ services:
     restart: always
     depends_on:
       - medusa
-    ports:
-      - "80:80"
-      - "443:443"
     environment:
       API_DOMAIN: ${API_DOMAIN:?Falta API_DOMAIN}
-      ACME_EMAIL: ${ACME_EMAIL:?Falta ACME_EMAIL}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN:?Falta ADMIN_DOMAIN}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - neni_caddy_data:/data
-      - neni_caddy_config:/config
     networks:
-      - neni_internal
+      - neni_api
+      - neni_edge
+
+  # Only start after protecting the entire panel hostname with Cloudflare Access.
+  tunnel:
+    profiles: ["tunnel"]
+    image: ${CLOUDFLARED_IMAGE:-cloudflare/cloudflared:2026.12.2}
+    restart: unless-stopped
+    depends_on: [caddy]
+    command: ["tunnel", "--no-autoupdate", "run", "--token-file", "/run/secrets/tunnel"]
+    volumes:
+      - type: bind
+        source: /etc/neni/tunnel-token
+        target: /run/secrets/tunnel
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - neni_edge
 
 networks:
   neni_internal:
+    driver: bridge
+    internal: true
+  neni_api:
+    driver: bridge
+  neni_edge:
     driver: bridge
 
 volumes:
   neni_pg_prod:
   neni_redis_prod:
-  neni_caddy_data:
-  neni_caddy_config:
+  neni_media_prod:

@@ -65,15 +65,15 @@ module.exports = defineConfig({
   admin: {
     disable:
       process.env.DISABLE_MEDUSA_ADMIN === 'true' || workerMode === 'worker',
-    ...(process.env.MEDUSA_BACKEND_URL
-      ? { backendUrl: process.env.MEDUSA_BACKEND_URL }
+    ...(process.env.MEDUSA_ADMIN_URL || process.env.MEDUSA_BACKEND_URL
+      ? { backendUrl: process.env.MEDUSA_ADMIN_URL || process.env.MEDUSA_BACKEND_URL }
       : {}),
   },
   ...(enableRedisModules ? { featureFlags: { caching: true } } : {}),
   modules: [
     { resolve: './src/modules/reviews' },
-    // In development, the phone and dashboard must both reach the configured media origin.
-    ...(process.env.NODE_ENV !== 'production' && process.env.MEDUSA_BACKEND_URL ? [{
+    // Only public product photos belong on this origin. Keep the panel on its own host.
+    ...(process.env.MEDUSA_BACKEND_URL && (process.env.NODE_ENV !== 'production' || process.env.NENI_LOCAL_MEDIA === 'true') ? [{
       resolve: '@medusajs/medusa/file',
       options: {
         providers: [{

@@ -1,23 +1,44 @@
 {
-  email {$ACME_EMAIL}
+	admin off
+	auto_https off
 }
 
-{$API_DOMAIN} {
-  encode zstd gzip
+# Sin puertos publicados. Solo cloudflared debe enviar CF-Connecting-IP.
+(medusa) {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy medusa:9000 {
+		header_up X-Forwarded-Proto https
+		header_up X-Neni-Client-IP {http.request.header.CF-Connecting-IP}
+	}
+}
 
-  header {
-    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
-    X-Content-Type-Options "nosniff"
-    X-Frame-Options "DENY"
-    Referrer-Policy "strict-origin-when-cross-origin"
-    -Server
-  }
+http://{$API_DOMAIN}:8080 {
+	@store path /store/* /health
+	@photos {
+		method GET HEAD
+		path_regexp media (?i)^/static/[^/]+\.(webp|jpe?g|png|avif)$
+	}
+	handle @store {
+		import medusa
+	}
+	handle @photos {
+		import medusa
+	}
+	handle {
+		respond 404
+	}
+}
 
-  request_body {
-    max_size 10MB
-  }
-
-  reverse_proxy medusa:9000 {
-    header_up X-Neni-Client-IP {remote_host}
-  }
+# El panel y sus rutas de autenticación solo pasan por el origen privado de Access.
+http://{$ADMIN_DOMAIN}:8081 {
+	import medusa
 }
