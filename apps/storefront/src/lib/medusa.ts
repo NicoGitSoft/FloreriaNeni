@@ -1,15 +1,17 @@
 import { galleryPhotos } from "./productPhotos"
 
-const backendUrl =
+// In a static export only the server-side build may contact the workshop.
+const staticVisitor = !import.meta.env.SSR && import.meta.env.NENI_VITRINA
+const backendUrl = staticVisitor ? "" :
   (
     import.meta.env.PUBLIC_MEDUSA_BACKEND_URL ??
     "http://127.0.0.1:9000"
   ).replace(/\/$/, "")
 
-const publishableKey =
+const publishableKey = staticVisitor ? "" :
   import.meta.env.PUBLIC_MEDUSA_PUBLISHABLE_KEY
 
-if (!publishableKey) {
+if (!staticVisitor && !publishableKey) {
   throw new Error(
     "Falta PUBLIC_MEDUSA_PUBLISHABLE_KEY en apps/storefront/.env"
   )
@@ -34,6 +36,7 @@ async function medusaFetch<T>(
   path: string,
   options: MedusaFetchOptions = {}
 ): Promise<T> {
+  if (staticVisitor) throw new Error("La vitrina funciona sin conexión al taller.")
   const response = await fetch(
     `${backendUrl}${path}`,
     {
@@ -172,7 +175,7 @@ export type MedusaProduct = {
   variants?: MedusaVariant[]
 }
 
-export async function getProducts():
+export async function getProducts(requireComplete = false):
 Promise<MedusaProduct[]> {
   const chile =
     await getChileRegion()
@@ -195,6 +198,9 @@ Promise<MedusaProduct[]> {
       `/store/products?${params.toString()}`
     )
 
+  if (requireComplete && data.count !== data.products.length) {
+    throw new Error("El catálogo está paginado. Revisa el límite antes de publicar la vitrina.")
+  }
   return data.products
 }
 

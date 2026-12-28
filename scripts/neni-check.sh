@@ -9,7 +9,7 @@ git diff --check
 git diff --cached --check
 
 echo "→ pruebas de tienda, taller y pagos simulados"
-node --test scripts/neni-v3-smoke.test.mjs scripts/neni-webpay.test.mjs
+node --test scripts/neni-v3-smoke.test.mjs scripts/neni-webpay.test.mjs scripts/neni-hosting.test.mjs
 pnpm neni:test:unit
 
 echo "→ storefront typecheck"

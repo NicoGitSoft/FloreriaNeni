@@ -1,5 +1,14 @@
 ---
 import { instagram, whatsapp, workshopEmail } from "../lib/contact"
+import type { Showcase } from "../lib/showcase"
+
+interface Props { showcase?: Showcase }
+const { showcase } = Astro.props
+function journalLink(file: string) {
+  const handle = file.slice(0, -2)
+  if (showcase && !showcase.products.some(product => product.handle === handle)) return "#flores"
+  return "?producto=" + handle + "#flores"
+}
 
 const photos = [
   ["jardin-mix-1", "Jardín Mix"], ["pink-neni-1", "Pink Neni"],
@@ -54,9 +63,9 @@ const topics = [
       @florerianeni
     </a>
   </div>
-  <div id="workshop-photos" aria-labelledby="photos-title" role="group">
+  <div id="workshop-photos" aria-labelledby="photos-title" role="group" data-static-gallery={showcase ? "true" : undefined}>
     {photos.map(([file, title]) =>
-      <a href={"?producto=" + file.slice(0, -2) + "#flores"}>
+      <a href={journalLink(file)}>
         <img src={"/images/products/vitrina/" + file + "_IA.webp"} alt={title} width="400" height="400" loading="lazy" />
       </a>)}
   </div>
@@ -105,7 +114,7 @@ const topics = [
       document.querySelector("#photos-title")!.textContent = "En Instagram"
     } catch { /* Keep local photos when the CDN link is unavailable. */ }
   }, { rootMargin: "300px" })
-  observer.observe(gallery)
+  if (!gallery.dataset.staticGallery) observer.observe(gallery)
 </script>
 
 <style>

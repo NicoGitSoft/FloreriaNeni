@@ -2,6 +2,7 @@
 import CheckoutPage from "../components/CheckoutPage"
 import "../styles/storefront.css"
 import "../styles/v3-refinements.css"
+if (process.env.NENI_VITRINA === "true") return Astro.redirect("/#flores")
 ---
 
 <!doctype html>

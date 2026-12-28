@@ -1,5 +1,6 @@
 ---
 import "../styles/storefront.css"
+if (process.env.NENI_VITRINA === "true") return Astro.redirect("/#flores")
 ---
 <!doctype html>
 <html lang="es-CL">

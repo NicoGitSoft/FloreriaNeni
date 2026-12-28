@@ -5,7 +5,7 @@
     "**/*"
   ],
   "exclude": [
-    "dist"
+    "dist", "dist-vitrina"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",

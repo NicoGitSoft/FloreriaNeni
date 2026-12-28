@@ -2,8 +2,11 @@
 import "../styles/commerce.css"
 import Contact from "../components/Contact.astro"
 import Storefront from "../components/Storefront"
+import { whatsapp } from "../lib/contact"
+import { buildShowcase } from "../lib/showcase"
 import "../styles/storefront.css"
 import "../styles/v3-refinements.css"
+const showcase = process.env.NENI_VITRINA === "true" ? await buildShowcase() : undefined
 ---
 
 <!doctype html>
@@ -49,7 +52,9 @@ import "../styles/v3-refinements.css"
           <a href="#contacto">Contacto</a>
         </nav>
       </details>
-      <div class="header-cart-slot" id="cart-header-slot" aria-live="polite"></div>
+      <div class="header-cart-slot" id="cart-header-slot" aria-live="polite">
+        {showcase && <a class="showcase-chat" href={whatsapp("Hola, Neni. Quiero consultar por un ramo.")}>WhatsApp</a>}
+      </div>
     </header>
 
     <main id="contenido">
@@ -92,7 +97,8 @@ import "../styles/v3-refinements.css"
           </div>
           <div class="watercolor-divider" aria-hidden="true"><span data-plant="nomeolvides"></span></div>
         </header>
-        <Storefront client:load />
+        {showcase && <p class="showcase-notice">Precios de referencia al {showcase.date}. Confirma disponibilidad, precio y entrega por WhatsApp con el taller.</p>}
+        <Storefront client:load showcase={showcase} />
       </section>
 
       <section class="story-block" data-floral-scene id="neni" aria-labelledby="story-title">
@@ -112,7 +118,7 @@ import "../styles/v3-refinements.css"
         </div>
       </section>
 
-      <Contact />
+      <Contact showcase={showcase} />
 
       <section class="closing-note" data-floral-scene aria-labelledby="closing-title">
         <div class="closing-garden" aria-hidden="true">

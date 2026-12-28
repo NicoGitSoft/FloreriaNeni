@@ -8,7 +8,8 @@ import {
   getProducts, getRatings, getSeason, type ProductRating, type MedusaProduct,
 } from "../lib/medusa"
 import { useBouquetGallery } from "./useBouquetGallery"
-import { useCart } from "./CartContext"
+import type { useCart } from "./CartContext"
+import type { Showcase } from "../lib/showcase"
 
 const herbarium = "/images/botanical/acuarela/"
 const dividers = ["azahar", "malvas", "guirnalda", "amapolas", "jazmin", "nomeolvides", "glicina", "ramillete"]
@@ -32,13 +33,17 @@ function searchable(text: string) {
   return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
 }
 
-export default function ProductGrid() {
+type CatalogProps =
+  | { cart: ReturnType<typeof useCart>; showcase?: never }
+  | { showcase: Showcase; cart?: never }
+
+export default function ProductGrid({ cart, showcase }: CatalogProps) {
   const [search, setSearch] = useState("")
   const [order, setOrder] = useState("original")
   const [closed, setClosed] = useState<string[]>([])
   const [ratings, setRatings] = useState(new Map<string, ProductRating>())
-  const [products, setProducts] = useState<MedusaProduct[]>([])
-  const [loading, setLoading] = useState(true)
+  const [products, setProducts] = useState<MedusaProduct[]>(showcase?.products ?? [])
+  const [loading, setLoading] = useState(!showcase)
   const [error, setError] = useState<string | null>(null)
   const [selected, setSelected] = useState<MedusaProduct | null>(null)
   const quickImages = selected ? productPhotos(selected) : []
@@ -46,9 +51,11 @@ export default function ProductGrid() {
   const [tones, setTones] = useState<Record<string, FloralTone>>({})
   const dialogRef = useRef<HTMLDialogElement>(null)
   const openerRef = useRef<HTMLButtonElement | null>(null)
-  const { addItem, busy, error: cartError } = useCart()
+  const busy = cart?.busy
+  const cartError = cart?.error
 
   useEffect(() => {
+    if (showcase) return
     let active = true
     getSeason().then(data => {
       if (active) setClosed(data.unavailable)
@@ -65,7 +72,7 @@ export default function ProductGrid() {
       if (active) setError(err instanceof Error ? err.message : "No fue posible cargar el catálogo.")
     }).finally(() => { if (active) setLoading(false) })
     return () => { active = false }
-  }, [])
+  }, [showcase])
 
   useEffect(() => {
     const syncToUrl = () => {
@@ -133,7 +140,8 @@ export default function ProductGrid() {
   const selectedPrice = selected ? getProductPrice(selected) : undefined
 
   if (loading) return <p className="catalog-feedback" role="status">Estamos preparando las flores del taller…</p>
-  if (error) return <p className="catalog-feedback" role="alert">No pudimos cargar el catálogo desde el taller. Verifica la conexión con Medusa y vuelve a intentarlo.</p>
+  if (error) return <p className="catalog-feedback" role="alert">No pudimos cargar la colección.{" "}
+    <a href={whatsapp("Hola, Neni. ¿Qué ramos tienen disponibles?")}>Consultar por WhatsApp</a></p>
   if (!products.length) return <p className="catalog-feedback">Pronto florecerán nuevos diseños por aquí.</p>
 
   return (
@@ -187,10 +195,12 @@ export default function ProductGrid() {
                   {product.description && <p className="product-card__description">{product.description}</p>}
                   <div className="product-card__footer">
                     <strong>{price === undefined ? "Consultar" : formatCLP(price)}</strong>
+                    {showcase ? <a className="showcase-chat" aria-label={`Consultar por ${product.title} en WhatsApp`}
+                      href={whatsapp(`Hola, Neni. Me interesa el ramo ${product.title}. ¿Qué fechas tienen disponibles?`)}>Consultar</a> :
                     <button type="button" disabled={offSeason || !variantId || busy}
-                      onClick={() => { if (variantId) void addItem(variantId, 1) }}>
+                      onClick={() => { if (variantId) void cart.addItem(variantId, 1) }}>
                       {offSeason ? "Fuera de temporada" : busy ? "Agregando…" : "Agregar +"}
-                    </button>
+                    </button>}
                   </div>
                 </div>
               </article>
@@ -274,10 +284,10 @@ export default function ProductGrid() {
                 {selected.description && <p>{selected.description}</p>}
                 {selectedScore && <BouquetReviews key={selected.id} score={selectedScore} />}
                 <strong>{formatCLP(selectedPrice)}{selectedPrice !== undefined && <small> CLP</small>}</strong>
-                <button type="button" disabled={closed.includes(selected.handle) || !getProductVariantId(selected) || busy} onClick={() => {
+                {cart && <button type="button" disabled={closed.includes(selected.handle) || !getProductVariantId(selected) || busy} onClick={() => {
                   const variant = getProductVariantId(selected)
-                  if (variant) void addItem(variant, 1)
-                }}>{closed.includes(selected.handle) ? "Fuera de temporada" : busy ? "Agregando…" : "Agregar al carrito +"}</button>
+                  if (variant) void cart.addItem(variant, 1)
+                }}>{closed.includes(selected.handle) ? "Fuera de temporada" : busy ? "Agregando…" : "Agregar al carrito +"}</button>}
                 <a className="ask-workshop" href={whatsapp(`Hola, Neni. Me gustaría consultar por el ramo ${selected.title}.`)}
                   target="_blank" rel="noopener noreferrer">Consultar este ramo por WhatsApp</a>
               </div>

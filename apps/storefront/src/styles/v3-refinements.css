@@ -237,6 +237,21 @@ body.neni-v3 .product-card__footer button:focus-visible {
   box-shadow: 0 8px 20px rgba(80,49,59,.16);
 }
 body.neni-v3 .product-card__footer button:active { transform: scale(.975); }
+
+.showcase-notice { max-width: 65ch; margin: 1rem auto; color: var(--neni-green); text-align: center; }
+body.neni-v3 .showcase-chat {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: var(--neni-green);
+  color: white;
+  border-radius: 2px 18px;
+  padding: .6rem .8rem;
+  font-size: .8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+body.neni-v3 .showcase-chat:hover { background: var(--neni-wine); }
 body.neni-v3 .product-card .product-card__media:hover,
 body.neni-v3 .product-card .product-card__media:focus-visible { box-shadow: 0 6px 24px rgba(67,42,44,.13); }
 body.neni-v3 :is(.product-card__media, .product-card__footer button, .neni-dialog button, .brand, .navigation a):focus-visible {

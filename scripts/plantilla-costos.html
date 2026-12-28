@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Florería Neni · Presupuesto de alojamiento</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#faf7ef;color:#243e32;font:16px/1.5 system-ui;max-width:1190px;padding:clamp(14px,4vw,56px)}
+header{border-bottom:1px solid #dfc8b9}h1,h2{font:normal clamp(30px,4vw,48px)/1.1 Georgia;margin:12px 0}h2{font-size:27px;margin-top:30px}p{max-width:85ch}
+small,b,caption{color:#773644}small{letter-spacing:.13em;font-size:12px}form,section{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr))}
+section{margin-top:24px}article{background:#f1e4de;padding:18px;border-radius:3px 26px}b{font:normal 31px/1.4 Georgia;display:block}
+label{font-size:14px;display:flex;flex-direction:column;justify-content:end}input,button{font:inherit;padding:8px;border:1px solid #b7b8a8;color:inherit;background:#fffdf9;border-radius:4px;margin-top:4px}
+button{cursor:pointer;background:#284636;color:white;border:none;padding:10px 14px}div{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:11px 9px;border-bottom:1px solid #e1d7c8;text-align:right;white-space:nowrap}th:first-child{text-align:left}tbody tr:first-child,tbody tr:nth-child(5){background:#e4eddf}
+#warning{color:#8f1737}footer{font-size:14px;border-top:1px solid #dfc8b9;margin-top:24px}a{color:inherit}
+@media print{body{padding:0}form{grid-template-columns:repeat(4,1fr)}table{font-size:10px}button{display:none}div{overflow:visible}h2{break-after:avoid}}
+</style>
+<header><small>FLORERÍA NENI &nbsp; / &nbsp; SANTIAGO &nbsp; · &nbsp; 28 DIC 2026</small>
+<h1>¿Cuándo conviene pagar por un servidor?</h1>
+<p>Empezaría con la colección en Cloudflare Pages y pedidos por WhatsApp. Para un carrito en línea, cotizaría EcoHosting XS y comprobaría el cupo real en Santiago de Vultr. La infraestructura por sí sola no habilita cobros.</p></header>
+<p role="alert" id="warning"></p>
+<main>
+<section id="summary" aria-live="polite"></section>
+<h2>Presupuesto en pesos chilenos</h2>
+<div tabindex="0"><table>
+<thead><tr><th>Opción</th><th>Hosting / mes</th><th>1 año</th><th>2 años</th><th>3 años</th><th>1 año con pauta</th><th>Ramos extra / mes</th></tr></thead>
+<tbody id="plans"></tbody></table></div>
+<p>Los años incluyen dominio y extras. Solo la penúltima columna suma publicidad. Los ramos extra cubren el alojamiento frente a Pages con el margen que indiques. El valor inicial del margen es ilustrativo. La pauta, el trabajo de administración y otros costos pueden cambiar.</p>
+<h2>Escenario de visitas</h2>
+<p id="traffic"></p>
+<p>Estas cifras son hipótesis de conversión y concentración. Una sesión puede ser una visita repetida. Las ventas del evento se calculan aparte, sin suponer que ocurrieron todas el mismo día.</p>
+<h2>Ajusta los supuestos</h2>
+<form id="fields"></form>
+<p><button type="reset" form="fields">Restablecer</button> <button onclick="window.print()">Imprimir o guardar en PDF</button></p>
+</main>
+<footer><p>Funciona sin conexión y no envía datos. Las tarifas se mantienen constantes. Confirma IVA, cambio, contratos y capacidad antes de pagar. Oracle depende de cupo y puede recuperar recursos inactivos. El plan Vultr de 4 GB no figuró disponible al consultar. El importe de EcoHosting es publicado, edítalo según la cotización final.</p>
+<p><a href="https://github.com/NicoGitSoft/FloreriaNeni/blob/v3.1/docs/HOSTING_NENI.md">Ver fuentes, decisiones y pruebas en el proyecto</a></p></footer>
+<script>
+/* modelo */
+const form = document.querySelector("form")
+const n = (x, digits=0) => x.toLocaleString("es-CL", {maximumFractionDigits:digits})
+const clp = x => "$" + n(x)
+for (const [key,[initial,label,min,max]] of Object.entries(inputs)) {
+  const field = document.createElement("label")
+  field.textContent = label
+  const input = document.createElement("input")
+  Object.assign(input,{name:key,type:"number",step:"any",defaultValue:String(initial),min, max:max??1e9, required:true})
+  field.append(input)
+  form.append(field)
+}
+function render(){
+  const warning = document.querySelector("#warning")
+  const ok = form.checkValidity()
+  warning.textContent = ok ? "" : "Completa los valores dentro del rango. Los resultados están en pausa."
+  for(const id of ["plans","summary","traffic"]) document.getElementById(id).hidden = !ok
+  if (!ok) return
+  const t = estimate(Object.fromEntries([...form.elements].filter(x=>x.name).map(x=>[x.name,x.valueAsNumber])))
+  document.querySelector("#plans").innerHTML = t.plans.map(p=>"<tr><th>"+p.name+"</th>"+[p.hosting,p.year,p.two,p.three,p.annualWithAds].map(x=>"<td>"+clp(x)+"</td>").join("")+"<td>"+n(p.extraOrders)+"</td></tr>").join("")
+  document.querySelector("#summary").innerHTML = [
+    [clp(t.ads/12),"Pauta mensual media"],[t.perOrder===null?"Sin dato":clp(t.perOrder),"Pauta por pedido atribuido"],
+    [n(t.weekly,1),"Sesiones por semana"],[n(t.active,2),"Sesiones activas medias en la punta"],
+  ].map(([x,y])=>"<article><b>"+x+"</b>"+y+"</article>").join("")
+  document.querySelector("#traffic").textContent = "Semana con pauta · "+n(t.weeklyVisitors)+" visitantes estimados. San Valentín · "+n(t.eventVisitors)+" visitantes y "+n(t.campaign)+" sesiones durante el evento. En los 15 minutos más activos iniciarían "+n(t.arrivals,1)+" sesiones. Con catálogo dinámico serían "+n(t.readsPerSecond,3)+" lecturas iniciales por segundo en promedio. La vitrina estática sirve las fichas sin llamar a Medusa."
+}
+form.oninput=render
+form.onreset=()=>setTimeout(render)
+form.onsubmit=e=>e.preventDefault()
+render()
+</script>
+</html>

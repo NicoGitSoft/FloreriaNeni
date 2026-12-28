@@ -4,6 +4,7 @@ import { CartProvider, useCart } from "./CartContext"
 import { Coupon } from "./Coupon"
 import ProductGrid from "./ProductGrid"
 import { formatCLP } from "../lib/medusa"
+import type { Showcase } from "../lib/showcase"
 
 function CartExperience() {
   const { cart, itemCount, loading, busy, error, updateItem, removeItem } = useCart()
@@ -87,11 +88,16 @@ function CartExperience() {
   )
 }
 
-export default function Storefront() {
+function LiveCatalog() {
+  return <ProductGrid cart={useCart()} />
+}
+
+export default function Storefront({ showcase }: { showcase?: Showcase }) {
+  if (showcase) return <ProductGrid showcase={showcase} />
   return (
     <CartProvider>
       <CartExperience />
-      <ProductGrid />
+      <LiveCatalog />
     </CartProvider>
   )
 }
