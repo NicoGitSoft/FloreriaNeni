@@ -4,7 +4,7 @@
 
 ## 1. Publicar una vitrina sin VM
 
-Esta es la opción recomendada para empezar. El taller edita los productos en su Medusa local y genera una carpeta que funciona con la laptop apagada. El servicio web no guarda solicitudes de compra. La persona confirma el pedido con Neni por WhatsApp.
+Esta es la opción de contingencia o de atención manual. Para ensayar Medusa en Oracle con Pages, seguir la sección 2. El taller edita los productos en su Medusa local y genera una carpeta que funciona con la laptop apagada. El servicio web no guarda solicitudes de compra. La persona confirma el pedido con Neni por WhatsApp.
 
 1. Sigue la sección de inicio local del [README](../README.md). Con PostgreSQL, Redis y catálogo inicializados, inicia `pnpm neni:dev` una sola vez. Si Medusa ya está en 9000 no levantes una segunda instancia. La clave publicable y la URL de la API en `apps/storefront/.env` deben corresponder al taller.
 2. En otra terminal, desde la raíz, genera y previsualiza el resultado.
@@ -89,12 +89,12 @@ El contenedor trabaja en `.medusa/server` compilado, por eso usa los archivos JS
 
 ## 3. Respaldar, descargar y recuperar
 
-**Sí, puedes descargar manualmente una copia.** Separaría la imagen de la VM y la copia portable de datos. Una instantánea desde el panel del proveedor sirve antes de cambios grandes. La exportación de una VM completa depende del proveedor, el formato y el plan. Confirmar precio y posibilidad de descarga. Para poder salir incluso sin exportar la VM se necesitan repositorio y revisión, imagen de aplicación, configuración y secretos en bóveda aparte, PostgreSQL, fotos y DNS. Las imágenes de catálogo versionadas ya van en el repositorio. Los trabajos pendientes de Redis requieren drenaje y conciliación independiente.
+**[Procedimiento completo de recuperación, Pi, SFTP, cron, imágenes y pruebas](RECUPERACION_NENI.md).** Separaría la imagen de la VM y la copia portable de datos. Una instantánea desde el panel del proveedor sirve antes de cambios grandes. La exportación de una VM completa depende del proveedor, el formato y el plan. Confirmar precio y posibilidad de descarga. Para poder salir incluso sin exportar la VM se necesitan repositorio y revisión, imagen de aplicación, configuración y secretos en bóveda aparte, PostgreSQL, fotos y DNS. Las imágenes de catálogo versionadas ya van en el repositorio. Los trabajos pendientes de Redis requieren drenaje y conciliación independiente.
 
 ### Copia cifrada con age
 
 1. En el **equipo de recuperación**, con age instalado, ejecutar una vez `age-keygen -o neni-privada.txt` y `age-keygen -y neni-privada.txt > destinatarios.txt` fuera de Git. Conservar dos copias protegidas de la identidad privada separadas del servidor. Solo el archivo público de destinatarios va a la VM.
-2. En la VM instalar age, Docker, tar y utilidades GNU. Configurar rclone si se va a usar almacenamiento externo. Usar un directorio protegido con disco cifrado y espacio para temporales. En lo posible pausar escrituras, subidas y borrados durante la copia. El dump de PostgreSQL es consistente, pero no forma una transacción conjunta con los archivos.
+2. En la VM instalar age, Docker, tar, util-linux (flock) y utilidades GNU. Configurar rclone si se va a usar almacenamiento externo. Usar un directorio protegido con disco cifrado y espacio para temporales. En lo posible pausar escrituras, subidas y borrados durante la copia. El dump de PostgreSQL es consistente, pero no forma una transacción conjunta con los archivos.
 3. Desde el repositorio, con acceso a Docker, elegir copia manual o remota.
 
 ```bash
@@ -109,10 +109,11 @@ NENI_BACKUP_REMOTE=externo:neni-privado/diarios bash scripts/neni-backup.sh /var
 bash scripts/neni-restore-test.sh ARCHIVO.tar.age /ruta/neni-privada.txt
 ```
 
-El ensayo verifica integridad, extrae fotos y ejecuta pg_restore completo contra un PostgreSQL 15 nuevo sin red. Cuenta productos y pedidos, luego elimina el contenedor desechable y los temporales. No sustituye una restauración del servicio completo. Para recuperar de verdad usar una máquina limpia, con escrituras y notificaciones detenidas, verificar los archivos y restaurar **en volúmenes nuevos**, nunca encima de la única copia.
+El ensayo verifica integridad, extrae fotos y ejecuta pg_restore completo contra un PostgreSQL 15 nuevo sin red. Cuenta productos, pedidos, clientes, identidades, carritos y operadores, luego elimina el contenedor desechable y los temporales. No sustituye una restauración del servicio completo. Para recuperar de verdad usar una máquina limpia, con escrituras y notificaciones detenidas, verificar los archivos y restaurar **en volúmenes nuevos**, nunca encima de la única copia.
 
 ```bash
 # Solo en el equipo aislado de recuperación, usando un directorio vacío fuera de Git
+set -euo pipefail
 umask 077
 age -d -i /ruta/neni-privada.txt ARCHIVO.tar.age | tar -C /ruta/recuperacion -xf -
 (cd /ruta/recuperacion && sha256sum -c SHA256SUMS)
@@ -120,6 +121,9 @@ age -d -i /ruta/neni-privada.txt ARCHIVO.tar.age | tar -C /ruta/recuperacion -xf
 neni_prod up -d --wait postgres redis
 neni_prod exec -T postgres sh -ec 'exec pg_restore --no-owner --no-acl --exit-on-error -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < /ruta/recuperacion/db.dump
 neni_prod run --rm --no-deps -T medusa tar --no-same-owner -xf - -C static < /ruta/recuperacion/media.tar
+# Solo con integraciones y conexiones externas aisladas hasta conciliar
+neni_prod up -d --no-build --wait medusa caddy
+neni_prod exec medusa curl -fsS http://127.0.0.1:9000/health
 ```
 
 Antes de reabrir, validar conteos también con el libro de pedidos, revisar precios y fotos, cuentas, inventario, colas y conciliación con pagos externos. No reintentar cobros a ciegas. Cambiar la ruta del túnel solo después de verificar la instancia aislada. El sitio de emergencia es la última vitrina de Pages. Si falla un cambio, volver a esa vitrina y restaurar la imagen compatible con el esquema de datos. No usar `docker compose down -v` en producción.
@@ -131,7 +135,7 @@ Antes de reabrir, validar conteos también con el libro de pedidos, revisar prec
   20 3 * * * NENI_BACKUP_REMOTE=externo:neni-privado/diarios /bin/bash /opt/neni/scripts/neni-backup.sh /var/backups/neni /etc/neni/destinatarios.txt
   ```
 - Programar retención local y externa por separado. El script cifrado no borra copias anteriores. Punto de partida de 7 locales y 30 externas, restringir borrado y habilitar retención protegida en destino. Vigilar disco, antigüedad, tamaño y costo. Recuperación mensual completa, antes de campañas y tras cambios de versión. Dos copias semanales del proveedor no bastan.
-- Objetivos para laboratorio, hasta 24 h de datos y 4 h de recuperación. Para pedidos reales, proponer a Denise como máximo 15 min de pérdida y 2 h de recuperación. Implementar archivado continuo de WAL y recuperación a un instante, fotos replicadas y simulacro cronometrado antes de comprometerlos. Una copia al día no alcanza ese objetivo.
+- Objetivo de recuperación en una noche (8 horas). En laboratorio se admite un día de datos si la extracción diaria funciona. Para pedidos reales, implementar y probar recuperación a un punto en el tiempo con copia física base y WAL externos. Objetivo de pérdida máxima de 15 minutos. Si el requisito es cero, se necesita persistencia síncrona independiente antes de confirmar.
 - Antes de cada campaña verificar vencimientos de dominio, TLS, espacio, alertas externas de disponibilidad, tiempos, 5xx, restricciones de API, límites del proveedor y canal manual de WhatsApp. Documentar responsables de pausa de anuncios, atención, inventario y recuperación.
 
-**Alcance comprobado en laboratorio.** Se validó Compose incluyendo el perfil opcional, sintaxis de Caddy y rutas contra un origen de prueba, Medusa compilado en modo producción contra PostgreSQL y Redis aislados, generación de vitrina y recuperación de una base de 17 productos, cero órdenes y un archivo de prueba en un contenedor que simuló las fotos. Falta construir y probar la imagen final en la arquitectura elegida, verificar el túnel, identidad, DNS, subida real de fotos, copia remota, métricas desde Chile y recuperación completa. Ninguna tarea de la VM ni cuenta externa se activó.
+**Alcance probado.** Se validaron el perfil Compose, la configuración de Caddy con origen de prueba y la generación de vitrina. [Resultados del ensayo de Medusa, SFTP y QEMU](RECUPERACION_NENI.md#evidencia-de-laboratorio). Faltan el build final por arquitectura, el circuito de checkout y reembolso, identidad externa, túnel, DNS, mediciones desde Chile y restauración en una segunda VM. No hay servicios externos ni cron activados.

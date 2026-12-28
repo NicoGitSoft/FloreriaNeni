@@ -7,6 +7,8 @@ recipient="${2:?Indica archivo de destinatarios age}"
 project="${NENI_PROJECT:-prod}"
 [[ -r "$recipient" ]] || exit 1
 mkdir -p "$dir"
+exec 9>"$dir/.lock"
+flock -n 9 || { echo "Ya hay una copia en curso" >&2; exit 1; }
 tmp=$(mktemp -d "$dir/.neni.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 container() {
@@ -28,7 +30,15 @@ docker inspect -f '{{.Image}}' "$api" > "$tmp/image-id"
 (cd "$tmp" && sha256sum db.dump media.tar image-id > SHA256SUMS)
 tar -C "$tmp" -cf - db.dump media.tar image-id SHA256SUMS | age -R "$recipient" -o "$tmp/backup.age"
 name="neni-$(date -u +%Y%m%dT%H%M%SZ)-${tmp##*.}.tar.age"
+# El lector SFTP solo recibe el archivo cifrado y su manifiesto, nunca los temporales.
+digest=$(sha256sum < "$tmp/backup.age")
+printf '%s %s %s\n' "${digest%% *}" "$(stat -c %s "$tmp/backup.age")" "$name" > "$tmp/latest"
+if [[ -n "${NENI_READER_GROUP:-}" ]]; then
+  chgrp "$NENI_READER_GROUP" "$tmp/backup.age" "$tmp/latest"
+  chmod 640 "$tmp/backup.age" "$tmp/latest"
+fi
 mv "$tmp/backup.age" "$dir/$name"
+mv -f "$tmp/latest" "$dir/latest"
 echo "$dir/$name"
 if [[ -n "${NENI_BACKUP_REMOTE:-}" ]]; then
   rclone copyto --immutable "$dir/$name" "${NENI_BACKUP_REMOTE%/}/$name"

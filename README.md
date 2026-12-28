@@ -128,7 +128,8 @@ Con una **base local descartable** y Medusa iniciado, `pnpm neni:test:store` cre
 [Investigación de hosting, costos en Chile y mediciones](docs/HOSTING_NENI.md) · [Guía de publicación y recuperación](docs/PRODUCTION_CHILE_GUIDE.md)
 
 - Con Medusa local inicializado y encendido, `pnpm neni:vitrina` genera `apps/storefront/dist-vitrina` para Pages con precios de referencia, contacto por WhatsApp y sin carrito. Una vez publicada, la laptop puede apagarse. Reconstruir y volver a publicar tras cada cambio. La salida normal `dist` necesita API en línea.
-- `pnpm neni:costos` compara gasto, pauta y demanda. `node scripts/neni-costos.mjs --html > Presupuesto-Neni.html` genera la calculadora interactiva local. `pnpm neni:medir` hace una prueba de lectura únicamente en Medusa local de laboratorio.
+- `pnpm neni:costos` compara infraestructura, demanda y transferencias. `node scripts/neni-costos.mjs --html > Arquitectura-Neni.html` genera el informe interactivo local con [preguntas de ingeniería](docs/PREGUNTAS_INFRA.md). `pnpm neni:medir` prueba lecturas en Medusa local de laboratorio.
+- `pnpm neni:backup` descarga por SFTP la copia cifrada más reciente al equipo de casa, tras [configurar servidor, claves y receptor](docs/RECUPERACION_NENI.md). No activa ningún cron. Para ensayar la restauración usa `bash scripts/neni-restore-test.sh ARCHIVO.tar.age /ruta/privada.txt`.
 
 - `infra/dev/.env` contiene la conexión de desarrollo. `apps/backend/.env` contiene DATABASE_URL, REDIS_URL, CORS, JWT_SECRET y COOKIE_SECRET. Nunca publiques estos valores.
 - `apps/storefront/.env` solo debe contener la URL pública y la clave publicable de tienda. En hosting estático, las variables quedan incorporadas al compilar.

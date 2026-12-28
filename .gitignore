@@ -46,3 +46,6 @@ dist-vitrina/
 /jornadas/
 *.dump
 *.tar.age
+*.tar.age.part*
+*.qcow2
+*.oci

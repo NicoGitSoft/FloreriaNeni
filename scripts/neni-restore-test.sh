@@ -22,4 +22,10 @@ for i in {1..60}; do
   sleep 1
 done
 docker exec -i "$pg" pg_restore -U postgres --no-owner --no-acl --exit-on-error -d postgres < "$tmp/db.dump"
-docker exec "$pg" psql -U postgres -v ON_ERROR_STOP=1 -c 'SELECT count(*) AS productos FROM product;' -c 'SELECT count(*) AS pedidos FROM "order";'
+docker exec "$pg" psql -U postgres -v ON_ERROR_STOP=1 \
+  -c 'SELECT (SELECT count(*) FROM product) AS productos,
+             (SELECT count(*) FROM "order") AS pedidos,
+             (SELECT count(*) FROM customer) AS clientes,
+             (SELECT count(*) FROM auth_identity) AS identidades,
+             (SELECT count(*) FROM cart) AS carritos,
+             (SELECT count(*) FROM "user") AS operadores;'

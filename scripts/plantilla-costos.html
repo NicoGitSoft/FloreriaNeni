@@ -2,67 +2,212 @@
 <html lang="es-CL">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Florería Neni · Presupuesto de alojamiento</title>
+<title>Florería Neni · Infraestructura y recuperación</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#faf7ef;color:#243e32;font:16px/1.5 system-ui;max-width:1190px;padding:clamp(14px,4vw,56px)}
-header{border-bottom:1px solid #dfc8b9}h1,h2{font:normal clamp(30px,4vw,48px)/1.1 Georgia;margin:12px 0}h2{font-size:27px;margin-top:30px}p{max-width:85ch}
-small,b,caption{color:#773644}small{letter-spacing:.13em;font-size:12px}form,section{display:grid;gap:15px;grid-template-columns:repeat(auto-fit,minmax(min(208px,100%),1fr))}
-section{margin-top:24px}article{background:#f1e4de;padding:18px;border-radius:3px 26px}b{font:normal 31px/1.4 Georgia;display:block}
-label{font-size:14px;display:flex;flex-direction:column;justify-content:end}input,button{font:inherit;padding:8px;border:1px solid #b7b8a8;color:inherit;background:#fffdf9;border-radius:4px;margin-top:4px}
-button{cursor:pointer;background:#284636;color:white;border:none;padding:10px 14px}div{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:11px 9px;border-bottom:1px solid #e1d7c8;text-align:right;white-space:nowrap}th:first-child{text-align:left}tbody tr:first-child,tbody tr:nth-child(5){background:#e4eddf}
-#warning{color:#8f1737}footer{font-size:14px;border-top:1px solid #dfc8b9;margin-top:24px}a{color:inherit}
-@media print{body{padding:0}form{grid-template-columns:repeat(4,1fr)}table{font-size:10px}button{display:none}div{overflow:visible}h2{break-after:avoid}}
+:root{--ink:#173e36;--berry:#8b3d4e;--line:#dadcd0;--paper:#fffdf8;--tint:#f6e7e1}
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1110px,92%);margin:auto;padding:24px 0}
+header,footer{border-bottom:1px solid var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:10px;justify-content:space-between}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px}a{color:var(--berry);text-underline-offset:.2em}
+nav a{text-decoration:none;font-size:14px}a:hover{text-decoration:underline}
+h1,h2,h3{font:normal clamp(29px,4vw,41px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:12px 0 16px}
+h1{font-size:clamp(38px,5vw,60px)}h1 i{color:var(--berry)}h3{font-size:26px}
+small,.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--berry)}
+p{margin:10px 0;max-width:92ch}section{padding:32px 0;border-bottom:1px solid var(--line)}
+.lead{padding-top:12px}.tiles,.flow,.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));margin:20px 0}
+article,.paper{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:20px;min-width:0}
+article strong{font:bold 23px Georgia,serif;display:block;margin:6px 0}article p,.note,footer,nav{font-size:14px}
+article:first-child{background:var(--ink);color:#fffefa}article:first-child small{color:#ffcfba}
+#map{background:#e6eee5;padding:26px;border-radius:16px;margin:18px 0}
+.flow{gap:36px;grid-template-columns:1fr 1.15fr 1fr;margin-bottom:8px}.flow div{position:relative;padding:16px;background:var(--paper);border-radius:10px}
+.flow div+div:before{position:absolute;content:'→';left:-30px;top:34%;font-size:24px}
+.flow b{display:block;margin-bottom:5px}#map p{max-width:100%}
+.route{padding:12px 0 0;display:flex;gap:10px 25px;flex-wrap:wrap;font-size:14px}
+details{margin:10px 0;background:var(--paper);border:1px solid var(--line);border-radius:9px}
+summary{cursor:pointer;font-weight:600;padding:13px 16px}details p,details .fields{margin:0 16px 16px}
+label{display:flex;flex-direction:column;justify-content:end;gap:5px;font-size:14px}
+input,select,button{font:inherit;padding:10px 12px;border-radius:7px;border:1px solid #96a89b;color:inherit;max-width:100%;min-width:0}
+input:invalid{border-color:#ac3e27;background:#fff1eb}button{cursor:pointer;background:var(--ink);color:white;font-size:14px}
+button[aria-pressed=true]{background:var(--berry)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;background:var(--paper);width:100%;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:12px;border-bottom:1px solid var(--line)}th:first-child{text-align:left}
+thead{background:var(--ink);color:white}tbody tr:nth-child(2),tbody tr:nth-child(4){background:var(--tint)}
+#warning{color:var(--berry);font-weight:600}.em{background:var(--tint);padding:12px 18px;border-radius:10px}
+#questions input{flex:1 0 min(220px,100%)}#questions summary small{display:block;font-size:10px;margin-bottom:4px}
+#evidence{padding:18px;background:var(--ink);color:#f3f8df;white-space:pre-wrap;border-radius:12px;font:14px/1.65 monospace}
+li{padding:3px}code{overflow-wrap:anywhere} #results strong{font-variant-numeric:tabular-nums}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:30px}.flow div+div:before{content:'↓';left:48%;top:-35px}#map{padding:18px}main{padding-top:12px}section{padding:22px 0}.tiles{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}#questions select{width:100%}article{padding:16px}}
+@media print{body{background:white;font-size:12px}main,header{width:100%}.actions,nav,form{display:none}#questions details{break-inside:avoid}.scroll{overflow:visible}td,th{font-size:10px;padding:6px}.flow{grid-template-columns:1fr 1fr 1fr}.tiles{display:flex}.tiles article{flex:1}*{print-color-adjust:exact}}
 </style>
-<header><small>FLORERÍA NENI &nbsp; / &nbsp; SANTIAGO &nbsp; · &nbsp; 28 DIC 2026</small>
-<h1>¿Cuándo conviene pagar por un servidor?</h1>
-<p>Empezaría con la colección en Cloudflare Pages y pedidos por WhatsApp. Para un carrito en línea, cotizaría EcoHosting XS y comprobaría el cupo real en Santiago de Vultr. La infraestructura por sí sola no habilita cobros.</p></header>
-<p role="alert" id="warning"></p>
+<header><b>Florería Neni &nbsp; / &nbsp; Santiago</b><nav><a href="#map">Red</a><a href="#lab">Simulador</a><a href="#recovery">Recuperación</a><a href="#questions">Preguntas</a><a href="#sources">Fuentes</a></nav></header>
 <main>
-<section id="summary" aria-live="polite"></section>
-<h2>Presupuesto en pesos chilenos</h2>
-<div tabindex="0"><table>
-<thead><tr><th>Opción</th><th>Hosting / mes</th><th>1 año</th><th>2 años</th><th>3 años</th><th>1 año con pauta</th><th>Ramos extra / mes</th></tr></thead>
-<tbody id="plans"></tbody></table></div>
-<p>Los años incluyen dominio y extras. Solo la penúltima columna suma publicidad. Los ramos extra cubren el alojamiento frente a Pages con el margen que indiques. El valor inicial del margen es ilustrativo. La pauta, el trabajo de administración y otros costos pueden cambiar.</p>
-<h2>Escenario de visitas</h2>
-<p id="traffic"></p>
-<p>Estas cifras son hipótesis de conversión y concentración. Una sesión puede ser una visita repetida. Las ventas del evento se calculan aparte, sin suponer que ocurrieron todas el mismo día.</p>
-<h2>Ajusta los supuestos</h2>
-<form id="fields"></form>
-<p><button type="reset" form="fields">Restablecer</button> <button onclick="window.print()">Imprimir o guardar en PDF</button></p>
+<section class="lead">
+<small>Decisión de arquitectura &nbsp; · &nbsp; 28 diciembre 2026</small>
+<h1>Una VM para Medusa.<br><i>Los pedidos, también fuera de ella.</i></h1>
+<p>Publicaría la web en Cloudflare Pages. Para el laboratorio pediría una A1 en Santiago. Antes de depender de reservas y cobros automáticos, pasaría a una VM de pago y probaría la recuperación en otro servidor.</p>
+<div class="tiles">
+<article><small>Ahora · piloto</small><strong>Oracle A1 · $0</strong><p>2 OCPU y 12 GB ARM. Sujeto a región, cupo, términos de la cuenta y pruebas. Sin garantía de disponibilidad.</p></article>
+<article><small>Ventas con Medusa</small><strong>Vultr SCL · US$24/mes</strong><p>2 vCPU, 4 GB y 80 GB. Incluye la opción de copia automática. Confirmar stock al contratar.</p></article>
+<article><small>Objetivos por probar</small><strong>8 h para reabrir</strong><p>Hasta 15 minutos de datos en riesgo con archivado continuo. Un respaldo diario puede dejar 24 horas sin cubrir.</p></article>
+</div>
+<div id="map">
+<small>Mapa propuesto · sin despliegue activo</small>
+<div class="flow">
+<div><b>Teléfono del cliente</b>florerianeni.cl<br>Web y llamadas HTTPS 443</div>
+<div><b>Cloudflare</b>Pages sirve HTML y fotos.<br>La API entra por Tunnel.<br>El panel exige Access y MFA.</div>
+<div><b>Una VM en Santiago</b>Caddy → Medusa 9000<br>PostgreSQL 5432 · Redis 6379<br>Puertos internos de Docker</div>
+</div>
+<div class="route"><span><b>VM → Cloudflare</b> · 7844 saliente</span><span><b>VM → Telegram</b> · 443 opcional</span><span><b>Casa → VM</b> · SFTP restringido para retirar copias</span></div>
+</div>
+<p class="note">El navegador llama a api.florerianeni.cl. No hay dos servidores de aplicación comunicándose a distancia. Si la VM falla, publicar la vitrina de contingencia y confirmar los pedidos por WhatsApp. El cambio es manual.</p>
+</section>
+<section id="lab">
+<small>01 &nbsp; / &nbsp; Cambia los supuestos</small><h2>Presupuesto y tráfico</h2>
+<p>Usamos 4–5 pedidos semanales y unos 150 en todo San Valentín. Las tasas de conversión, concentración y actividad web son hipótesis. Ajusta cada grupo sin enviar información a Internet.</p>
+<form id="params">
+<details><summary>Moneda, dominio y servicios mensuales</summary><div class="fields"></div></details>
+<details><summary>Demanda semanal y del evento</summary><div class="fields"></div></details>
+<details><summary>Transferencia mensual, copias e Internet en casa</summary><div class="fields"></div></details>
+<div class="actions"><button type="button" id="regular">Simular mes normal</button><button type="button" id="campaign">Usar aperturas del evento</button><button type="reset">Restablecer</button></div>
+</form>
+<p id="warning" role="alert"></p>
+<div id="results">
+<div class="tiles" id="metrics"></div>
+<p id="demand"></p><p id="volume"></p><p id="duration" class="em"></p>
+<p class="note">El mes de transferencia se puede editar por separado. Los botones copian únicamente las aperturas. Estimamos 50.850 bytes JSON por apertura, 10 kB por aviso y 80 % de velocidad útil. El total de salida agrega la VM y la descarga de imágenes desde objetos. Las cuotas pueden ser distintas. Excluye los estáticos de Pages, reintentos y otros consumos no declarados.</p>
+<h3>Costos en pesos chilenos</h3>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Alternativa</th><th>Hosting / mes</th><th>12 meses</th><th>24 meses</th><th>36 meses</th></tr></thead><tbody id="plans"></tbody></table></div>
+<p class="note">Los totales anuales incluyen renovación de dominio y extras elegidos. La provisión sobre USD es un supuesto de caja. Verificar impuestos, stock, costos de almacenamiento y excedentes antes de contratar. No incluye comisiones de pago ni trabajo técnico.</p>
+</div>
+</section>
+<section id="recovery">
+<small>02 &nbsp; / &nbsp; Si mañana se pierde la VM</small><h2>Ruta de recuperación</h2>
+<div class="actions" id="paths"></div>
+<div class="paper" id="steps" aria-live="polite"></div>
+<h3>Qué probamos en laboratorio</h3>
+<div id="evidence">PostgreSQL nuevo y sin red · archivo age de 522.552 bytes
+17 productos   /   1 cliente   /   1 identidad   /   1 carrito
+1 foto verificada   /   1 pedido    /   0 operadores
+
+QEMU · CirrOS x86-64 · 57,56 s
+cirros login:</div>
+<p>Otro proceso de Medusa aceptó la contraseña del cliente ficticio y devolvió sus metadatos, carrito y foto. La descarga SFTP local se reanudó tras un corte y se rechazó una copia alterada. En un segundo ensayo se recuperó una orden ficticia por $52.000 CLP con el mismo identificador, cliente, fecha de entrega e importes. El arranque de Linux fue independiente.</p>
+<p class="em">Falta probar el servidor final en Santiago con la arquitectura elegida, el circuito de pago y devolución simulados, una segunda VM y el archivado continuo. Los ensayos locales se hicieron por turnos debido al espacio de disco. Los diagramas representan el diseño previsto.</p>
+</section>
+<section id="questions">
+<small>03 &nbsp; / &nbsp; Consulta técnica</small><h2>Preguntas de ingeniería</h2>
+<div class="actions"><input type="search" id="query" aria-label="Buscar por palabra" placeholder="Ej. QCOW2, Telegram, Raspberry, SFTP"><select id="topic" aria-label="Filtrar por tema"><option value="">Todos los temas</option></select></div>
+<p id="count" aria-live="polite"></p><div id="answers"></div>
+</section>
+<section id="sources">
+<small>04 &nbsp; / &nbsp; Verificación</small><h2>Fuentes y procedimientos</h2>
+<ul>
+<li>Oracle · <a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Cuotas e inactividad</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/terminatinginstance.htm">Terminar la instancia</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Block/Tasks/create-restore-bv-boot-volume-backup.htm">Restaurar disco</a> · <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/imageimportexport.htm">Imágenes</a></li>
+<li>Vultr · <a href="https://api.vultr.com/v2/plans?type=vc2">Planes</a> · <a href="https://api.vultr.com/v2/regions/scl/availability?type=vc2">Stock en Santiago</a> · <a href="https://docs.vultr.com/products/storage/snapshots/management/restore">Restauración</a> · <a href="https://ecohosting.cl/cloud-hosting-vps/">EcoHosting Chile</a></li>
+<li>Cloudflare · <a href="https://developers.cloudflare.com/pages/platform/limits/">Pages</a> · <a href="https://www.cloudflare.com/terms/">Términos</a> · <a href="https://developers.cloudflare.com/r2/pricing/">R2</a> · <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/tunnel-with-firewall/">Tunnel</a></li>
+<li><a href="https://www.postgresql.org/docs/15/continuous-archiving.html">PostgreSQL y WAL</a> · <a href="https://core.telegram.org/bots/api#sendmessage">Telegram</a> · <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16">NVIDIA</a> · <a href="https://developers.openai.com/codex/cli/">Codex</a></li>
+<li>Repositorio de Neni · <a href="https://github.com/NicoGitSoft/FloreriaNeni/blob/v3.1/docs/HOSTING_NENI.md">Estudio y mediciones</a> · <a href="https://github.com/NicoGitSoft/FloreriaNeni/blob/v3.1/docs/RECUPERACION_NENI.md">Comandos y pruebas</a> · <a href="https://github.com/NicoGitSoft/FloreriaNeni/blob/v3.1/docs/PRODUCTION_CHILE_GUIDE.md">Despliegue</a></li>
+</ul>
+</section>
 </main>
-<footer><p>Funciona sin conexión y no envía datos. Las tarifas se mantienen constantes. Confirma IVA, cambio, contratos y capacidad antes de pagar. Oracle depende de cupo y puede recuperar recursos inactivos. El plan Vultr de 4 GB no figuró disponible al consultar. El importe de EcoHosting es publicado, edítalo según la cotización final.</p>
-<p><a href="https://github.com/NicoGitSoft/FloreriaNeni/blob/v3.1/docs/HOSTING_NENI.md">Ver fuentes, decisiones y pruebas en el proyecto</a></p></footer>
+<footer>Florería Neni · Estudio de ingeniería · v3.1 <span>Simulador local, sin almacenamiento de datos</span></footer>
 <script>
 /* modelo */
-const form = document.querySelector("form")
-const n = (x, digits=0) => x.toLocaleString("es-CL", {maximumFractionDigits:digits})
-const clp = x => "$" + n(x)
-for (const [key,[initial,label,min,max]] of Object.entries(inputs)) {
-  const field = document.createElement("label")
-  field.textContent = label
-  const input = document.createElement("input")
-  Object.assign(input,{name:key,type:"number",step:"any",defaultValue:String(initial),min, max:max??1e9, required:true})
+const $ = id => document.getElementById(id)
+const number = (value,digits=2)=>value.toLocaleString("es-CL",{maximumFractionDigits:digits})
+const clp = value=>"$"+number(value,0)
+const form = $("params")
+const fields = form.querySelectorAll(".fields")
+let group = 0
+for(const [key,[value,label,min,max]] of Object.entries(inputs)){
+  if(key==="semana" || key==="sesiones") group++
+  const field=document.createElement("label")
+  field.textContent=label
+  const input=document.createElement("input")
+  Object.assign(input,{name:key,type:"number",step:"any",defaultValue:String(value),min,max:max??1e9,required:true})
   field.append(input)
-  form.append(field)
+  fields[group].append(field)
 }
-function render(){
-  const warning = document.querySelector("#warning")
-  const ok = form.checkValidity()
-  warning.textContent = ok ? "" : "Completa los valores dentro del rango. Los resultados están en pausa."
-  for(const id of ["plans","summary","traffic"]) document.getElementById(id).hidden = !ok
-  if (!ok) return
-  const t = estimate(Object.fromEntries([...form.elements].filter(x=>x.name).map(x=>[x.name,x.valueAsNumber])))
-  document.querySelector("#plans").innerHTML = t.plans.map(p=>"<tr><th>"+p.name+"</th>"+[p.hosting,p.year,p.two,p.three,p.annualWithAds].map(x=>"<td>"+clp(x)+"</td>").join("")+"<td>"+n(p.extraOrders)+"</td></tr>").join("")
-  document.querySelector("#summary").innerHTML = [
-    [clp(t.ads/12),"Pauta mensual media"],[t.perOrder===null?"Sin dato":clp(t.perOrder),"Pauta por pedido atribuido"],
-    [n(t.weekly,1),"Sesiones por semana"],[n(t.active,2),"Sesiones activas medias en la punta"],
-  ].map(([x,y])=>"<article><b>"+x+"</b>"+y+"</article>").join("")
-  document.querySelector("#traffic").textContent = "Semana con pauta · "+n(t.weeklyVisitors)+" visitantes estimados. San Valentín · "+n(t.eventVisitors)+" visitantes y "+n(t.campaign)+" sesiones durante el evento. En los 15 minutos más activos iniciarían "+n(t.arrivals,1)+" sesiones. Con catálogo dinámico serían "+n(t.readsPerSecond,3)+" lecturas iniciales por segundo en promedio. La vitrina estática sirve las fichas sin llamar a Medusa."
+function render(scenario){
+  const valid=form.checkValidity()
+  $("warning").textContent=valid?"":"Completa los valores dentro del rango para calcular."
+  $("results").hidden=!valid
+  if(!valid) return
+  const t=estimate(Object.fromEntries([...form.elements].filter(el=>el.name).map(el=>[el.name,el.valueAsNumber])))
+  if(scenario){
+    form.elements.sesiones.value=Math.round(scenario==="campaign"?t.campaign:t.weekly*52/12)
+    return render()
+  }
+  $("metrics").innerHTML=[
+    [clp(t.plans[3].hosting),"VM con respaldo al mes"],
+    [number(t.active),"Sesiones activas medias en punta"],
+    [number(t.combinedGB,3)+" GB","Salida mensual de VM y objetos"],
+  ].map(([value,label])=>"<article><small>"+label+"</small><strong>"+value+"</strong></article>").join("")
+  $("demand").textContent="Semana típica · "+number(t.weekly)+" sesiones y "+number(t.weeklyVisitors)+" visitantes estimados. Durante el evento · "+number(t.campaign)+" sesiones y "+number(t.eventVisitors)+" visitantes. Unos "+number(t.arrivals)+" inicios en los 15 minutos más activos, con "+number(t.readsPerSecond,3)+" lecturas iniciales por segundo de media."
+  $("volume").textContent="Para "+number(form.elements.sesiones.valueAsNumber)+" aperturas mensuales · Pages "+number(t.pagesGB,3)+" GB, API "+number(t.apiGB*1000)+" MB, fotos en VM "+number(t.photosGB)+" GB, Telegram "+number(t.telegramGB*1000)+" MB, copias "+number(t.backupsGB)+" GB. Total estimado del servidor "+number(t.originGB,3)+" GB. Imágenes de disco externas "+number(t.imagesGB)+" GB."
+  $("duration").textContent="Retirar una copia de Medusa tomaría "+number(t.pullMinutes)+" min. Una imagen del sistema tardaría "+number(t.downloadMinutes)+" min en bajar y "+number(t.uploadMinutes)+" min en volver a subir."
+  $("plans").innerHTML=t.plans.map(p=>"<tr><th scope='row'>"+p.name+"</th>"+[p.hosting,p.year,p.two,p.three].map(x=>"<td>"+clp(x)+"</td>").join("")+"</tr>").join("")
 }
-form.oninput=render
-form.onreset=()=>setTimeout(render)
+form.oninput=()=>render()
+form.onreset=()=>setTimeout(()=>render())
 form.onsubmit=e=>e.preventDefault()
+for(const id of ["campaign","regular"]) $(id).onclick=()=>render(id)
 render()
+const paths=[
+  ["Datos de Medusa","Si se pierde la VM o el proveedor",[
+    "Aislar el origen y publicar la vitrina manual. Recuperar claves desde la bóveda.",
+    "Preparar Linux y la revisión correcta para ARM o x86. Usar una base y medios vacíos.",
+    "Retirar el último archivo disponible con pnpm neni:backup si aún existe la VM. Si ya se perdió, usar la copia guardada fuera. Verificar age y SHA-256 y ensayar con neni-restore-test.sh.",
+    "Restaurar PostgreSQL y fotos, verificar login y comparar pedidos, inventario y pagos con el registro externo.",
+    "Probar el servicio aislado y habilitar un solo origen en el túnel. Medir tiempos y crear otra copia."
+  ]],
+  ["Disco de Oracle","Si se conserva el volumen o su copia",[
+    "Preservar el original. En Boot Volume Backups seleccionar Actions → Restore Boot Volume cuando solo quede un respaldo.",
+    "Desde el volumen restaurado, elegir Create instance. Verificar región, arquitectura, cupo y red.",
+    "Aislar los procesos de pago y mensajería. Comprobar datos y conciliar actualizaciones posteriores antes de habilitar tráfico."
+  ]],
+  ["Imagen OCI o QCOW2","Si se necesita transportar el SO",[
+    "Programar pausa para Create custom image. Desde Custom images elegir Export hacia un bucket privado. Verificar licencia, espacio y permisos.",
+    "Guardar .oci para volver a Oracle o QCOW2 para un hipervisor compatible. Descargar desde Object Storage a almacenamiento cifrado.",
+    "Volver a subir y elegir Import image. Revisar ARM o x86, red, drivers, firmware y tamaño.",
+    "Seleccionar Create instance sobre la imagen importada. Aislar, recuperar los datos recientes y validar antes de publicar. No hay ensayo real de esta ruta en Oracle."
+  ]],
+  ["Snapshot de Vultr","Si queda una instantánea utilizable",[
+    "Crear una VM aparte en Compute → Instances → Create Instance → Configure.",
+    "En Image Selection and Configuration elegir Snapshot. Usar un disco de tamaño igual o mayor y revisar DHCP.",
+    "Mantener el original, reponer los datos más recientes y validar. Para salir de Vultr utilizar la copia portable."
+  ]]
+]
+for(const [name,title,steps] of paths){
+  const button=document.createElement("button")
+  button.textContent=name
+  $("paths").append(button)
+  button.onclick=()=>{
+    for(const item of $("paths").children) item.setAttribute("aria-pressed",String(item===button))
+    $("steps").innerHTML="<h3>"+title+"</h3><ol>"+steps.map(step=>"<li>"+step+"</li>").join("")+"</ol>"
+  }
+}
+$("paths").firstChild.click()
+for(const topic of new Set(questions.map(q=>q[0]))) $("topic").add(new Option(topic,topic))
+const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()
+function search(){
+  const items=questions.filter(q=>(!$("topic").value||q[0]===$("topic").value)&&fold(q.join(" ")).includes(fold($("query").value.trim())))
+  $("count").textContent=items.length+" de "+questions.length+" preguntas"
+  $("answers").replaceChildren()
+  for(const [topic,question,answer] of items){
+    const detail=document.createElement("details")
+    const summary=document.createElement("summary")
+    const category=document.createElement("small")
+    const text=document.createElement("p")
+    category.textContent=topic
+    summary.append(category,question)
+    text.textContent=answer
+    detail.append(summary,text)
+    detail.open=items.length<=3
+    $("answers").append(detail)
+  }
+}
+$("topic").onchange=$("query").oninput=search
+search()
 </script>
 </html>

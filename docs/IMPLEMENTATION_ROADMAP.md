@@ -8,7 +8,9 @@
 
 ## Alojamiento en Chile · 28 de diciembre de 2026
 
-- [x] [Comparativa, modelo de costos y escenarios](HOSTING_NENI.md) con pauta separada y prueba local de API.
+- [x] [Comparativa, modelo de costos y escenarios](HOSTING_NENI.md) con tráfico y prueba local de API.
+- [x] [Retiro de copia cifrada por SFTP y ensayo de recuperación](RECUPERACION_NENI.md) con cliente ficticio, identidad, carrito, foto y pedido de prueba del módulo Order. Arranque de disco de prueba x86 en QEMU por separado.
+- [ ] Antes de ventas dinámicas, verificar orden, pago simulado, archivado WAL fuera del host, alertas y recuperación completa en una VM distinta. Cronometrar y conciliar.
 - [x] Vitrina estática opcional desde Medusa para recibir consultas por WhatsApp en Pages sin VM permanente.
 - [x] [Guía de despliegue](PRODUCTION_CHILE_GUIDE.md), separación de API y panel, volumen de fotos y ensayo de copia cifrada con restauración de laboratorio.
 - [ ] Validar requisitos de venta, publicar la vitrina aprobada, instrumentar canales y medir cuatro semanas en Santiago.
