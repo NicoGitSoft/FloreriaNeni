@@ -125,8 +125,13 @@ Con una **base local descartable** y Medusa iniciado, `pnpm neni:test:store` cre
 
 ## Configuración y despliegue
 
+[Investigación de hosting, costos en Chile y mediciones](docs/HOSTING_NENI.md) · [Guía de publicación y recuperación](docs/PRODUCTION_CHILE_GUIDE.md)
+
+- Con Medusa local inicializado y encendido, `pnpm neni:vitrina` genera `apps/storefront/dist-vitrina` para Pages con precios de referencia, contacto por WhatsApp y sin carrito. Una vez publicada, la laptop puede apagarse. Reconstruir y volver a publicar tras cada cambio. La salida normal `dist` necesita API en línea.
+- `pnpm neni:costos` compara gasto, pauta y demanda. `node scripts/neni-costos.mjs --html > Presupuesto-Neni.html` genera la calculadora interactiva local. `pnpm neni:medir` hace una prueba de lectura únicamente en Medusa local de laboratorio.
+
 - `infra/dev/.env` contiene la conexión de desarrollo. `apps/backend/.env` contiene DATABASE_URL, REDIS_URL, CORS, JWT_SECRET y COOKIE_SECRET. Nunca publiques estos valores.
 - `apps/storefront/.env` solo debe contener la URL pública y la clave publicable de tienda. En hosting estático, las variables quedan incorporadas al compilar.
 - Para preparar Compose productivo copia `infra/prod/.env.example` a `infra/prod/.env.prod` con permisos 600. Genera valores hexadecimales independientes con `openssl rand -hex 32`. Verifica sin imprimir secretos con `docker compose -p prod --env-file infra/prod/.env.prod -f infra/prod/compose.prod.yaml config --quiet`.
-- El proyecto Compose `prod` publica Caddy en 80/443. Las bases y Medusa permanecen internos. La tienda estática se publica por separado. Revisa el firewall, los proxies y el acceso a Admin antes de exponer servicios. El respaldo instalado por el script de Ubuntu busca el proyecto `prod`. Ensaya restauraciones en una base aislada.
+- Compose `prod` ya no publica puertos en la VM. Requiere definir ADMIN_DOMAIN. Los orígenes de API y panel están separados y el perfil `tunnel` se habilita después de configurar Access. Si ya usabas la plantilla antigua, prepara la transición y una copia de datos y fotos antes de recrear contenedores o cambiar el proxy.
 - No ejecutes el endurecimiento de Ubuntu a ciegas. Modifica swap, firewall y tareas del sistema. Consulta [los pendientes de producción](AUDITORIA.md) antes de habilitar ventas.

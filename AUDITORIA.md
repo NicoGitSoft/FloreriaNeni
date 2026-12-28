@@ -16,6 +16,10 @@ Revisión del 22 de diciembre de 2026 sobre la base `6705416`. Se contrastaron l
 | Media | Dos colores usaban el nombre de archivo como identificador de producto. | Se corrigieron `doce-rosas` y `rosas-rosadas-eucalipto`. Se mantuvieron los precios y los enlaces públicos. |
 | Media | La integración continua automática solo contempla v2 y v3. La guía histórica menciona una plantilla que no estaba versionada. | Se amplió el chequeo local. La plantilla vigente está en infra/prod/.env.example. Los workflows y documentos históricos siguen intactos. Antes de liberar, añadir v3.1 y corregir la comparación fija con origin/v2 en CI. |
 
+## Actualización del 28 de diciembre de 2026
+
+La [investigación de alojamiento](docs/HOSTING_NENI.md) documenta el ensayo local de solo lectura y los presupuestos. La [guía de producción](docs/PRODUCTION_CHILE_GUIDE.md) reemplaza la ruta de puertos públicos por un túnel opcional y separa el origen del panel. Se verificó en Caddy el reemplazo de la cabecera de IP con un proxy simulado y se restauró una copia cifrada en PostgreSQL aislado. Pendientes de verificar en destino, el conector real, MFA, imágenes de contenedor, respaldos externos, latencia y capacidad con transacciones. La opción estática para WhatsApp no requiere Medusa expuesto. Los bloqueos de pago siguen vigentes.
+
 ## Orden de trabajo antes del primer cobro
 
 1. Denise valida las recetas de cada variante, los materiales sustituibles, el tiempo de preparación, las pérdidas, los sábados y la eventual extensión de las 18 h. No extrapolar la receta de ejemplo al catálogo. Definir comunas, costos y tiempos de viaje.

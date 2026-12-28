@@ -1,10 +1,19 @@
 # Neni — Implementation Roadmap
 
-**Branch:** v2  
+**Rama de la tienda:** v3.1
 **Arquitectura:** Astro + React + Medusa + PostgreSQL + Redis  
 **Documento funcional:** `docs/NENI_PRODUCTION_LOGIC.md`
 
 ---
+
+## Alojamiento en Chile · 28 de diciembre de 2026
+
+- [x] [Comparativa, modelo de costos y escenarios](HOSTING_NENI.md) con pauta separada y prueba local de API.
+- [x] Vitrina estática opcional desde Medusa para recibir consultas por WhatsApp en Pages sin VM permanente.
+- [x] [Guía de despliegue](PRODUCTION_CHILE_GUIDE.md), separación de API y panel, volumen de fotos y ensayo de copia cifrada con restauración de laboratorio.
+- [ ] Validar requisitos de venta, publicar la vitrina aprobada, instrumentar canales y medir cuatro semanas en Santiago.
+- [ ] Antes de comprar, confirmar cotización final, stock, recuperación y permisos de Docker. Probar imagen de destino, API, panel privado, medios, alertas, carga y restauración externa.
+- [ ] Mantener pagos desactivados hasta validar reservas concurrentes, capacidad, despacho, integración, conciliación y documentación tributaria.
 
 ## Developer Platform v1
 
@@ -499,4 +508,4 @@ Nunca cobrar un pedido hasta poder garantizar:
 - [x] Eliminadas rutas plantilla abiertas (`/store/custom` y `/admin/custom`), añadidas cabeceras HTTP de seguridad y rate limiting por IP en `POST /store/neni/checkout`.
 - [x] Validación de checkout endurecida: bloqueo de carritos ya completados (`completed_at`), descarte de dirección residual en `pickup`, normalización de opcionales vacíos y preservación de `cart.metadata`.
 - [x] Storefront optimizado: eliminado loop potencial `onerror` en logo de footer, enlazados `favicon.svg` y `favicon.ico`, estilos `v3-refinements.css` en `/checkout`, caché en memoria de región Chile, timeout de red de 12 s y limpieza automática en cliente de carritos completados.
-- [x] Infraestructura productiva añadida en `infra/prod/` (`Dockerfile.backend`, `compose.prod.yaml`, `Caddyfile`, `.env.prod.example`), script de hardening/backups `scripts/neni-prod-harden-ubuntu.sh` y guía `docs/PRODUCTION_CHILE_GUIDE.md`.
+- [x] Infraestructura productiva añadida en `infra/prod/` (`Dockerfile.backend`, `compose.prod.yaml`, `Caddyfile`, `.env.example`), script de hardening/backups `scripts/neni-prod-harden-ubuntu.sh` y guía `docs/PRODUCTION_CHILE_GUIDE.md`.
