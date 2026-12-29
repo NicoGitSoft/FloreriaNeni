@@ -6,6 +6,17 @@
 
 ---
 
+## Inteligencia de negocio · v3.1
+
+- [x] [Piloto Oracle, Docker y Telegram](ORACLE_TELEGRAM_NENI.md) con tienda opcional en la misma VM, vinculación privada, vista previa local y resumen diario desactivado por defecto.
+- [ ] Comprobar despliegue nativo en A1, restaurar fuera del origen y confirmar con Denise la cuenta, el destinatario y las políticas de acceso antes de publicar.
+- [x] [Guía, pruebas y capturas](INTELIGENCIA_NENI.md) del panel privado de Medusa en `/app/inteligencia`. Comercial, navegación voluntaria, galería, entrega, taller y calidad.
+- [x] Ingesta acotada por canal y retención independiente de órdenes. Historial de insumos transaccional, lote opcional al recibir y costo por movimiento.
+- [x] Caso Pink Neni, caída y reintento, verificación en PostgreSQL, rechazo y retiro del permiso, sesión vencida y vitrina sin API.
+- [ ] Habilitar medición real solo tras revisar la base legal, condiciones del aviso, retención, operadores y configuración del proxy. No se habilitó en producción.
+- [ ] Conectar la preparación a la línea de pedido y conciliar costos, promociones y gastos publicitarios. Reemplazar el inventario lab-1 por inventario real con vencimientos.
+- [ ] Validar asociación con órdenes y capturas cuando exista pago autorizado. Probar portadas con aprobación independiente y muestra suficiente.
+
 ## Alojamiento en Chile · 28 de diciembre de 2026
 
 - [x] [Comparativa, modelo de costos y escenarios](HOSTING_NENI.md) con tráfico y prueba local de API.

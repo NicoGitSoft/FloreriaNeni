@@ -1,5 +1,7 @@
 # Cómo publicar y recuperar Florería Neni en Chile
 
+Para el alta de OCI, los contenedores de la tienda y el resumen privado diario sigue [Oracle, Docker y Telegram](ORACLE_TELEGRAM_NENI.md). Si activaste el bot usa `sudo infra/prod/neni` en lugar de la función `neni_prod` de esta guía para que se monte su archivo de secreto.
+
 **Desarrollo, 28 de diciembre de 2026.** Dominio previsto `florerianeni.cl`. No se ha hecho ninguna compra, cambio de DNS, publicación o activación de cobros con esta revisión. [Precios, fuentes, pruebas y decisión](HOSTING_NENI.md) · [Bloqueos comerciales](../AUDITORIA.md).
 
 ## 1. Publicar una vitrina sin VM
