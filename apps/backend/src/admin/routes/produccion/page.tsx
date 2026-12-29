@@ -45,7 +45,7 @@ function Editor({ item, save, close, order }: {
     if (action === "config") save({ action, key, config: {
       price: num("price"), pack: num("pack"), loss: num("loss"), from: num("from"), to: num("to"),
     } })
-    else if (action === "receive") save({ action, key, price: num("price"), packs: num("packs") })
+    else if (action === "receive") save({ action, key, price: num("price"), packs: num("packs"), lot: String(data.get("lot")||"")||undefined })
     else save({ action, key, units: num("units"), reason: String(data.get("reason")) })
   }
   return <article className="nt-edit">
@@ -55,6 +55,7 @@ function Editor({ item, save, close, order }: {
       <button key={a} aria-pressed={action === a} onClick={() => setAction(a)}>{actions[a]}</button>)}</div>
     <form key={action} onSubmit={submit}>
       {action === "receive" && <label>Envases recibidos<input name="packs" required type="number" min="1" max="1000" defaultValue={order || 1} /></label>}
+      {action === "receive" && <label>Lote del proveedor (opcional)<input name="lot" maxLength={32} pattern={"[A-Za-z0-9_\\-]+"} /></label>}
       {(action === "config" || action === "receive") && <label>CLP por {format}
         <input name="price" required type="number" min="1" max="10000000" defaultValue={price} /></label>}
       {action === "config" && <>

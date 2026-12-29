@@ -2,8 +2,10 @@ import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
+import { development } from "../../lib/environment.js"
 
 const actions = [
+  ["/inteligencia", "Inteligencia de negocio", "Revisa ventas, costos, navegación voluntaria y entregas. Compara fotos en el mismo dispositivo y posición. En Taller consulta faltantes antes de destacar un ramo."],
   ["/produccion", "Producción e insumos", "En el laboratorio, ejecuta pnpm neni:insumos una vez. En Inventario revisa saldos, precio por envase, merma y meses de temporada. En Producción elige fecha, ramos y cantidades para calcular un lote. Revisa la lista de compras, registra las recepciones y recalcula antes de descontar lo preparado. Las simulaciones no reservan materiales."],
   ["/produccion", "Prueba de abastecimiento", "En Planificar combina un Love Bomb y un ramo de 12 rosas. Necesitarás 52 rosas rojas y 40 rosadas, además del envoltorio. Abre la receta asignada. Si falta material, la tabla separa el consumo del costo de los envases completos. En Ramos posibles consulta la capacidad de cada diseño por separado."],
   ["/products", "Ramos y fotografías", "Entra en un producto y edita la sección Medios. Sube fotos, ordénalas y marca la portada. En Fotografías de Neni puedes alternar entre originales y estudio cuando haya dos versiones. Para crear un ramo, indica su precio en CLP, variante, inventario y canal Neni Web antes de publicar."],
@@ -35,7 +37,7 @@ const Guide = () => {
       <Link to={url} className="text-ui-fg-interactive font-medium">{title} →</Link>
       <p className="mt-2 text-ui-fg-subtle">{text}</p>
     </div>)}
-    {import.meta.env.DEV && <div className="border-t py-4">
+    {development && <div className="border-t py-4">
       <h2 className="text-lg font-medium">Simulación de compra sin cobro</h2>
       <p className="my-2 text-ui-fg-subtle">En la tienda, agrega Pink Neni, aplica AMOR10 y guarda los datos con ana@example.test. Usa solo datos ficticios. Aquí verás el último carrito guardado con ese correo.</p>
       <button className="text-ui-fg-interactive" onClick={loadSample}>Consultar simulación</button>
