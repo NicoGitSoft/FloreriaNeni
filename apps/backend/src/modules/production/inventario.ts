@@ -1,5 +1,5 @@
 import type { MedusaContainer } from "@medusajs/framework/types"
-import { MedusaError, Modules } from "@medusajs/framework/utils"
+import { ContainerRegistrationKeys, MedusaError, Modules } from "@medusajs/framework/utils"
 import { z } from "@medusajs/framework/zod"
 import { createHash } from "node:crypto"
 import { keys, sku, supplies, type Key, type Stock, type Material } from "./recetario"
@@ -18,12 +18,12 @@ const changes = z.discriminatedUnion("action", [
   z.object({ action: z.literal("config"), key, config }).strict(),
   z.object({ action: z.literal("count"), key, units, reason }).strict(),
   z.object({ action: z.literal("waste"), key, units: units.min(1), reason }).strict(),
-  z.object({ action: z.literal("receive"), key, packs: units.min(1).max(1000), price: config.shape.price }).strict(),
+  z.object({ action: z.literal("receive"), key, lot: z.string().regex(/^[A-Za-z0-9_-]{1,32}$/).optional(), packs: units.min(1).max(1000), price: config.shape.price }).strict(),
   z.object({ action: z.literal("make"), batch: requestSchema }).strict(),
 ])
 export const mutation = z.object({ revision: z.string().length(64), change: changes }).strict()
 const movement = z.object({
-  date: z.string(), reason: z.string(), action: z.string(), delta: z.number(), balance: z.number(),
+  operation: z.string().optional(), date: z.string(), reason: z.string(), action: z.string(), delta: z.number(), balance: z.number(),
   amount: z.number(), actor: z.string(),
 })
 const settings = z.object({
@@ -68,7 +68,11 @@ export async function changeStock(container: MedusaContainer, actor: string, inp
   return container.resolve(Modules.LOCKING).execute("neni-taller", async () => {
     const current = await readStock(container)
     if (!current || current.revision !== input.revision) return false
+    // En una instalación en blanco Inventory puede migrar después de Inteligencia.
+    const db = container.resolve(ContainerRegistrationKeys.PG_CONNECTION)
+    await db.raw("select neni_install_stock_log()")
     const { change } = input
+    const operation = createHash("sha256").update(JSON.stringify(input)).digest("hex")
     const date = new Date().toISOString()
     const consumed = new Map<Key, number>()
     if (change.action === "make") {
@@ -105,7 +109,12 @@ export async function changeStock(container: MedusaContainer, actor: string, inp
       if (balance < m.reserved || balance > 1000000) invalid("El saldo no puede ser inferior a lo reservado ni exceder un millón.")
       amount = Math.round(Math.abs(delta) * m.price / m.pack)
       const { price, pack, from, to, loss, estimate } = m
-      const record = { date, actor, action: change.action, delta, reason, amount, balance }
+      const record = {
+        operation, previous: history[0]?.operation ?? "", sku: sku(m.key), unitCost: price / pack,
+        estimated: estimate, lot: change.action === "receive" ? change.lot : undefined,
+        preparation: change.action === "make" ? change.batch.lines.map(({ handle, qty }) => ({ handle, qty })) : undefined,
+        date, actor, action: change.action, delta, reason, amount, balance,
+      }
       const taller = { config: { price, pack, from, to, loss }, estimate, history: [record, ...history].slice(0, 100) }
       return [{
         location_id: level.location_id, inventory_item_id: level.inventory_item_id,

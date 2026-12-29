@@ -72,6 +72,7 @@ module.exports = defineConfig({
   ...(enableRedisModules ? { featureFlags: { caching: true } } : {}),
   modules: [
     { resolve: './src/modules/reviews' },
+    { resolve: './src/modules/inteligencia' },
     // Only public product photos belong on this origin. Keep the panel on its own host.
     ...(process.env.MEDUSA_BACKEND_URL && (process.env.NODE_ENV !== 'production' || process.env.NENI_LOCAL_MEDIA === 'true') ? [{
       resolve: '@medusajs/medusa/file',
