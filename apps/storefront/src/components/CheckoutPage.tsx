@@ -1,3 +1,6 @@
+import { Measurement } from "./Measurement"
+import { track } from "../lib/signals"
+import { StoreError as CheckoutError } from "../lib/medusa"
 import {
   useEffect,
   useState,
@@ -127,8 +130,11 @@ function CheckoutForm() {
         : {}),
     }
 
+    const method=fields.fulfillment_method
+    track({kind:"delivery",method,result:"attempt"})
     try {
       const updated = await saveNeniCheckout(cart.id, checkout)
+      track({kind:'delivery',method,result:'saved'})
       replaceCart(updated)
       try {
         await refreshCart()
@@ -137,6 +143,8 @@ function CheckoutForm() {
       }
       setSaved(true)
     } catch (checkoutError) {
+      track({kind:"delivery",method,result:checkoutError instanceof CheckoutError ?
+        checkoutError.status===409?"unavailable":checkoutError.status>=500?"server":"validation":"network"})
       setError(
         checkoutError instanceof Error
           ? checkoutError.message
@@ -412,6 +420,7 @@ export default function CheckoutPage() {
   return (
     <CartProvider>
       <CheckoutForm />
+      <Measurement checkout />
     </CartProvider>
   )
 }

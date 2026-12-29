@@ -1,3 +1,4 @@
+import { track } from "../lib/signals"
 import {
   createContext,
   useContext,
@@ -37,7 +38,8 @@ type CartContextValue = {
 
   addItem: (
     variantId: string,
-    quantity?: number
+    quantity?: number,
+    product?: string
   ) => Promise<void>
 
   updateItem: (
@@ -137,8 +139,11 @@ export function CartProvider({
 
   async function addItem(
     variantId: string,
-    quantity = 1
+    quantity = 1,
+    product?: string
   ) {
+    const signal=(result:string,empty?:boolean)=>track({kind:"mutation",product,action:"add",result,empty})
+    signal("attempt")
     setBusy(true)
     setError(null)
 
@@ -168,9 +173,10 @@ export function CartProvider({
             )
 
       setCart(updated)
+      signal("success", !updated.items?.length)
 
     } catch (err) {
-      console.error(err)
+      signal(err instanceof StoreError?"refused":"network")
 
       setError(
         err instanceof Error
@@ -196,6 +202,9 @@ export function CartProvider({
       return
     }
 
+    const product=cart.items?.find(item=>item.id===lineItemId)?.product_handle
+    const signal=(result:string,empty?:boolean)=>track({kind:"mutation",product,action:"update",result,empty})
+    signal("attempt")
     setBusy(true)
     setError(null)
 
@@ -208,9 +217,10 @@ export function CartProvider({
         )
 
       setCart(updated)
+      signal("success", !updated.items?.length)
 
     } catch (err) {
-      console.error(err)
+      signal(err instanceof StoreError?"refused":"network")
 
       setError(
         "No fue posible actualizar el carrito."
@@ -228,6 +238,9 @@ export function CartProvider({
       return
     }
 
+    const product=cart.items?.find(item=>item.id===lineItemId)?.product_handle
+    const signal=(result:string,empty?:boolean)=>track({kind:"mutation",product,action:"remove",result,empty})
+    signal("attempt")
     setBusy(true)
     setError(null)
 
@@ -239,9 +252,10 @@ export function CartProvider({
         )
 
       setCart(updated)
+      signal("success", !updated.items?.length)
 
     } catch (err) {
-      console.error(err)
+      signal(err instanceof StoreError?"refused":"network")
 
       setError(
         "No fue posible eliminar el producto."

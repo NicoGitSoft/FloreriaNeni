@@ -1,3 +1,4 @@
+import { track, endView, mediaFields, view } from "../lib/signals"
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react"
 import { BouquetReviews, Score } from "./BouquetReviews"
 import { previewPhoto } from "../lib/productPhotos"
@@ -89,6 +90,10 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
     if (!dialog) return
     if (selected && !dialog.open) dialog.showModal()
     if (!selected && dialog.open) dialog.close()
+    if (selected && !showcase) {
+      window.dispatchEvent(new Event("neni-close-intervals"))
+      view({kind:"open",product:selected.handle})
+    } else endView()
     dialog.querySelector(".neni-quick-dialog__content")?.scrollTo(0, 0)
   }, [selected])
 
@@ -136,6 +141,12 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
     })
   }
 
+  useEffect(()=>{
+    if(!query||showcase)return
+    const id=window.setTimeout(()=>track({kind:"search",results:visible.length===0?"none":visible.length===1?"one":visible.length<=5?"few":"many"}),600)
+    return ()=>clearTimeout(id)
+  },[query,visible.length,showcase])
+
   const selectedScore = selected && ratings.get(selected.id)
   const selectedPrice = selected ? getProductPrice(selected) : undefined
 
@@ -174,7 +185,8 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
           const variantId = getProductVariantId(product)
           return (
             <Fragment key={product.id}>
-              <article className="product-card" data-product-handle={product.handle} style={toneStyle(product)}>
+              <article className="product-card" data-product-handle={product.handle}
+                data-filtered={!!query} data-sort={order==="title"?"name":order} style={toneStyle(product)}>
                 <div className="product-card__visual">
                   <button type="button" className="product-card__media"
                     aria-haspopup="dialog" aria-label={`Ver detalles de ${product.title}`}
@@ -198,7 +210,7 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
                     {showcase ? <a className="showcase-chat" aria-label={`Consultar por ${product.title} en WhatsApp`}
                       href={whatsapp(`Hola, Neni. Me interesa el ramo ${product.title}. ¿Qué fechas tienen disponibles?`)}>Consultar</a> :
                     <button type="button" disabled={offSeason || !variantId || busy}
-                      onClick={() => { if (variantId) void cart.addItem(variantId, 1) }}>
+                      onClick={() => { if (variantId) void cart.addItem(variantId, 1, product.handle) }}>
                       {offSeason ? "Fuera de temporada" : busy ? "Agregando…" : "Agregar +"}
                     </button>}
                   </div>
@@ -231,7 +243,7 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
           if (quickImages.length < 2 || event.metaKey || event.ctrlKey || event.altKey) return
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault()
-            gallery.step(event.key === "ArrowLeft" ? -1 : 1)
+            gallery.step(event.key === "ArrowLeft" ? -1 : 1,"keyboard")
           }
         }}
         onClose={() => { if (selected) closeProduct() }}
@@ -251,16 +263,16 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
               <div className="neni-quick-dialog__gallery">
                 <div className="neni-quick-dialog__frame">
                   {quickImages.map((image, index) => (
-                    <img key={image} src={index === gallery.index ? image : previewPhoto(image)} aria-hidden={index !== gallery.index}
+                    <img key={image} data-bouquet={selected.handle} data-mode={index===gallery.index?gallery.mode:undefined} data-index={index} src={index === gallery.index ? image : previewPhoto(image)} aria-hidden={index !== gallery.index}
                       alt={`${selected.title}, fotografía ${index + 1} de ${quickImages.length}`}
                       onLoad={event => captureTone(image, event.currentTarget)} />
                   ))}
                   {quickImages.length > 1 && (
                     <>
                       <button type="button" className="gallery-step previous" aria-label="Foto anterior"
-                        onClick={() => gallery.step(-1)} />
+                        onClick={e => gallery.step(-1, e.detail===0?"keyboard":(e.nativeEvent as PointerEvent).pointerType==="touch"?"tap":"arrow")} />
                       <button type="button" className="gallery-step next" aria-label="Foto siguiente"
-                        onClick={() => gallery.step(1)} />
+                        onClick={e => gallery.step(1, e.detail===0?"keyboard":(e.nativeEvent as PointerEvent).pointerType==="touch"?"tap":"arrow")} />
                     </>
                   )}
                 </div>
@@ -271,7 +283,10 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
                         aria-label={index === gallery.index
                           ? (gallery.playing ? "Pausar fotografías" : "Reanudar fotografías")
                           : `Ver fotografía ${index + 1} de ${quickImages.length}`}
-                        onClick={() => gallery.select(index)}>
+                        onClick={() => {
+                          if(index===gallery.index&&gallery.playing) track({kind:"pause",product:selected.handle,...mediaFields(image,index)})
+                          gallery.select(index)
+                        }}>
                         <img src={previewPhoto(image)} alt="" loading="lazy" />
                       </button>
                     ))}
@@ -286,7 +301,7 @@ export default function ProductGrid({ cart, showcase }: CatalogProps) {
                 <strong>{formatCLP(selectedPrice)}{selectedPrice !== undefined && <small> CLP</small>}</strong>
                 {cart && <button type="button" disabled={closed.includes(selected.handle) || !getProductVariantId(selected) || busy} onClick={() => {
                   const variant = getProductVariantId(selected)
-                  if (variant) void cart.addItem(variant, 1)
+                  if (variant) void cart.addItem(variant, 1, selected.handle)
                 }}>{closed.includes(selected.handle) ? "Fuera de temporada" : busy ? "Agregando…" : "Agregar al carrito +"}</button>}
                 <a className="ask-workshop" href={whatsapp(`Hola, Neni. Me gustaría consultar por el ramo ${selected.title}.`)}
                   target="_blank" rel="noopener noreferrer">Consultar este ramo por WhatsApp</a>

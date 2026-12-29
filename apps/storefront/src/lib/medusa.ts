@@ -233,6 +233,7 @@ export function getProductVariantId(
    ========================================================= */
 
 export type MedusaCartLineItem = {
+  product_handle?: string
   id: string
 
   variant_id?: string

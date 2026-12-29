@@ -1,3 +1,5 @@
+import { Measurement } from "./Measurement"
+import { track } from "../lib/signals"
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { CartProvider, useCart } from "./CartContext"
@@ -17,7 +19,7 @@ function CartExperience() {
   }, [])
 
   function openCart() {
-    if (!dialogRef.current?.open) dialogRef.current?.showModal()
+    if (!dialogRef.current?.open) { dialogRef.current?.showModal(); track({kind:"cart"}) }
   }
 
   function closeCart() {
@@ -98,6 +100,7 @@ export default function Storefront({ showcase }: { showcase?: Showcase }) {
     <CartProvider>
       <CartExperience />
       <LiveCatalog />
+      <Measurement />
     </CartProvider>
   )
 }
