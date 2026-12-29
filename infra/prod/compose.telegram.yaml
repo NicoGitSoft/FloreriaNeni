@@ -1,0 +1,15 @@
+# Adjuntar explícitamente después de crear el secreto en la VM.
+services:
+  medusa:
+    environment:
+      NENI_TELEGRAM_TOKEN_FILE: /run/secrets/telegram
+      NENI_TELEGRAM_CHAT_ID: ${NENI_TELEGRAM_CHAT_ID:-}
+      NENI_TELEGRAM_CHANNEL: ${NENI_TELEGRAM_CHANNEL:-Neni Web}
+      NENI_TELEGRAM_ENABLED: ${NENI_TELEGRAM_ENABLED:-false}
+    volumes:
+      - type: bind
+        source: /etc/neni/telegram-token
+        target: /run/secrets/telegram
+        read_only: true
+        bind:
+          create_host_path: false

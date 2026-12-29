@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Interfaz de Compose de la VM. No cargar el .env como código de shell.
+set -euo pipefail
+cd "$(dirname "$0")"
+args=(-p prod --env-file .env.prod -f compose.prod.yaml)
+if [[ -f /etc/neni/telegram-token ]]; then
+  args+=(-f compose.telegram.yaml)
+fi
+exec docker compose "${args[@]}" "$@"

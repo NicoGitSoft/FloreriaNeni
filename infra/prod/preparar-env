@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Solo para el primer arranque. Nunca rotar la clave del volumen existente.
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+if [[ -e .env.prod || -L .env.prod ]]; then
+  echo "Se conserva .env.prod. Para actualizar revisa .env.example."
+  exit 0
+fi
+command -v openssl >/dev/null
+tmp=$(mktemp .env.nuevo.XXXXXXXX)
+trap 'rm -f "$tmp"' EXIT
+while IFS= read -r line || [[ -n "$line" ]]; do
+  case "$line" in
+    POSTGRES_PASSWORD=|REDIS_PASSWORD=|JWT_SECRET=|COOKIE_SECRET=)
+      secret=$(openssl rand -hex 32)
+      printf '%s%s\n' "$line" "$secret"
+      ;;
+    *) printf '%s\n' "$line" ;;
+  esac
+done < .env.example > "$tmp"
+ln "$tmp" .env.prod
+echo "Archivo nuevo creado. Revisa los tres dominios y guarda una copia privada fuera de Git."

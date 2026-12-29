@@ -53,6 +53,13 @@ services:
       NENI_SKIP_STOREFRONT_ENV_WRITE: "true"
       NENI_LOCAL_MEDIA: "true"
       MEDUSA_WORKER_MODE: shared
+      NENI_ANALYTICS_ENV: live
+      NENI_ANALYTICS_ENABLED: ${NENI_ANALYTICS_ENABLED:-false}
+      NENI_ANALYTICS_OPERATORS: ${NENI_ANALYTICS_OPERATORS:-}
+      NENI_ANALYTICS_CHANNELS: ${NENI_ANALYTICS_CHANNELS:-Neni Web}
+      NENI_ANALYTICS_CAMPAIGNS: ${NENI_ANALYTICS_CAMPAIGNS:-AMOR10}
+      NENI_ANALYTICS_DAYS: ${NENI_ANALYTICS_DAYS:-30}
+      NENI_ANALYTICS_MONTHS: ${NENI_ANALYTICS_MONTHS:-12}
       MEDUSA_BACKEND_URL: https://${API_DOMAIN:?Falta API_DOMAIN}
       MEDUSA_ADMIN_URL: https://${ADMIN_DOMAIN:?Falta ADMIN_DOMAIN}
       DATABASE_URL: postgres://${POSTGRES_USER:?Falta POSTGRES_USER}:${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:?Falta POSTGRES_DB}?ssl_mode=disable
@@ -85,6 +92,24 @@ services:
     networks:
       - neni_api
       - neni_edge
+
+  # Opcional para una VM autónoma. Los archivos estáticos también se pueden subir a Pages.
+  tienda:
+    profiles: ["tienda"]
+    build:
+      context: ../..
+      dockerfile: infra/prod/Dockerfile.storefront
+      args:
+        PUBLIC_MEDUSA_BACKEND_URL: https://${API_DOMAIN:?Falta API_DOMAIN}
+        PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${PUBLIC_MEDUSA_PUBLISHABLE_KEY:-}
+        PUBLIC_NENI_ANALYTICS: ${PUBLIC_NENI_ANALYTICS:-false}
+    restart: unless-stopped
+    networks: [neni_edge]
+    healthcheck:
+      test: ["CMD", "wget", "-Y", "off", "-q", "-O", "/dev/null", "http://127.0.0.1:8082/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
   # Only start after protecting the entire panel hostname with Cloudflare Access.
   tunnel:
